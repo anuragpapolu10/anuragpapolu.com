@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anurag Papolu · Graphic and motion designer</title>
+<link rel="artifact-thumbnail" href="og.jpg">
+<meta name="description" content="Graphic and motion designer in New York. Show identities, explainer videos, maps and tools for PBS News Student Reporting Labs, The Conversation and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.anuragpapolu.com/">
+<meta property="og:title" content="Anurag Papolu · Graphic and motion designer">
+<meta property="og:description" content="Show identities, explainer videos, maps and tools for PBS News Student Reporting Labs, The Conversation and more.">
+<meta property="og:image" content="https://www.anuragpapolu.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e8125c'/%3E%3Ccircle cx='16' cy='16' r='5' fill='white'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal portfolio for hiring managers: calm, quick to scan, with a few personal objects
+   IDEA   a ride log: each project is a stop on one dashed route; project pages read like annotated maps
+   PICTURE each stop leads with his own clip or still; on project pages every piece gets a pinned callout
+   COLOUR light grey ground, blue text, pink titles and pins, orange dashed routes (from the original site)
+   TYPE   Barlow Condensed (highway-sign lettering) for titles, Barlow for text
+   LAYOUT feed of stops left, fixed bio column right; project pages full width with callouts beside the work */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ececec;--ink:#1c1ad6;--soft:#5b5aa6;--rule:#cfcfe0;--route:#ff7a1a;--pin:#ff1f6e;--chip:#e0e0e6}
+h1,h2,.name{color:var(--pin)}
+:root[data-night]{color-scheme:dark;--bg:#121015;--ink:#f1edf4;--soft:#b3acbb;--rule:#2a2630;--pin:#ff4f8b;--chip:#1c1921}
+:root[data-night] h1,:root[data-night] h2,:root[data-night] .name{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);color:var(--ink);background:transparent;font:600 15px/1 Barlow,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.pill:hover{border-color:var(--pin);color:var(--pin)}
+.pill.solid{background:var(--chip);border-color:var(--chip);color:var(--pin)}
+.pill.solid:hover{border-color:var(--pin)}
+.pill.quiet{color:var(--soft)}
+.pill.quiet:hover{color:var(--ink);border-color:var(--soft)}
+.bh{font:700 24px/1.15 "Barlow Condensed",sans-serif;color:var(--pin);margin:0 0 14px;letter-spacing:.01em}
+:root[data-night] .bh{color:var(--ink)}
+:root[data-night] .pill{border-color:#47404f}
+:root[data-night] .pill.solid{background:#2a2431;border-color:#2a2431}
+:root[data-night] .pill.quiet{color:#c4bdcc}
+:root[data-night] .pill:hover{border-color:var(--pin)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.nowrap{white-space:nowrap}
+.name a,.bar .who{color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pin);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pin);outline-offset:3px;border-radius:2px}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px}
+.feed{padding-block:36px 80px}
+.side{position:sticky;top:0;align-self:start;padding-block:36px}
+.name{font:700 clamp(40px,4.6vw,56px)/1 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0 0 14px}
+.name a{color:inherit;text-decoration:none}
+.bio{margin:0 0 12px}
+.bio b{font-weight:600}
+.sidenav{margin-top:18px}
+.mail{margin:10px 0 0;color:var(--soft);font-size:15px;user-select:all}
+.stickers{margin-top:20px;display:grid;grid-template-columns:repeat(2,120px);gap:4px 10px}
+.stickers img{width:120px;height:auto}
+.stickers img:nth-child(1){transform:rotate(-6deg)}
+.stickers img:nth-child(2){transform:rotate(5deg) translateY(10px)}
+.stickers img:nth-child(3){transform:rotate(4deg)}
+.stickers img:nth-child(4){transform:rotate(-5deg) translateY(8px)}
+.stickcap{font-size:13px;color:var(--soft);margin:12px 0 0;max-width:230px}
+.stop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 170px;gap:24px;align-items:start}
+.media{position:relative;border-radius:6px;overflow:hidden;background:var(--chip);aspect-ratio:16/9}
+.media video,.media img{width:100%;height:100%;object-fit:cover}
+.media.fit img{object-fit:contain}
+h2{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px;letter-spacing:-.005em;text-wrap:balance}
+h2 a{color:inherit;text-decoration:none}
+h2 a:hover{color:var(--pin)}
+.where{margin:0 0 10px;color:var(--soft);font-weight:500}
+.text p{margin:0 0 10px}
+.more{margin-top:4px}
+.cred{font-size:14px;line-height:1.45;border-left:2px solid var(--rule);padding-left:12px;margin:0}
+.cred dt{color:var(--soft);margin-top:8px}
+.cred dt:first-child{margin-top:0}
+.cred dd{margin:0;font-weight:500}
+.cred .win{color:var(--pin)}
+.route{display:block;width:100%;height:70px;margin:26px 0}
+.route path{fill:none;stroke:var(--route);stroke-width:2.5;stroke-dasharray:9 8;stroke-linecap:round}
+.route.main{height:80px;margin:34px 0}
+.route.main path{stroke:var(--pin);stroke-width:5;stroke-dasharray:none}
+.note{font-size:14px;color:var(--soft);margin-top:30px}
+/* project pages */
+.page{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 80px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;align-items:center;padding:12px 0;margin:-12px 0 24px;background:var(--bg);border-bottom:1.5px solid var(--rule)}
+.bar .who{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none}
+.head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start;margin-bottom:10px}
+.head h1{font:700 clamp(38px,5vw,56px)/1.02 "Barlow Condensed",sans-serif;margin:0 0 6px;text-wrap:balance}
+.head .lede .ll{font-size:17px;margin:0 0 12px;padding-left:20px;max-width:68ch}
+.head .lede p{font-size:17px;max-width:68ch;margin:0 0 12px}
+.pinned{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center}
+.pinned .work{display:grid;gap:10px}
+.pinned .work.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pinned .work.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pinned .work.tall{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.pinned .work img,.pinned .work video{width:100%;border-radius:6px;background:var(--chip)}
+.pinned .work.stk{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:10px}
+.pinned .work.stk img{background:none}
+.pinned .work.vert{grid-template-columns:minmax(0,360px);justify-content:end}
+.pinned{position:relative;column-gap:56px}
+.call{font-size:16px}
+.call p{margin:0 0 8px;max-width:46ch}
+.call p:last-child{margin-bottom:0}
+.call ul{margin:4px 0 0;padding-left:18px}
+.lead{position:absolute;height:0;border-top:2.5px dashed var(--route);pointer-events:none}
+.lead::before{content:"";position:absolute;left:-6px;top:-7.25px;width:12px;height:12px;border-radius:50%;background:var(--pin)}
+.sep{height:46px}
+.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:2px dashed var(--route);margin-top:56px;padding-top:22px}
+.next .pill{white-space:normal;text-align:left;line-height:1.2;padding:10px 16px}
+.fun h2{font:700 34px/1.05 "Barlow Condensed",sans-serif;margin:46px 0 6px}
+.fun .intro{max-width:68ch;margin:0 0 22px;font-size:17px}
+.masonry{columns:3 280px;column-gap:26px}
+.fcard{break-inside:avoid;margin:0 0 30px}
+.fcard img,.fcard video{width:100%;border-radius:6px;background:var(--chip)}
+.fcard p{margin:10px 0 0}
+.fcard .group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:6px;overflow:hidden;background:#16141a;cursor:pointer;color:#fff}
+.yt img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.yt .t{position:absolute;left:0;right:0;top:0;padding:18px 16px;font:700 26px/1.1 "Barlow Condensed",sans-serif;text-align:center}
+.yt .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--pin)}
+.yt .pl::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.yt iframe{width:100%;height:100%;border:0;display:block}
+.ytlink{font-size:14px;font-weight:600}
+@media (max-width:1100px){.stop{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.cred{grid-column:2}}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;order:-1;padding-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px}.side>*{grid-column:1}.stickers{grid-column:2;grid-row:1/span 4;grid-template-columns:repeat(2,90px);margin-top:6px}.stickers img{width:90px}.stickcap{display:none}.head,.pinned{grid-template-columns:minmax(0,1fr)}.call{padding-top:14px}.lead{display:none}.pinned .work.vert{justify-content:center}.pinned .work.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.bar .who{font-size:20px}.bar .pill{min-height:40px;padding:0 13px;font-size:14px}.page{padding-top:12px}.head h1{font-size:36px}.next{flex-direction:column}.next .pill{justify-content:center;text-align:center}.sidenav .pill{min-height:42px}.fun h2{font-size:30px}.masonry{columns:1}.stop{grid-template-columns:minmax(0,1fr);gap:14px}.cred{grid-column:1}.side{display:block}.stickers{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stickers img{width:100%}h2{font-size:28px}.pinned .work.grid2,.pinned .work.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="home">
+<div class="wrap">
+  <main class="feed" id="feed" aria-label="Projects"></main>
+  <aside class="side">
+    <h1 class="name">Anurag Papolu</h1>
+    <p class="bio">I'm a graphic designer, motion designer, video producer, editor, podcaster, educator, photographer and cyclist in New York. I like making things that excite people and help make things easier to understand.</p>
+    <p class="bio">Right now I design for <b>PBS News Student Reporting Labs</b>, working with producers, student journalists and the PBS News design team. Before that I made about ten explainer videos a month at <b>The Conversation</b>.</p>
+    <nav class="pills sidenav" aria-label="Contact and pages">
+      <a class="pill solid" href="Anurag_Papolu_Resume.pdf">Resume (PDF)</a>
+      <a class="pill" href="mailto:anuragpapolu10@gmail.com">Email</a>
+      <a class="pill" href="https://www.linkedin.com/in/anurag-prasad-papolu-49404813a">LinkedIn</a>
+      <a class="pill" href="https://www.instagram.com/nowatermarks">Instagram</a>
+      <a class="pill" href="#fun-stuff">Fun stuff</a>
+      <button class="pill quiet night" type="button" aria-pressed="false">Night mode</button>
+    </nav>
+    <p class="mail">anuragpapolu10@gmail.com</p>
+    <div class="stickers"><img src="media/sticker1.gif" alt="Animated SRL press badge sticker" width="480" height="480"><img src="media/sticker2.gif" alt="Animated What's your story? sticker" width="480" height="480"><img src="media/sticker3.gif" alt="Animated SRL camera sticker" width="480" height="438"><img src="media/sticker4.gif" alt="Animated On Our Minds sticker with headphones and a microphone" width="480" height="480"></div>
+    <p class="stickcap">Stickers I made for SRL. They're on Giphy, so anyone can add them to Instagram and TikTok.</p>
+  </aside>
+</div>
+</div>
+<div id="project" hidden></div>
+<script>
+{
+const V=(f,mode,o={})=>({v:f,mode,...o}); // mode: auto = autoplay muted loop; click = player, with o.muted / o.loop as on the original site
+const I=(f,alt)=>({i:f,alt});
+const projects=[
+ {id:"srl-identities",g:"srl",t:"SRL show and podcast identities",w:"PBS News Student Reporting Labs · 2021–now",home:V("slates","auto"),
+  sum:["Every series and podcast at SRL gets its own look. I work them out in design sessions with the producers and the students in the show, then build the whole kit: logo, opening titles, episode art, trailers and social posts.","Two podcasts across eight seasons, and show packages for many of SRL's video series."],
+  c:[["Role","Designer, animator"],["Includes","On Our Minds, Teacher Reporting Labs, Second Nature, We The Young People"],["Podcasts","2 podcasts, 8 seasons. On Our Minds guests included LeBron James and Surgeon General Vivek Murthy"],["Awards","Edward R. Murrow Award, 2022 and Best Podcast, 57th Public Media Awards (On Our Minds) · Silver and Bronze Telly, 2023 (We The Young People)",1],["Reposted by","PBS News accounts, including the Webby-winning PBS News Hour Instagram (People's Voice Award, 2024)"]],
+  lede:["At PBS News Student Reporting Labs, I conceptualized and made intro animations, posters, logos, lower thirds, social media posts, stickers, invitations, t-shirts, business cards, gifs, standees, reports, books and everything else a national broadcaster and journalism training organization would need."],
+  blocks:[
+   {m:[V("intro","auto")],cap:["A sampler of the work: show openers, brand refreshes, toolkits and event graphics."]},
+   {m:[V("slates","auto")],cap:["For the intro animations and other graphics for the shows, I ran design workshops with the producers and consulted the students to come up with the look and feel."]},
+   {m:[I("oom-art-s1","On Our Minds with Noah and Zion podcast art"),I("trl-art","Teacher Reporting Labs podcast art"),I("oom-art-s4","On Our Minds season 4 art"),I("oom-art-s6","On Our Minds season 6 road trip art")],k:"grid2",cap:["Podcast art and related posts for SRL podcasts On Our Minds and Teacher Reporting Labs. I used big text and strong colors to be eye-catching and easy to recognize when viewed in a list or in a gallery."]},
+   {m:[I("oom-poster","On Our Minds event poster with a road sign announcing an audio storytelling Q&A with Jad Abumrad")],k:"vert",cap:["Event poster based on the road trip theme for the latest season of the On Our Minds podcast."]},
+   {m:[I("srl-social-askapro","Ask a Pro career hour social post"),I("srl-social-careerhour","Career hour speaker lineup post")],k:"grid2",cap:["Social media posts for SRL events."]},
+   {m:[I("srl-guide","Illustrated guide to filming social media videos")],k:"vert",cap:["Instructional guide for students."]},
+   {m:[I("sticker1.gif","Press badge sticker"),I("sticker2.gif","What's your story? sticker"),I("sticker3.gif","Camera sticker"),I("sticker4.gif","On Our Minds sticker")],k:"stk",cap:["I'm always interested in finding ways to use design to keep our audience engaged. I made these stickers using Spline and After Effects and got SRL verified on Giphy, so they can be found on Instagram, TikTok and elsewhere."]}
+  ]},
+ {id:"storymaker",g:"srl",t:"StoryMaker website",w:"PBS News Student Reporting Labs · 2022–now",home:I("sm-live-home","The StoryMaker home page"),
+  sum:["StoryMaker is SRL's free platform for learning and teaching video journalism. I designed about 12 pages and hundreds of UI elements in Figma, and developers built the site from my designs."],
+  c:[["Role","Designer"],["Tool","Figma"],["Reach","10,500+ registered educators in 50 states and 136 countries"],["Also","Art-directed its tutorial series with Columbia University"]],
+  lede:["StoryMaker (story-maker.org) is SRL's free platform for learning and teaching video journalism. I designed its pages in Figma, including the home page, dashboard, resource library, educator directory, a page that teaches students how to pitch a story, and a page for booking meetings with SRL staff. Developers built the site from these designs."],
+  blocks:[
+   {m:[I("sm-live-home","StoryMaker home page"),I("sm-live-dashboard","StoryMaker teacher dashboard"),I("sm-live-library","StoryMaker resource library"),I("sm-live-toolbox","StoryMaker Tool Box")],k:"grid2",cap:["The live site, built by developers from my designs: the home page, a teacher's dashboard, the resource library and the Tool Box."],link:["Visit story-maker.org","https://story-maker.org"]},
+   {m:[I("sm-live-library2","More of the StoryMaker resource library")],cap:["More of the resource library, where teachers browse lessons, projects and challenges by grade and length."]},
+   {m:[I("sm-site-wireframe","StoryMaker home page wireframe next to the final design")],cap:["From wireframe to final: I worked out the structure of each page in low fidelity first, then designed the final pages in Figma. This is the home page."]},
+   {m:[I("sm-pitch-wireframe","Pitch page wireframe next to the final design")],cap:["The same process for the page that teaches students how to pitch a story idea."]},
+   {m:[I("sm-site-system","StoryMaker colors, type and components")],cap:["One system behind every page: the colors, type and reusable components pulled from the final designs."]},
+   {m:[I("sm-site-toolbox","Three versions of the Tool Box page")],cap:["Three passes at the Tool Box, the page that organizes resources for teachers: from carousels to collapsible course lists."]},
+   {m:[I("sm-site-popups","Pop-up and banner designs")],cap:["One template for pop-ups and banners, adapted for fundraising and announcements across SRL, PBS News Hour and StoryMaker."]},
+   {m:[I("sm-pitch-full","The full Pitch your story page")],cap:["Pitch your story: a page that teaches student reporters how to pitch a story to SRL, with a video and seven practical tips."]}
+  ]},
+ {id:"moments-of-truth",g:"srl",t:"Moments of Truth",w:"PBS News Student Reporting Labs · 2022–23",home:V("mot-yikyak","auto"),
+  sum:["A series about running into problems in our digital world, like disinformation or addiction, and how people move past them. I designed the look of the show and animated sequences like this one, about a teen who became obsessed with his friend and kept checking his phone for notifications."],
+  c:[["Role","Designer, animator, editor"],["Reach","230,000+ YouTube views, a 220,000-view TikTok clip, and a PBS News Hour segment seen by about 2.4 million viewers"],["Awards","Gold Telly, 2023",1]],
+  lede:["One of my favorite projects at SRL is a series called Moments of Truth. It's about encountering problems with our digital world, like disinformation or addiction, and how people move past them.","I developed and designed the look of the show by running design sessions with the producers and consulting the subjects. I learned how to run these from my colleagues at PBS News.","All the interviews and most of the filming here and at SRL in general were done by high school students. The SRL producers and I handled post-production after the rough cut."],
+  blocks:[
+   {m:[V("mot","auto")],cap:["A sequence where I animated the experience of a teen who became obsessed with his friend and checking notifications on his phone."]},
+   {m:[V("mot-psychosis","click",{muted:1,loop:1})],cap:["Clips from an episode about a man who became obsessed with online conspiracies and suffered from drug-induced psychosis."]},
+   {m:[V("mot-yikyak","click",{muted:1,loop:1})],cap:["These clips explain how the anonymous social app Yik Yak enabled bullying on college campuses, and its eventual takeover by Sidechat."]}
+  ]},
+ {id:"run-hide-fight",g:"srl",t:"Run, Hide, Fight: Growing Up Under the Gun",w:"PBS News Student Reporting Labs · 2024",home:V("rhf-philly","click"),
+  sum:["Students in five cities talk about growing up with gun violence. To recreate events from the past, I worked with stock footage and played with frame rates, overlays and delays."],
+  c:[["Role","Designer, animator"],["Reach","89 airings on 34 PBS stations, 36,000+ YouTube views, 15+ screenings"],["Screened","SXSW EDU, Oakland International Film Festival"]],
+  lede:["Run, Hide, Fight: Growing Up Under the Gun was another series that was student filmed and produced. In this series, I worked with the subjects to recreate their experiences with gun violence."],
+  blocks:[
+   {m:[V("rhf-nashville","click",{loop:1})],cap:["I worked with the subjects to recreate their experiences with gun violence."]},
+   {m:[V("rhf","click")],cap:["To recreate events from the past, I had to use stock footage, and play with frame rates, overlays, delays and other effects to show their harrowing experiences."]},
+   {m:[V("rhf-philly","click")],cap:["It has been screened at festivals like SXSW EDU Film and the Oakland International Film Festival, was broadcast on 34 local TV stations, and has since been shown at many community and school screenings."]}
+  ]},
+ {id:"print",g:"srl",t:"Reports, lesson guides and handouts",w:"PBS News Student Reporting Labs · 2021–now",home:I("report-numbers","Annual report spread: by the numbers"),hk:"fit",
+  sum:["Page design for SRL: a 25–30 page Annual Community Report each year, booklets of lesson plans and worksheets that teachers use in class, and guides for students.","I lay them out in Affinity Publisher (InDesign before that) and make the maps in QGIS and Illustrator."],
+  c:[["Role","Designer"],["Tools","Affinity Publisher, InDesign, QGIS, Illustrator"],["Includes","Annual Community Report (three editions, 2022–23 to 2024–25), A Guide to Science Communication, Social Media Video Production Guidelines"],["Length","Annual reports 25–30 pages, teacher booklets 30+ pages"]],
+  lede:["One of the big projects each year is the Annual Community Report. It's usually a 25–30 page document that I design, summarizing the year in a way that's easy to digest.","Alongside the videos and podcasts, SRL makes lesson plans and worksheets for teachers to use in their classrooms. I design them as booklets that are easy to follow and print."],
+  blocks:[
+   {h:"Annual Community Report",m:[I("report-cover","Annual report cover and table of contents")],cap:["The 2024–25 edition. I used to use InDesign to make book layouts, but eventually switched to Affinity Publisher for its simplicity and speed."]},
+   {m:[I("report-numbers2","By the numbers spread with charts")],cap:["SRL's reach on PBS News, social media and StoryMaker, and who our teachers are."]},
+   {m:[I("report-numbers","Student engagement spread")],cap:["Student engagement, by the numbers."]},
+   {m:[I("report-teachers","Teacher engagement and leadership spread with a map of SRL ambassador regions")],cap:["Teacher engagement and leadership. I made the map of SRL's ambassador regions using QGIS and Illustrator."]},
+   {m:[I("report-projects","Primary content projects spread")],cap:["Pages on the year's main productions, like the On Our Minds podcast."]},
+   {m:[I("report-stage","On stage spread")],cap:["Screenings and events, like Run, Hide, Fight at SXSW EDU."]},
+   {h:"Lesson guides for teachers",m:[I("lesson-p1","Guide cover")],k:"vert",cap:["A Guide to Science Communication: lessons and worksheets for teaching students to make 90-second science and health videos."],link:["Read the full guide (PDF)","science-communication-guide.pdf"]},
+   {m:[I("lesson-p2","Introduction spread")],cap:["The introduction lays out the steps, from defining a goal and knowing your audience to filming and editing."]},
+   {m:[I("lesson-p4","Lesson 1 spread"),I("lesson-p7","Lesson 2 spread"),I("lesson-p9","Production lessons divider spread"),I("lesson-p13","Lesson 4 spread")],k:"grid2",cap:["Each lesson opens with an illustration, then an outline: level, grade, duration, an overview and learning outcomes."]},
+   {m:[I("lesson-p15","Worksheets divider spread"),I("lesson-p16","Worksheet spread")],k:"grid2",cap:["Worksheets students fill in as they plan their videos."]},
+   {h:"Guides for students",m:[I("guide-p1","Guide cover: SRL Social Media Video Production Guidelines"),I("guide-p2","Guide page on planning and sound"),I("guide-p3","Guide page on location, lighting and framing"),I("guide-p4","Guide page on music, on-screen text and a sign-off")],k:"grid2",cap:["SRL's Social Media Video Production Guidelines, an illustrated guide for students filming videos on their phones. I designed it as an Instagram carousel that students can save and pull up the next time they're in the field."],link:["Download the guide (PDF)","social-video-production-guide.pdf"]}
+  ]},
+ {id:"decks",g:"srl",t:"Presentations and slide decks",w:"PBS News Student Reporting Labs · 2021–now",home:I("deck-teacher-who","Who we are slide from SRL's teacher presentation template"),hk:"fit",
+  sum:["Presentation templates and talk decks for SRL: for teacher workshops, conferences, student career hours and training sessions."],
+  c:[["Role","Designer"],["Includes","Templates, conference talks, career hours, workshop sessions"],["Workshops","Trained about 50 teachers in After Effects across 5 Teacher Workshops, and guided about 125 students across 5 SRL Academies"]],
+  lede:["I designed all of SRL's presentation templates and the decks staff use for workshops, conferences and student events."],
+  blocks:[
+   {m:[I("deck-teacher-who","Who we are slide"),I("deck-teacher-srl","About SRL slide"),I("deck-teacher-oom","On Our Minds podcast slide"),I("deck-teacher-training","Free in-person training slide")],k:"grid2",cap:["SRL's 2026 presentation template for teacher audiences."]},
+   {m:[I("deck-climate-title","Ask a Climate Journalist title slide"),I("deck-climate-fellowship","College climate fellowship slide")],k:"grid2",cap:["Ask a Climate Journalist, a career hour for students."]},
+   {m:[I("deck-neta-title","NETA conference title slide"),I("deck-neta-srl","SRL slide from the NETA deck")],k:"grid2",cap:["A conference deck for NETA on how public media can connect with young people."]},
+   {m:[I("workshop-camerabasics1","Camera basics session title slide"),I("workshop-editing1","Editing session title slide"),I("workshop-graphics1","Graphics and lower thirds session title slide"),I("workshop-mobile-journalism1","Mobile journalism session title slide")],k:"grid2",cap:["Session title slides for the 2022 SRL Teacher Workshop. I taught the graphics and lower thirds session."]}
+  ]},
+ {id:"conversation",g:"conv",t:"Explainer videos at The Conversation",w:"The Conversation · 2020–21",home:V("conv","auto"),
+  sum:["I interviewed scholars and turned their research into short videos, often with nothing but motion graphics, remote interviews, stock and found footage. I also published interviews with scholars as Q&A articles, with illustrations and gifs."],
+  c:[["Role","Multimedia editor"],["Pace","About 10 videos a month"],["Reach","The Conversation reaches 20 million monthly U.S. users and 60 million readers worldwide"],["Republished by","CNN, The Washington Post, Business Insider, Fast Company, Salon, El Financiero (Mexico), Rappler (Philippines), India Times and others"],["Also","Video and graphics for an analysis of the January 6 Capitol crowd size, republished by Yahoo News and cited on Wikipedia, and illustrations that became top Google Images results for terms like mRNA"]],
+  lede:["At my previous job at The Conversation, I was the multimedia editor. I spoke to scholars and made videos explaining their research, often using just motion graphics, remote interviews, stock and found footage. I made about 10 videos a month in this way.","I also interviewed scholars and published those as Q&A articles. When needed, I made illustrations and gifs that helped viewers understand the story better. All the work was republished by publications around the world under a Creative Commons license. Some of the articles:"],ledeList:[["What you need to know about the new COVID-19 variants","https://theconversation.com/what-you-need-to-know-about-the-new-covid-19-variants-153366"],["How COVID-19 vaccines will get from the factory to your local pharmacy","https://www.salon.com/2020/12/14/how-covid-19-vaccines-will-get-from-the-factory-to-your-local-pharmacy_partner/"],["Rats help clear minefields in Cambodia, and suspicion of the military","https://www.businessinsider.com/rats-are-cleaning-landmines-and-suspicions-about-military-in-cambodia-2020-10"],["Here's how to stay safe while buying groceries amid the coronavirus pandemic","https://www.indiatimes.com/technology/science-and-future/washing-vegetables-to-using-gloves-virologist-busts-covid-19-myths-on-food-shopping-513693.html"],["How pandemics have changed American cities, often for the better","https://theconversation.com/how-pandemics-have-changed-american-cities-often-for-the-better-137945"]],
+  blocks:[
+   {m:[V("conv-transitions","auto"),V("conv","auto"),V("conv-charts","auto"),V("conv-kenburns","auto")],k:"grid2",cap:["I made a lot of transitions and type animation, a lot of charts, a lot of maps, and a lot of Ken Burns effects."]},
+   {m:[V("conv-cellphone","click")],cap:["One of my favorite sequences that I made: why cell phones are called cell phones."],link:["Watch the full video","https://theconversation.com/whats-cellular-about-a-cellphone-150352"]},
+   {m:[V("conv-protein","click")],cap:["This one is a bit low tech: I asked a scientist to explain what proteins are, to help viewers understand what the COVID-19 vaccine does. These are clips from two videos stitched together."]},
+   {m:[V("conv-fashion","click")],cap:["Another one I'm proud of: a video about the historical function of fashion as a tool for social distancing."],link:["Watch the full video","https://theconversation.com/the-fashionable-history-of-social-distancing-134464"]}
+  ]},
+ {id:"lede",g:"lede",t:"Data maps and interactive sites at LEDE",w:"LEDE Program, Columbia Journalism School · 2025",home:I("lede-ukraine","Map of areas in Ukraine bombed by Russia"),hk:"fit",
+  sum:["A summer of data journalism: maps styled after The New York Times, and two interactive bike sites, one on Brooklyn's most dangerous intersections and one on my bike tour across Korea."],
+  c:[["Role","Data, maps, design and code"],["Tools","Python, GeoPandas, QGIS, Illustrator, After Effects, Scrollama"]],
+  lede:["In the summer of 2025, I took part in the LEDE program at the Columbia Journalism School, where I learned how to gather, process and present data, make all kinds of static and interactive maps, and tell stories using interactive tools.","I made these maps trying to copy the style of The New York Times."],
+  blocks:[
+   {m:[I("lede-rome","Map of the Roman Empire at its peak")],cap:["The area controlled by the Roman Empire at its peak."]},
+   {m:[I("lede-ukraine","Spike map of Ukraine")],k:"vert",cap:["How much areas in Ukraine were bombed by Russia."]},
+   {m:[I("lede-nyc-covid","Bubble map of NYC COVID-19 clusters")],k:"vert",cap:["Clusters of NYC COVID-19 cases."]},
+   {m:[V("lede-danger","click",{muted:1,loop:1})],k:"vert",cap:["For my main projects I made a series of bike related interactive sites that involved mapping.","The first site was about identifying the most dangerous places to bike in Brooklyn. I processed NYPD crash data and mapped it onto a map of Brooklyn using GeoPandas, QGIS, Illustrator and Photoshop. The article also talks about issues with bike safety and the City's efforts to address them, so I also mapped all traffic calming measures installed on Brooklyn's streets. Finally I found the 5 most dangerous intersections and showed videos of me biking through them so viewers can experience them. The site was made using Scrollama."],link:["Open the Brooklyn site","https://anuragpapolu10.github.io/brooklyn_cycling_safety_map/docs/sticky-overlay/index.html"]},
+   {m:[V("lede-korea-plan","click",{muted:1,loop:1})],k:"vert",cap:["The second site was more of a personal project, and had two parts. The first was about my bike tour across Korea: how the trip came about, how I packed my bike and luggage, how I planned the route. I used JavaScript for the interactive elements and Photoshop and Illustrator for everything else.","I initially planned a book, but I wanted to be very detailed with the info and it would have ended up very large, so I turned it into a website instead."],link:["Open the Korea site","https://anuragpapolu10.github.io/koreabike/"]},
+   {m:[V("lede-korea-journey","click",{muted:1,loop:1})],k:"vert",cap:["The second part is the journey tab, with my thoughts on each day's ride and a map that shows my journey as you scroll. I made the map animation in After Effects and used a JavaScript library called Scrollyvideo.js to control playback by scrolling.","After making this site, I realized that ideally I would have done this with a completely different process, using apps like Rive."]}
+  ]},
+ {id:"explainers",g:"maps",t:"Map explainers",w:"Personal projects · 2025–26",home:V("explain-malacca","auto"),
+  sum:["Short videos and map animations that explain and teach new things about the world, made with After Effects, QGIS and Geo Layers."],
+  c:[["Role","Designer, animator"],["Tools","After Effects, Photoshop, Illustrator, QGIS, Geo Layers"]],
+  lede:["I would love to make more videos that involve explaining and teaching new things about the world. Here are some examples of videos and map animations made using After Effects, Photoshop, Illustrator, QGIS and Geo Layers."],
+  blocks:[
+   {m:[V("explain-korea","click",{muted:1,loop:1})],k:"vert",cap:["A short vertical video about my bike trip across Korea."]},
+   {m:[V("explain-medog","auto")],cap:["A map animation about the Medog Hydro Power Project in China."]},
+   {m:[V("explain-malacca","auto")],cap:["A map animation showing the Strait of Malacca."]}
+  ]},
+ {id:"map-studio",g:"maps",t:"Editorial Map Studio",w:"Personal project · 2026",home:V("ems","auto"),
+  sum:["A free, open-source tool for newsrooms without a graphics desk. Search a place, draw shapes and arrows, drop in data from a spreadsheet, and export a clean map in minutes."],
+  c:[["Role","Design and code"],["Try it","editorialmapstudio.com"]],
+  lede:["I found that making simple maps is way harder than it should be. So I made this tool, called Editorial Map Studio, to create clean, simple and highly customizable maps for free. What would take an hour or more now takes 5–10 minutes.","One way I feel like I can leverage AI is by making tools that make things that are hard to do easy."],
+  blocks:[
+   {m:[V("ems","auto")],cap:["This map took about 12 minutes to make."],link:["Try Editorial Map Studio","https://editorialmapstudio.com"]},
+   {m:[I("ems-hormuz","Map of the Strait of Hormuz with missile sites and shipping routes"),I("ems-parade","Street map of a Chinatown parade route")],k:"grid2",cap:["Features include:"],list:[["Search with OpenStreetMap"],["Draw outlines, shapes and arrows, with custom strokes, fills, dashes and arrowheads"],["Add a legend, inset map, scale bar, title and compass"],["Change the map's aspect ratio for export"],["Download a .jpg or .png with base map, drawn features and legend as separate layers"],["Export drawn shapes as .geojson or .svg"],["Paste CSV data to place points or value bubbles, with auto-geocoding and label placement options"]],link:["Code on GitHub","https://github.com/anuragpapolu10/editorial-map-studio"]}
+  ]},
+ {id:"mile-prints",g:"maps",t:"Mile Prints",w:"Personal project · 2026",home:I("mp-interface","The Mile Prints poster editor"),hk:"fit",
+  sum:["Connect your Strava account and turn a ride or run into a printed poster. It handles checkout and ships the print for you."],
+  c:[["Role","Design and code"],["Built with","Strava, Stripe, Prodigi"],["Try it","mileprints.com"]],
+  lede:["Exploring building tools has taught me a lot about planning design systems and connecting services together to make a fully functioning service for others to use.","For mileprints.com I learned to integrate map making tools and connect them to the Strava, Stripe and Prodigi print APIs, so users can upload their routes, photos and logos, customize the look, and order a print that's shipped to their home."],
+  blocks:[
+   {m:[I("mp-interface","The Mile Prints poster editor")],cap:["The editor: pick a route, a style and a layout."],link:["Try Mile Prints","https://mileprints.com"]},
+   {m:[I("mp-ymittos","Lost on Ymittos poster"),I("mp-mediterranean","Mediterranean Dreams poster"),I("mp-exploring-nyc","Exploring NYC poster"),I("mp-best-of-2026","Best of 2026 poster")],k:"grid4",cap:["A few of the poster styles."]}
+  ]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const where=w=>{const i=w.lastIndexOf(' · ');return i<0?esc(w):esc(w.slice(0,i))+' · <span class="nowrap">'+esc(w.slice(i+3))+'</span>'};
+const src=f=>'media/'+(/\./.test(f)?f:f+'.jpg');
+const PH=matchMedia('(max-width:700px)').matches,vs=f=>`media/${f}${PH?'-m':''}.mp4`;
+const vid=(m,label)=>m.mode==="auto"
+ ?`<video class="auto" src="${vs(m.v)}" poster="media/${m.v}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="${esc(label)}"></video>`
+ :`<video src="${vs(m.v)}" poster="media/${m.v}.jpg" controls playsinline preload="metadata"${m.muted?' muted':''}${m.loop?' loop':''} aria-label="${esc(label)}"></video>`;
+const one=(m,label)=>m.v?vid(m,label):`<img src="${src(m.i)}" alt="${esc(m.alt)}" loading="lazy">`;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const shapes=[
+ (a,b)=>`M0 ${35+a*.5} Q 500 ${35-b} 1000 ${35+a*.4}`,
+ (a,b)=>`M0 35 C 250 ${35-a}, 420 ${35+b}, 600 35 S 880 ${35-a}, 1000 35`,
+ (a,b)=>`M0 ${35-a*.4} C 300 ${35+b}, 700 ${35+b}, 1000 ${35-a*.5}`,
+ (a,b)=>`M0 35 Q 125 ${35-a} 250 35 T 500 35 T 750 35 T 1000 35`,
+ (a,b)=>`M0 ${35+b*.5} C 150 ${35+b*.5}, 350 ${35-a}, 520 ${35-a*.6} S 850 ${35+b*.3}, 1000 ${35-b*.4}`,
+ (a,b)=>`M0 ${35-a*.6} L 1000 ${35+b*.3}`
+];
+const route=(i,solid)=>{const a=14+rnd()*16,b=14+rnd()*16;return `<svg class="route${solid?' main':''}" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="${shapes[i%shapes.length](a,b)}" vector-effect="non-scaling-stroke"/></svg>`};
+const cred=p=>`<dl class="cred">${p.c.map(([k,v,w])=>`<dt>${esc(k)}</dt><dd${w?' class="win"':''}>${esc(v)}</dd>`).join('')}</dl>`;
+document.getElementById('feed').innerHTML=projects.map((p,i)=>
+ (i?route(i,projects[i-1].g!==p.g):'')+`<article class="stop"><div class="media ${p.hk||''}">${one(p.home,'Clip from '+p.t)}</div><div class="text"><h2><a href="#${p.id}">${esc(p.t)}</a></h2><p class="where">${where(p.w)}</p>${p.sum.map(x=>`<p>${esc(x)}</p>`).join('')}<a class="pill solid more" href="#${p.id}">See more →</a></div>${cred(p)}</article>`
+).join('')+route(projects.length,1)+`<p class="note">More: <a href="#fun-stuff">Fun stuff</a>, the things I make when I'm not at work.</p>`;
+const page=p=>{
+ const i=projects.indexOf(p),nx=projects[(i+1)%projects.length];
+ return `<div class="page"><nav class="bar"><a class="who" href="#">Anurag Papolu</a><span class="pills"><a class="pill solid" href="#">← All work</a><a class="pill" href="#fun-stuff">Fun stuff</a><button class="pill quiet night" type="button" aria-pressed="false">Night mode</button></span></nav>
+ <header class="head"><div class="lede"><h1>${esc(p.t)}</h1><p class="where">${where(p.w)}</p>${p.lede.map(x=>`<p>${esc(x)}</p>`).join('')}${p.ledeList?`<ul class="ll">${p.ledeList.map(([t,u])=>`<li>${u?`<a href="${u}">${esc(t)}</a>`:esc(t)}</li>`).join('')}</ul>`:''}</div>${cred(p)}</header>
+ ${p.blocks.map(b=>`<div class="sep"></div>${b.h?`<h3 class="bh">${esc(b.h)}</h3>`:''}<section class="pinned"><i class="lead" aria-hidden="true"></i><div class="work ${b.k||''}">${b.m.map(m=>one(m,p.t)).join('')}</div><div class="call">${b.cap.map(x=>`<p>${esc(x)}</p>`).join('')}${b.list?`<ul>${b.list.map(([t,u])=>`<li>${u?`<a href="${u}">${esc(t)}</a>`:esc(t)}</li>`).join('')}</ul>`:''}${b.link?`<p><a href="${b.link[1]}">${esc(b.link[0])}</a></p>`:''}</div></section>`).join('')}
+ <nav class="next"><a class="pill" href="#">← All work</a><a class="pill solid" href="#${nx.id}">Next: ${esc(nx.t)} →</a></nav></div>`;
+};
+const Y=(id,poster,title)=>({y:id,poster,title});
+const fun={
+ moves:[
+  [V("fun-hyderabad","click"),"A photo montage/collage of 35mm film photos I took in Hyderabad, India, my home town!"],
+  [V("fun-super8","auto"),"A video I made of social bike rides in NYC using a Super8 camera."],
+  [V("fun-istanbul","click",{loop:1}),"A photo montage of Istanbul, made when Photoshop's generative fill first released."],
+  [V("fun-warp1","click"),"From the very early days of AI video, I used a technique called Warp Diffusion to make a mask around the dancer and generate an animated version of them for each frame."],
+  [V("fun-cats","auto"),"Obligatory cats! (Of Istanbul.)"],
+  [V("fun-dnd","click"),"I imagined my DnD group as anime characters. Made with Veo3 when it first came out."],
+  [V("fun-blender","click"),"I made this as a fun exercise in learning how to make 3D objects while drawing them in 2D in Blender."],
+  [V("fun-warp2","auto"),"Another Warp Diffusion dance video."],
+  [V("fun-cutout1","click"),"I made a series of these cut out landscapes in After Effects, using many different photos, videos and sounds to composite this."],
+  [V("fun-cutout2","click",{loop:1}),"Another example of the cutout landscapes. I wanted the sound and animation to do a little more of the work here."],
+  [Y("bIhRBJ9VyEM","yt-glacier","Melting glaciers in the Himalayas"),"An explainer I made about the effects of melting glaciers in the Himalayas."],
+  [Y("gYBtpH2QW8Q","yt-history","A history explainer"),"How it all started. I learned After Effects, and thus motion graphics, so I could make history explainers. I promise you will learn something new!"],
+  [Y("hmfUyqI88Vw","","Music video for Frank Vitolo"),"A music video I made for saxophonist Frank Vitolo."],
+  [Y("Kew5SSl-R9U","yt-entomology","Forensic entomology"),"An explainer about how forensic entomologists can determine the time of death. I made this in 2 days in grad school. It is ugly but I swear it's fun and interesting!"]
+ ],
+ still:[[[I("fun-freelance-poster","")],"I don't usually do freelance work (visa restriction). But my new visa lets me, so I made this poster."],[[I("fun-podcast-cover","")],"Podcast cover art for a podcast I made a few years ago."],[[I("fun-han-river",""),I("fun-muggun-moon",""),I("fun-velox",""),I("fun-nicholas",""),I("fun-daily-lama","")],"I would like to be an illustrator, but it's hard for me."],[[I("fun-sushi",""),I("fun-sushi-box","")],"Practicing 3D modeling by making sushi."]]
+};
+const ytCard=y=>`<button class="yt" type="button" data-yt="${y.y}" aria-label="Play ${esc(y.title)} (YouTube)">${y.poster?`<img src="media/${y.poster}.jpg" alt="" loading="lazy">`:`<span class="t">${esc(y.title)}</span>`}<span class="pl"></span></button><a class="ytlink" href="https://www.youtube.com/watch?v=${y.y}">Watch on YouTube</a>`;
+const funPage=()=>`<div class="page fun"><nav class="bar"><a class="who" href="#">Anurag Papolu</a><span class="pills"><a class="pill solid" href="#">← All work</a><button class="pill quiet night" type="button" aria-pressed="false">Night mode</button></span></nav>
+ <header class="head"><div class="lede"><h1>Fun stuff</h1></div></header>
+ <h2>Fun stuff that moves</h2><p class="intro">Things I make for fun, usually when I'm trying or learning something new. A lot of my creative ideas come out here, which I then might apply to work later!</p>
+ <div class="masonry">${fun.moves.map(([m,c])=>`<figure class="fcard" style="margin:0 0 30px">${m.y?ytCard(m):one(m,c)}<p>${esc(c)}</p></figure>`).join('')}</div>
+ ${fun.still.length?`<h2>Fun stuff that doesn't move</h2><p class="intro">Illustrations, posters, practice tutorials and so on.</p>
+ <div class="masonry">${fun.still.map(([ms,c])=>`<figure class="fcard" style="margin:0 0 30px">${ms.length>1?`<div class="group">${ms.map(m=>one(m,c)).join('')}</div>`:one(ms[0],c)}<p>${esc(c)}</p></figure>`).join('')}</div>`:''}
+ <p class="intro" style="margin-top:20px">More photos on Instagram: <a href="https://www.instagram.com/nowatermarks">@nowatermarks</a></p>
+ <nav class="next"><a class="pill" href="#">← All work</a><a class="pill solid" href="#${projects[0].id}">Start with: ${esc(projects[0].t)} →</a></nav></div>`;
+const placeLeads=root=>{
+ if(innerWidth<=900)return;
+ root.querySelectorAll('.pinned').forEach(sec=>{
+  const lead=sec.querySelector('.lead'),call=sec.querySelector('.call'),items=[...sec.querySelectorAll('.work > *')];
+  if(!lead)return;if(!items.length){lead.style.display='none';return}lead.style.display='';
+  const sr=sec.getBoundingClientRect(),cr=call.getBoundingClientRect(),pr=(call.querySelector('p')||call).getBoundingClientRect();
+  let y=pr.top+Math.min(pr.height/2,12),right=null;
+  items.forEach(el=>{const r=el.getBoundingClientRect();if(y>=r.top&&y<=r.bottom)right=Math.max(right??-1e9,r.right)});
+  if(right===null){const b=items.reduce((a,el)=>{const q=el.getBoundingClientRect();return{top:Math.min(a.top,q.top),bottom:Math.max(a.bottom,q.bottom),right:Math.max(a.right,q.right)}},{top:1e9,bottom:-1e9,right:-1e9});right=b.right;y=Math.min(Math.max(y,b.top+12),b.bottom-12)}
+  const x1=right+8,x2=cr.left-12;
+  if(x2-x1<16){lead.style.display='none';return}
+  lead.style.left=(x1-sr.left)+'px';lead.style.top=(y-sr.top)+'px';lead.style.width=(x2-x1)+'px';
+ });
+};
+let leadRO=null;
+const watchLeads=root=>{if(leadRO)leadRO.disconnect();leadRO=new ResizeObserver(()=>placeLeads(root));leadRO.observe(root);root.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>placeLeads(root));m.addEventListener('loadedmetadata',()=>placeLeads(root))});placeLeads(root)};
+document.addEventListener('click',e=>{const b=e.target.closest('.yt[data-yt]');if(!b)return;b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;b.removeAttribute('data-yt')});
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+let io=null;
+const wire=root=>{if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(rm.matches){v.pause();return}e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{rootMargin:'200px'});root.querySelectorAll('video.auto').forEach(v=>{if(rm.matches){v.removeAttribute('autoplay');v.pause()}io.observe(v)})};
+const home=document.getElementById('home'),proj=document.getElementById('project');
+const show=()=>{
+ const id=({'annual-report':'print',lessons:'print'})[location.hash.slice(1)]||location.hash.slice(1),p=projects.find(x=>x.id===id);
+ document.querySelectorAll('video').forEach(v=>v.pause());
+ if(p){proj.innerHTML=page(p);proj.hidden=false;home.hidden=true;document.title=p.t+' · Anurag Papolu';window.scrollTo(0,0);wire(proj);watchLeads(proj)}
+ else if(id==='fun-stuff'){proj.innerHTML=funPage();proj.hidden=false;home.hidden=true;document.title='Fun stuff · Anurag Papolu';window.scrollTo(0,0);wire(proj)}
+ else{proj.hidden=true;proj.innerHTML='';home.hidden=false;document.title='Anurag Papolu · Graphic and motion designer';wire(home)}
+};
+const R=document.documentElement;
+let night=false;try{night=localStorage.getItem('night')==='1'}catch(e){}
+const syncNight=()=>{if(night)R.setAttribute('data-night','');else R.removeAttribute('data-night');document.querySelectorAll('.night').forEach(b=>{b.textContent=night?'Day mode':'Night mode';b.setAttribute('aria-pressed',String(night))})};
+document.addEventListener('click',e=>{if(!e.target.closest('.night'))return;night=!night;try{localStorage.setItem('night',night?'1':'0')}catch(err){}syncNight()});
+addEventListener('hashchange',()=>{show();syncNight()});show();syncNight();
+}
+</script>
+</body>
+</html>
