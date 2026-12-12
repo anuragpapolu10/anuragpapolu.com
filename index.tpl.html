@@ -520,7 +520,7 @@ const MAP={lines:[],ripples:[],yAt:null};
  let lastDing=0;const ding=sound=>{const n=performance.now();if(n-lastDing<600)return;lastDing=n;dg.classList.remove('go');void dg.offsetWidth;dg.classList.add('go');if(sound)bell()};
  cv.addEventListener('click',()=>ding(1));
  cv.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;ding(navigator.userActivation?navigator.userActivation.hasBeenActive:false)});
- const begin=()=>{L=nearest();if(!L)return false;cdir=Math.random()<.5?1:-1;cf=cdir>0?0:1;const q=geom(L,cf),q2=geom(L,cf+cdir*.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);v=SPD;state='ride';el.classList.add('on');return true};
+ let nextDir=1;const begin=()=>{L=nearest();if(!L)return false;cdir=nextDir;nextDir=-nextDir;cf=cdir>0?0:1;const q=geom(L,cf),q2=geom(L,cf+cdir*.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);v=SPD;state='ride';el.classList.add('on');return true};
  const tick=ts=>{requestAnimationFrame(tick);if(document.hidden||homeEl.hidden){last=0;return}const dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;
   if(state==='idle'){if(rm.matches||ts<nextAt)return;if(!begin()){nextAt=ts+3000;return}}
   if(state==='leaving'){if(ts>nextAt-1){state='idle';nextAt=ts+45000+Math.random()*45000}return}
