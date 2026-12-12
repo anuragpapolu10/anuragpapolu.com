@@ -535,15 +535,18 @@ const MAP={lines:[],ripples:[],yAt:null};
  let lastFrame=-1;const draw=i=>{if(i===lastFrame)return;lastFrame=i;const rows=i<0?STILL:CYC[i];g.clearRect(0,0,52,116);
   rows.forEach((row,y)=>{for(let x=0;x<13;x++){const c=row[x];if(c!=='.'){g.fillStyle=PAL[c];g.fillRect(x*4,y*4,4,4)}}})};
  draw(-1);
- const SPD=120,TURN=5.5;
+ const SPD0=120,TURN0=5.5;let SPD=SPD0,TURN=TURN0,sprint=0,sprintRide=false,lastScrollAt=0,lastRideEnd=-1e9;
+ addEventListener('scroll',()=>{lastScrollAt=performance.now()},{passive:true});
  /* he shows up now and then: rides one route from one end to the other, then fades away until next time */
- let L=null,cf=0,cdir=1,state='idle',nextAt=performance.now()+9000,x=0,y=0,ang=0,v=0,dist=0,z=0,vz=0,wob=0,last=0;
+ let L=null,cf=0,cdir=1,state='idle',tStart=performance.now(),nextAt=performance.now()+9000,x=0,y=0,ang=0,v=0,dist=0,z=0,vz=0,wob=0,last=0;
  /* 3D look (NYT "little athletes" style): loaded a few seconds after the page, swapped in only between rides; the pixel sprite is the fallback */
  let hop=null,crouch=0,pitch=0;
  let R3=null,gl=false,crank=0,leanS=0,pedal=1,rideT=0,timing=false,timed=false;const glc=el.querySelector('canvas.gl'),rt=document.getElementById('rtime');
  const load3D=()=>{if(rm.matches||(navigator.connection&&navigator.connection.saveData))return;try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))return}catch(e){return}
   import('./vendor/rider3d.js').then(m=>{try{R3=m.makeRider(glc,Math.min(2,devicePixelRatio||1));glc.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;gl=false;el.classList.remove('gl')})}catch(e){R3=null}}).catch(()=>{})};
  setTimeout(()=>(window.requestIdleCallback||setTimeout)(load3D),4000);
+ /* coming back to the homepage from a project: he sprints by once, if he hasn't ridden in the last 30 s */
+ window.__homeAgain=()=>{const n=performance.now();if(rm.matches||state!=='idle'||n-lastRideEnd<30000)return;sprintRide=true;firstRide=false;nextAt=n+1300};
  const fmtT=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}.${String((t*100|0)%100).padStart(2,'0')}`;
  let rtTimer=0;const showTime=(t,wallX,leftWall,routeY)=>{rt.textContent=fmtT(t);rt.classList.remove('in');void rt.offsetWidth;const w=rt.offsetWidth;
   rt.style.left=(leftWall?wallX:wallX-w).toFixed(1)+'px';rt.style.top=(routeY+14).toFixed(1)+'px';rt.classList.add('in');clearTimeout(rtTimer);rtTimer=setTimeout(()=>rt.classList.remove('in'),1500)};
@@ -560,15 +563,19 @@ const MAP={lines:[],ripples:[],yAt:null};
  cv.addEventListener('click',()=>ding());
  cv.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')ding()});
  let nextDir=1,firstRide=true;const begin=()=>{const n=nearest();if(!n)return false;if(firstRide&&MAP.lines.indexOf(n)<Math.floor(MAP.lines.length/2))return false;firstRide=false;L=n;cdir=nextDir;nextDir=-nextDir;
-  const w0=geom(L,0).w;cf=cdir>0?-40/w0:1+40/w0;const q=geom(L,cf),q2=geom(L,cf+cdir*.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);v=SPD;state='ride';
+  const w0=geom(L,0).w;cf=cdir>0?-40/w0:1+40/w0;const q=geom(L,cf),q2=geom(L,cf+cdir*.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);sprint=sprintRide?1:0;sprintRide=false;SPD=SPD0*(sprint?2:1);TURN=TURN0*(sprint?1.5:1);v=SPD;state='ride';
   gl=!!R3;el.classList.toggle('gl',gl);rideT=0;timing=false;timed=false;rt.classList.remove('in');leanS=0;pedal=1;if(gl){R3.setDpr(Math.min(2,devicePixelRatio||1));place();R3.update({ang,crank,dist,lean:0,z:0,vz:0,wob:0,bob:1,night:document.documentElement.hasAttribute('data-night')})}
   el.classList.add('on');return true};
  const tick=ts=>{requestAnimationFrame(tick);if(document.hidden||homeEl.hidden){last=0;return}const dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;
-  if(state==='idle'){if(rm.matches||ts<nextAt)return;if(!begin()){nextAt=ts+3000;return}}
-  if(state==='leaving'){if(ts>nextAt-1){state='idle';nextAt=ts+120000+Math.random()*120000}return}
+  if(state==='idle'){if(rm.matches)return;
+   if(sprintRide){if(ts<nextAt)return}
+   else if(firstRide){if(ts-tStart<5000||ts-lastScrollAt<1500)return}
+   else if(ts<nextAt)return;
+   if(!begin()){if(!firstRide||sprintRide)nextAt=ts+3000;if(sprintRide)sprintRide=false;return}}
+  if(state==='leaving'){if(ts>nextAt-1){state='idle';lastRideEnd=ts;nextAt=ts+120000+Math.random()*120000}return}
   const w=geom(L,0).w;cf+=cdir*SPD*dt/w;
   {const a=geom(L,0).x,b=geom(L,1).x;if((cdir>0&&x>b+42)||(cdir<0&&x<a-42)){el.classList.remove('on');state='leaving';nextAt=ts+300;return}}
-  const lead=Math.min(1,Math.max(0,cf+cdir*24/w)),q=geom(L,lead);
+  const lead=Math.min(1,Math.max(0,cf+cdir*(sprint?40:24)/w)),q=geom(L,lead);
   /* steer toward a point just ahead on the route with a limited turn rate */
   const dx=q.x-x,dy=q.y-y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));
   const vt=cf>.98||cf<.02?SPD:Math.max(SPD*.55,Math.min(SPD*1.6,d*2.4));v+=(vt-v)*Math.min(1,dt*4);
@@ -586,9 +593,9 @@ const MAP={lines:[],ripples:[],yAt:null};
   {const a=geom(L,0).x,b=geom(L,1).x,xf=x+Math.cos(ang)*15;if(!timing&&!timed&&(cdir>0?xf>=a:xf<=b))timing=true;if(timing)rideT+=dt;
    if(timing&&(cdir>0?xf>=b:xf<=a)){timing=false;timed=true;const e=geom(L,cdir>0?1:0);showTime(rideT,cdir>0?b:a,cdir<0,e.y)}}
   draw(Math.floor(dist/11)%4);place();
-  if(gl&&R3){if(z===0&&!hop)crank+=v*dt*.065;pedal+=((z>0?0:1)-pedal)*Math.min(1,dt*8);const om=dt>0?turn/dt:0;leanS+=(Math.max(-.14,Math.min(.14,om*.10))-leanS)*(1-Math.exp(-dt*6));
+  if(gl&&R3){if(z===0&&!hop)crank+=v*dt*(sprint?.05:.065);pedal+=((z>0?0:1)-pedal)*Math.min(1,dt*8);const om=dt>0?turn/dt:0;leanS+=(Math.max(-.14,Math.min(.14,om*.10))-leanS)*(1-Math.exp(-dt*6));
    dg.style.top=(44-z*.6*.574).toFixed(1)+'px';
-   try{R3.update({ang,crank,dist,lean:leanS,z,vz,wob,bob:pedal,pitch,crouch,night:document.documentElement.hasAttribute('data-night')})}catch(e){R3=null;gl=false;el.classList.remove('gl')}}};
+   try{R3.update({ang,crank,dist,lean:leanS,z,vz,wob,bob:pedal,pitch,crouch,sprint:sprint*pedal,night:document.documentElement.hasAttribute('data-night')})}catch(e){R3=null;gl=false;el.classList.remove('gl')}}};
  requestAnimationFrame(tick);
 })();
 let io=null;
@@ -609,7 +616,8 @@ const syncNight=()=>{if(night)R.setAttribute('data-night','');else R.removeAttri
 document.addEventListener('click',e=>{if(!e.target.closest('.night'))return;night=!night;try{localStorage.setItem('night',night?'1':'0')}catch(err){}syncNight()});
 /* links that leave the site (resume, social, articles, PDFs) open in a new tab; links within the site stay put */
 const ext=root=>root.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h.startsWith('#')||h.startsWith('mailto:'))return;a.target='_blank';a.rel='noopener'});
-addEventListener('hashchange',()=>{show();syncNight();ext(document)});show();syncNight();ext(document);
+addEventListener('hashchange',()=>{show();syncNight();ext(document)});
+addEventListener('hashchange',e=>{if(!/#[a-z]/.test(location.hash)&&/#[a-z]/.test(new URL(e.oldURL).hash)&&window.__homeAgain)window.__homeAgain()});show();syncNight();ext(document);
 /* lightbox: click an image on a project page to see it large; arrows or swipe to flip through the page's images; Esc, click outside or swipe down to close */
 (()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('figcaption');let list=[],i=0,back=null;
  const onHome=()=>!document.getElementById('home').hidden;

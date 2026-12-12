@@ -57,12 +57,13 @@ export function makeRider(canvas,dpr){
   shYaw.rotation.y=psi;shadow.scale.set(62*(1+Yh*.005),22*(1+Yh*.005),1);shadow.position.set(0,.05,0);shYaw.position.set(Yh*.22,0,Yh*.12);smat.opacity=smat.userData.a*(1-Math.min(.55,Yh/70));
   for(const wh of wheels)wh.rotation.z=-st.dist/10;
   const th=st.crank,dip=Math.max(st.wob>0?3*(st.wob/.5)**2:0,(st.crouch||0)*4.5),p=st.bob==null?1:st.bob;
-  const hipY=30.9-dip*.5,SH=V(6.2-dip*.3,38.9-dip+.4*p*Math.sin(2*th+.6),.5*p*Math.sin(th)),HP=V(-7.4,hipY+1,0);
+  const sp=st.sprint||0,hipY=30.9-dip*.5+sp*2.6,hipX=-7.6+sp*4,SH=V(6.2+sp*2.5-dip*.3,38.9-dip+sp*1.2+(.4+sp*.8)*p*Math.sin(2*th+.6),(.5+sp*1.5)*p*Math.sin(th)),HP=V(hipX+.2,hipY+1,0);
+  lean.rotation.x+=sp*.16*Math.sin(th)*p;
   tube(torso,HP,SH,0,torsoG);hipB.position.copy(HP);shB.position.copy(SH);
   head.position.set(SH.x+4.3,SH.y+3.1-.0,SH.z*.5);hel.position.set(SH.x+4.2,SH.y+3.5,SH.z*.5);
   for(let i=0;i<2;i++){const s=i?1:-1,ph=th+(i?0:Math.PI),px=BB.x+CR*Math.cos(-ph),py=BB.y+CR*Math.sin(-ph);
    tube(crank[i],a.set(BB.x,BB.y,s*1.9),b.set(px,py,s*1.9),.6);
-   const fx=px+.3,fy=py+1.3,hx=-7.6,hy=hipY;let dx=fx-hx,dy=fy-hy,dd=Math.min(Math.hypot(dx,dy),(L1+L2)*.995);
+   const fx=px+.3,fy=py+1.3,hx=hipX,hy=hipY;let dx=fx-hx,dy=fy-hy,dd=Math.min(Math.hypot(dx,dy),(L1+L2)*.995);
    const base=Math.atan2(dy,dx),al=Math.acos(Math.max(-1,Math.min(1,(L1*L1+dd*dd-L2*L2)/(2*L1*dd)))),kx=hx+L1*Math.cos(base+al),ky=hy+L1*Math.sin(base+al);
    tube(thigh[i],a.set(hx,hy,s*HIPZ),b.set(kx,ky,s*KNEEZ),0,thighG);tube(shin[i],a.set(kx,ky,s*KNEEZ),b.set(fx,fy,s*FOOTZ),0,shinG);knee[i].position.set(kx,ky,s*KNEEZ);
    shoe[i].position.set(fx+1.0,fy-.5,s*FOOTZ);shoe[i].rotation.z=-.12+.22*Math.sin(-ph+1.2);
