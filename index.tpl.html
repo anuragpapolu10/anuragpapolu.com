@@ -536,7 +536,7 @@ const MAP={lines:[],ripples:[],yAt:null};
   /* jumps: launched by plucks, simple gravity, wobble on landing */
   if(vz>0||z>0){vz-=900*dt;z=Math.max(0,z+vz*dt);if(z===0&&vz<0){vz=0;wob=.5}}
   if(wob>0)wob=Math.max(0,wob-dt);const wa=wob>0?Math.sin(wob*40)*wob*.25:0;
-  draw(Math.floor(dist/2.5)%4,state!=='ride'&&state!=='travel');place(x,y,ang+wa)};
+  draw(Math.floor(dist/5)%4,state!=='ride'&&state!=='travel');place(x,y,ang+wa)};
  requestAnimationFrame(tick);
 })();
 let io=null;
