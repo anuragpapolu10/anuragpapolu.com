@@ -50,9 +50,9 @@ h1,h2,.name{color:var(--pin)}
 #topo{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 3s ease}
 #topo.on{opacity:1}
 #home,#project{position:relative;z-index:1}
-#rider{position:absolute;left:0;top:0;width:26px;height:58px;z-index:4;pointer-events:none;opacity:0;transition:opacity .8s;will-change:transform,filter;filter:drop-shadow(1.5px 2px 1.2px rgba(20,18,60,.28))}
+#rider{position:absolute;left:0;top:0;width:80px;height:80px;z-index:4;pointer-events:none;opacity:0;will-change:transform,filter,clip-path;filter:drop-shadow(1.5px 2px 1.2px rgba(20,18,60,.28))}
 #rider.on{opacity:1}
-#rider .body{position:absolute;inset:0;will-change:transform}
+#rider .body{position:absolute;left:27px;top:11px;width:26px;height:58px;will-change:transform}
 #rider canvas{position:absolute;inset:0;width:26px;height:58px;pointer-events:auto;cursor:pointer}
 :root[data-night] #rider{filter:drop-shadow(1.5px 2px 1.2px rgba(0,0,0,.5))}
 #rider .ding{position:absolute;left:50%;top:-6px;font:700 12px/1 Barlow,sans-serif;color:var(--pin);opacity:0;pointer-events:none;white-space:nowrap}
@@ -508,10 +508,11 @@ const MAP={lines:[],ripples:[],yAt:null};
  /* he shows up now and then: rides one route from one end to the other, then fades away until next time */
  let L=null,cf=0,cdir=1,state='idle',nextAt=performance.now()+9000,x=0,y=0,ang=0,v=0,dist=0,z=0,vz=0,wob=0,last=0;
  const geom=(l,ff)=>{const rc=l.el.getBoundingClientRect(),hr=homeEl.getBoundingClientRect(),sy=rc.height/70,fc=Math.min(1,Math.max(0,ff));
-  return {x:rc.left-hr.left+fc*rc.width,y:rc.top-hr.top+MAP.yAt(l,fc)*sy,w:rc.width}};
+  return {x:rc.left-hr.left+ff*rc.width,y:rc.top-hr.top+MAP.yAt(l,fc)*sy,w:rc.width}};
  const nearest=()=>{let best=null,bd=1e9;const mid=innerHeight*.55;for(const l of MAP.lines){const rc=l.el.getBoundingClientRect();if(rc.bottom<0||rc.top>innerHeight)continue;const d=Math.abs(rc.top+rc.height/2-mid);if(d<bd){bd=d;best=l}}return best};
  const place=()=>{const s=1+z*.012,w=wob>0?Math.sin(wob*40)*wob*.25:0;
-  el.style.transform=`translate3d(${(x-13).toFixed(2)}px,${(y-29).toFixed(2)}px,0)`;
+  el.style.transform=`translate3d(${(x-40).toFixed(2)}px,${(y-40).toFixed(2)}px,0)`;
+  if(L){const a=geom(L,0).x,b=geom(L,1).x,ol=x-40;el.style.clipPath=`inset(-20px ${Math.max(0,Math.min(80,ol+80-b)).toFixed(1)}px -20px ${Math.max(0,Math.min(80,a-ol)).toFixed(1)}px)`}
   body.style.transform=`rotate(${((ang+w)*57.2958+90).toFixed(2)}deg) scale(${s.toFixed(3)})`;
   if(z>.5)el.style.filter=`drop-shadow(${(1.5+z*.35).toFixed(1)}px ${(2+z*.35).toFixed(1)}px ${(1.2+z*.06).toFixed(1)}px rgba(20,18,60,${(.28-Math.min(.16,z*.003)).toFixed(3)}))`;else el.style.filter=''};
  MAP.onPluck=(l,p,d)=>{if(l!==L||state!=='ride')return;const f=(x-geom(l,0).x)/geom(l,0).w,near=Math.exp(-(((p-f)*3)**2))*.8+.2,amp=Math.min(1,Math.abs(d)/18)*near;if(amp<.08)return;vz=Math.max(vz,90+300*amp)};
@@ -520,17 +521,18 @@ const MAP={lines:[],ripples:[],yAt:null};
  let lastDing=0;const ding=sound=>{const n=performance.now();if(n-lastDing<600)return;lastDing=n;dg.classList.remove('go');void dg.offsetWidth;dg.classList.add('go');if(sound)bell()};
  cv.addEventListener('click',()=>ding(1));
  cv.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;ding(navigator.userActivation?navigator.userActivation.hasBeenActive:false)});
- let nextDir=1;const begin=()=>{L=nearest();if(!L)return false;cdir=nextDir;nextDir=-nextDir;cf=cdir>0?0:1;const q=geom(L,cf),q2=geom(L,cf+cdir*.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);v=SPD;state='ride';el.classList.add('on');return true};
+ let nextDir=1,firstRide=true;const begin=()=>{const n=nearest();if(!n)return false;if(firstRide&&MAP.lines.indexOf(n)<Math.floor(MAP.lines.length/2))return false;firstRide=false;L=n;cdir=nextDir;nextDir=-nextDir;
+  const w0=geom(L,0).w;cf=cdir>0?-40/w0:1+40/w0;const q=geom(L,cf),q2=geom(L,cf+cdir*.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);v=SPD;state='ride';el.classList.add('on');return true};
  const tick=ts=>{requestAnimationFrame(tick);if(document.hidden||homeEl.hidden){last=0;return}const dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;
   if(state==='idle'){if(rm.matches||ts<nextAt)return;if(!begin()){nextAt=ts+3000;return}}
   if(state==='leaving'){if(ts>nextAt-1){state='idle';nextAt=ts+45000+Math.random()*45000}return}
   const w=geom(L,0).w;cf+=cdir*SPD*dt/w;
-  if(cf>=1.06||cf<=-.06){el.classList.remove('on');state='leaving';nextAt=ts+900;return}
+  {const a=geom(L,0).x,b=geom(L,1).x;if((cdir>0&&x>b+42)||(cdir<0&&x<a-42)){el.classList.remove('on');state='leaving';nextAt=ts+300;return}}
   const lead=Math.min(1,Math.max(0,cf+cdir*24/w)),q=geom(L,lead);
   /* steer toward a point just ahead on the route with a limited turn rate */
   const dx=q.x-x,dy=q.y-y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));
-  const vt=cf>1||cf<0?SPD:Math.max(SPD*.55,Math.min(SPD*1.6,d*2.4));v+=(vt-v)*Math.min(1,dt*4);
-  if(d>1.5){const lim=TURN*dt;ang+=Math.max(-lim,Math.min(lim,da))}
+  const vt=cf>.98||cf<.02?SPD:Math.max(SPD*.55,Math.min(SPD*1.6,d*2.4));v+=(vt-v)*Math.min(1,dt*4);
+  if(d>1.5&&(q.x-x)*cdir>0){const lim=TURN*dt;ang+=Math.max(-lim,Math.min(lim,da))}
   x+=Math.cos(ang)*v*dt;y+=Math.sin(ang)*v*dt;dist+=v*dt;
   /* jumps: launched by plucks, simple gravity, wobble on landing */
   if(vz>0||z>0){vz-=900*dt;z=Math.max(0,z+vz*dt);if(z===0&&vz<0){vz=0;wob=.5}}
