@@ -51,8 +51,11 @@ h1,h2,.name{color:var(--pin)}
 #topo.on{opacity:1}
 #home,#project{position:relative;z-index:1}
 /* click to enlarge on project pages */
-#project .work img:not(.yt img),#project .masonry img{cursor:zoom-in}
-@media (hover:hover){#project .work img,#project .masonry img{transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease}
+#project .work img:not(.yt img),#project .masonry img,#home .stop .media>img{cursor:zoom-in}
+@media (hover:hover){#home .stop .media:has(>img){transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease}
+ #home .stop .media:has(>img):hover{transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(20,18,60,.4)}
+ :root[data-night] #home .stop .media:has(>img):hover{box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}
+ #project .work img,#project .masonry img{transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease}
  #project .work img:not(.yt img):hover,#project .masonry img:hover{transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(20,18,60,.4)}
  :root[data-night] #project .work img:hover,:root[data-night] #project .masonry img:hover{box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(12,10,24,.88);display:grid;place-items:center;opacity:0;transition:opacity .22s ease}
@@ -62,6 +65,7 @@ h1,h2,.name{color:var(--pin)}
 #lb.open figure{transform:none}
 #lb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:4px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6);background:#fff}
 #lb figcaption{color:#e9e6f2;font:500 14px/1.4 Barlow,sans-serif;max-width:70ch;text-align:center}
+#lb figcaption a{color:#fff;font-weight:700;margin-left:10px;white-space:nowrap}
 #lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;font:400 30px/1 Barlow,sans-serif;width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
 #lb button:hover{background:rgba(255,255,255,.24)}
 #lb .lbx{top:16px;right:16px}
@@ -580,12 +584,15 @@ document.addEventListener('click',e=>{if(!e.target.closest('.night'))return;nigh
 addEventListener('hashchange',()=>{show();syncNight()});show();syncNight();
 /* lightbox: click an image on a project page to see it large; arrows or swipe to flip through the page's images; Esc, click outside or swipe down to close */
 (()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('figcaption');let list=[],i=0,back=null;
- const pick=()=>[...document.querySelectorAll('#project .work img, #project .masonry img')].filter(x=>!x.closest('.yt,a'));
- const showI=()=>{const src=list[i];im.src=src.currentSrc||src.src;im.alt=src.alt||'';cap.textContent=list.length>1?`${i+1} / ${list.length}`:''};
+ const onHome=()=>!document.getElementById('home').hidden;
+ const pick=()=>onHome()?[...document.querySelectorAll('#home .stop .media>img')]:[...document.querySelectorAll('#project .work img, #project .masonry img')].filter(x=>!x.closest('.yt,a'));
+ const showI=()=>{const src=list[i];im.src=src.currentSrc||src.src;im.alt=src.alt||'';const n=list.length>1?`${i+1} / ${list.length}`:'';
+  if(onHome()){const st=src.closest('.stop'),hc=st&&st.querySelector('.hcap'),a=st&&st.querySelector('h2 a');cap.textContent=(hc?hc.textContent+'  ·  ':'')+n;if(a){const l=document.createElement('a');l.href=a.getAttribute('href');l.textContent='See the project →';cap.append(l)}}
+  else cap.textContent=n};
  const open=el=>{list=pick();i=Math.max(0,list.indexOf(el));back=document.activeElement;lb.classList.toggle('one',list.length<2);showI();lb.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>lb.classList.add('open'));lb.querySelector('.lbx').focus()};
  const close=()=>{if(lb.hidden)return;lb.classList.remove('open');document.documentElement.style.overflow='';setTimeout(()=>{lb.hidden=true;im.removeAttribute('src')},220);if(back&&back.focus)back.focus()};
  const step=d=>{if(list.length<2)return;i=(i+d+list.length)%list.length;showI()};
- document.getElementById('project').addEventListener('click',e=>{const t=e.target.closest('img');if(t&&pick().includes(t)){e.preventDefault();open(t)}});
+ for(const id of ['project','home'])document.getElementById(id).addEventListener('click',e=>{const t=e.target.closest('img');if(t&&pick().includes(t)){e.preventDefault();open(t)}});
  lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')close()});
  lb.querySelector('.lbx').addEventListener('click',close);lb.querySelector('.lbp').addEventListener('click',()=>step(-1));lb.querySelector('.lbn').addEventListener('click',()=>step(1));
  addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')].filter(b=>b.offsetParent);const k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
