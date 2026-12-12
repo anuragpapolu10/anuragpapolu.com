@@ -491,8 +491,8 @@ const MAP={lines:[],ripples:[],yAt:null};
 })();
 /* a tiny top-down pixel cyclist that cruises the routes, hops to the route you're reading, gets launched by plucks and rings a bell */
 (()=>{const el=document.getElementById('rider'),cv=el.querySelector('canvas'),g=cv.getContext('2d'),sh=el.querySelector('.shadow'),dg=el.querySelector('.ding'),homeEl=document.getElementById('home');
- const PAL={k:'#25233f',p:'#ff3c80',g:'#8c8aa6',s:'#e3a77d',h:'#2b1d18',b:'#1c1ad6',l:'#33317a',o:'#ff7a1a'};
- const A=["......kk......","......kk......","......kk......","......kk......","..gggppppggg..","..s...pp...s..","...b..hh..b...","...b.hhhh.b...","....bhhhhb....","....bbhhbb....","....bbbbbb....","....bbbbbb....",".....lppl.....","....l.pp.l....","...o..pp..l...","......pp...o..","......kk......","......kk......","......kk......","......kk......","......kk......",".............."];
+ const PAL={k:'#25233f',p:'#ff3c80',g:'#56546e',s:'#e3a77d',y:'#ffd23f',v:'#25233f',b:'#1c1ad6',l:'#33317a',o:'#ff7a1a'};
+ const A=["......kk......","......kk......","......kk......","....s.kk.s....","....ggppgg....","....b.pp.b....","....b.yy.b....","....byvvyb....","....byyyyb....","....bbyybb....","....bbbbbb....","....bbbbbb....",".....lppl.....","....l.pp.l....","...o..pp..l...","......pp...o..","......kk......","......kk......","......kk......","......kk......","......kk......",".............."];
  /* pedaling, seen from above: feet sit right beside the frame and move fore and aft with the cranks */
  const legs=(lf,rf,lout)=>{const R=A.slice(0,12).concat(A.slice(16));const mid=[];for(let y=12;y<16;y++){let row=[...'......pp......'];
    if(lout){if(y===12)row[5]='l';if(y===13){row[4]='l'}if(y===14)row[3]='o'}else{if(y<lf)row[5]='l';if(y===lf)row[5]='o'}
