@@ -73,12 +73,16 @@ h1,h2,.name{color:var(--pin)}
 #lb .lbn{right:16px;top:50%;margin-top:-24px}
 #lb.one .lbp,#lb.one .lbn{display:none}
 @media (max-width:600px){#lb .lbp,#lb .lbn{display:none}#lb img{max-height:78vh}}
-#rider{position:absolute;left:0;top:0;width:80px;height:80px;z-index:4;pointer-events:none;opacity:0;will-change:transform,filter,clip-path;filter:drop-shadow(1.5px 2px 1.2px rgba(20,18,60,.28))}
+#rider{position:absolute;left:0;top:0;width:128px;height:128px;z-index:4;pointer-events:none;opacity:0;will-change:transform,filter,clip-path;filter:drop-shadow(1.5px 2px 1.2px rgba(20,18,60,.28))}
 #rider.on{opacity:1}
-#rider .body{position:absolute;left:27px;top:11px;width:26px;height:58px;will-change:transform}
+#rider .body{position:absolute;left:51px;top:59px;width:26px;height:58px;will-change:transform}
+#rider canvas.gl{position:absolute;inset:0;width:128px;height:128px;pointer-events:none;display:none}
+#rider.gl{filter:none!important}#rider.gl canvas.gl{display:block}#rider.gl .body canvas{opacity:0}
+#rtime{position:absolute;left:0;top:0;z-index:4;pointer-events:none;font:500 12px/1 Barlow,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;padding:3px 6px;border:1px solid currentColor;border-radius:2px;color:var(--ink);background:var(--bg);white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .4s ease,transform .16s ease-out;visibility:hidden}
+#rtime.in{opacity:1;transform:none;visibility:visible;transition:opacity .16s ease-out,transform .16s ease-out}
 #rider canvas{position:absolute;inset:0;width:26px;height:58px;pointer-events:auto;cursor:pointer}
 :root[data-night] #rider{filter:drop-shadow(1.5px 2px 1.2px rgba(0,0,0,.5))}
-#rider .ding{position:absolute;left:50%;top:-6px;font:700 12px/1 Barlow,sans-serif;color:var(--pin);opacity:0;pointer-events:none;white-space:nowrap}
+#rider .ding{position:absolute;left:50%;top:44px;font:700 12px/1 Barlow,sans-serif;color:var(--pin);opacity:0;pointer-events:none;white-space:nowrap}
 #rider .ding.go{animation:ding .9s ease-out}
 @keyframes ding{0%{opacity:0;transform:translate(-50%,0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-18px)}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -174,7 +178,7 @@ h2 a:hover{color:var(--pin)}
 <body>
 <canvas id="topo" aria-hidden="true"></canvas>
 <div id="home">
-<div id="rider" aria-hidden="true"><div class="body"><canvas width="52" height="116"></canvas></div><b class="ding">ding!</b></div>
+<div id="rider" aria-hidden="true"><canvas class="gl" width="128" height="128"></canvas><div class="body"><canvas width="52" height="116"></canvas></div><b class="ding">ding!</b></div><b id="rtime" aria-hidden="true"></b>
 <div class="wrap">
   <main class="feed" id="feed" aria-label="Projects"></main>
   <aside class="side">
@@ -518,7 +522,7 @@ const MAP={lines:[],ripples:[],yAt:null};
 })();
 /* a tiny top-down pixel cyclist that cruises the routes, hops to the route you're reading, gets launched by plucks and says ding.
    It steers like a bike: it chases a point that moves along the route, with a limited turning rate, so every turn is a smooth arc. */
-(()=>{const el=document.getElementById('rider'),body=el.querySelector('.body'),cv=el.querySelector('canvas'),g=cv.getContext('2d'),dg=el.querySelector('.ding'),homeEl=document.getElementById('home');
+(()=>{const el=document.getElementById('rider'),body=el.querySelector('.body'),cv=el.querySelector('.body canvas'),g=cv.getContext('2d'),dg=el.querySelector('.ding'),homeEl=document.getElementById('home');
  const PAL={k:'#25233f',p:'#ff3c80',g:'#56546e',s:'#e3a77d',y:'#ffd23f',v:'#25233f',b:'#1c1ad6',c:'#4643f0',l:'#25233f',o:'#ff7a1a'};
  /* drawn after a top-down road cyclist: long thin wheels, drop bars, arms reaching forward, helmet, wide back */
  const TOP=["......k......","......k......","......k......","......k......","......k......","......p......","...s..p..s...","...gggpggg...","...s..y..s...","...s.yyy.s...","..s.yvyvy.s..","..s.yvyvy.s..","..bbyyyyybb..",".bbbbyyybbbb.",".bbbbbbbbbbb.",".bbcbbbbbcbb.","..bbbbbbbbb..","..bbbbbbbbb..","...bbbbbbb..."];
@@ -534,20 +538,30 @@ const MAP={lines:[],ripples:[],yAt:null};
  const SPD=120,TURN=5.5;
  /* he shows up now and then: rides one route from one end to the other, then fades away until next time */
  let L=null,cf=0,cdir=1,state='idle',nextAt=performance.now()+9000,x=0,y=0,ang=0,v=0,dist=0,z=0,vz=0,wob=0,last=0;
+ /* 3D look (NYT "little athletes" style): loaded a few seconds after the page, swapped in only between rides; the pixel sprite is the fallback */
+ let R3=null,gl=false,crank=0,leanS=0,pedal=1,rideT=0,timing=false,timed=false;const glc=el.querySelector('canvas.gl'),rt=document.getElementById('rtime');
+ const load3D=()=>{if(rm.matches||(navigator.connection&&navigator.connection.saveData))return;try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))return}catch(e){return}
+  import('./vendor/rider3d.js').then(m=>{try{R3=m.makeRider(glc,Math.min(2,devicePixelRatio||1));glc.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;gl=false;el.classList.remove('gl')})}catch(e){R3=null}}).catch(()=>{})};
+ setTimeout(()=>(window.requestIdleCallback||setTimeout)(load3D),4000);
+ const fmtT=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}.${String((t*100|0)%100).padStart(2,'0')}`;
+ let rtTimer=0;const showTime=(t,wallX,leftWall,routeY)=>{rt.textContent=fmtT(t);rt.classList.remove('in');void rt.offsetWidth;const w=rt.offsetWidth;
+  rt.style.left=(leftWall?wallX:wallX-w).toFixed(1)+'px';rt.style.top=(routeY+14).toFixed(1)+'px';rt.classList.add('in');clearTimeout(rtTimer);rtTimer=setTimeout(()=>rt.classList.remove('in'),1500)};
  const geom=(l,ff)=>{const rc=l.el.getBoundingClientRect(),hr=homeEl.getBoundingClientRect(),sy=rc.height/70,fc=Math.min(1,Math.max(0,ff));
   return {x:rc.left-hr.left+ff*rc.width,y:rc.top-hr.top+MAP.yAt(l,fc)*sy,w:rc.width}};
  const nearest=()=>{let best=null,bd=1e9;const mid=innerHeight*.55;for(const l of MAP.lines){const rc=l.el.getBoundingClientRect();if(rc.bottom<0||rc.top>innerHeight)continue;const d=Math.abs(rc.top+rc.height/2-mid);if(d<bd){bd=d;best=l}}return best};
  const place=()=>{const s=1+z*.012,w=wob>0?Math.sin(wob*40)*wob*.25:0;
-  el.style.transform=`translate3d(${(x-40).toFixed(2)}px,${(y-40).toFixed(2)}px,0)`;
-  if(L){const a=geom(L,0).x,b=geom(L,1).x,ol=x-40;el.style.clipPath=`inset(-20px ${Math.max(0,Math.min(80,ol+80-b)).toFixed(1)}px -20px ${Math.max(0,Math.min(80,a-ol)).toFixed(1)}px)`}
+  el.style.transform=`translate3d(${(x-64).toFixed(2)}px,${(y-88).toFixed(2)}px,0)`;
+  if(L){const a=geom(L,0).x,b=geom(L,1).x,ol=x-64;el.style.clipPath=`inset(-20px ${Math.max(0,Math.min(128,ol+128-b)).toFixed(1)}px -20px ${Math.max(0,Math.min(128,a-ol)).toFixed(1)}px)`}
   body.style.transform=`rotate(${((ang+w)*57.2958+90).toFixed(2)}deg) scale(${s.toFixed(3)})`;
-  if(z>.5)el.style.filter=`drop-shadow(${(1.5+z*.35).toFixed(1)}px ${(2+z*.35).toFixed(1)}px ${(1.2+z*.06).toFixed(1)}px rgba(20,18,60,${(.28-Math.min(.16,z*.003)).toFixed(3)}))`;else el.style.filter=''};
+  if(gl)return;if(z>.5)el.style.filter=`drop-shadow(${(1.5+z*.35).toFixed(1)}px ${(2+z*.35).toFixed(1)}px ${(1.2+z*.06).toFixed(1)}px rgba(20,18,60,${(.28-Math.min(.16,z*.003)).toFixed(3)}))`;else el.style.filter=''};
  MAP.onPluck=(l,p,d)=>{if(l!==L||state!=='ride')return;const f=(x-geom(l,0).x)/geom(l,0).w,near=Math.exp(-(((p-f)*3)**2))*.8+.2,amp=Math.min(1,Math.abs(d)/18)*near;if(amp<.08)return;vz=Math.max(vz,90+300*amp)};
  let lastDing=0;const ding=()=>{const n=performance.now();if(n-lastDing<600)return;lastDing=n;dg.classList.remove('go');void dg.offsetWidth;dg.classList.add('go')};
  cv.addEventListener('click',()=>ding());
  cv.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')ding()});
  let nextDir=1,firstRide=true;const begin=()=>{const n=nearest();if(!n)return false;if(firstRide&&MAP.lines.indexOf(n)<Math.floor(MAP.lines.length/2))return false;firstRide=false;L=n;cdir=nextDir;nextDir=-nextDir;
-  const w0=geom(L,0).w;cf=cdir>0?-40/w0:1+40/w0;const q=geom(L,cf),q2=geom(L,cf+cdir*.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);v=SPD;state='ride';el.classList.add('on');return true};
+  const w0=geom(L,0).w;cf=cdir>0?-40/w0:1+40/w0;const q=geom(L,cf),q2=geom(L,cf+cdir*.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);v=SPD;state='ride';
+  gl=!!R3;el.classList.toggle('gl',gl);rideT=0;timing=false;timed=false;rt.classList.remove('in');leanS=0;pedal=1;if(gl){R3.setDpr(Math.min(2,devicePixelRatio||1));place();R3.update({ang,crank,dist,lean:0,z:0,vz:0,wob:0,bob:1,night:document.documentElement.hasAttribute('data-night')})}
+  el.classList.add('on');return true};
  const tick=ts=>{requestAnimationFrame(tick);if(document.hidden||homeEl.hidden){last=0;return}const dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;
   if(state==='idle'){if(rm.matches||ts<nextAt)return;if(!begin()){nextAt=ts+3000;return}}
   if(state==='leaving'){if(ts>nextAt-1){state='idle';nextAt=ts+120000+Math.random()*120000}return}
@@ -557,12 +571,20 @@ const MAP={lines:[],ripples:[],yAt:null};
   /* steer toward a point just ahead on the route with a limited turn rate */
   const dx=q.x-x,dy=q.y-y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));
   const vt=cf>.98||cf<.02?SPD:Math.max(SPD*.55,Math.min(SPD*1.6,d*2.4));v+=(vt-v)*Math.min(1,dt*4);
-  if(d>1.5&&(q.x-x)*cdir>0){const lim=TURN*dt;ang+=Math.max(-lim,Math.min(lim,da))}
+  let turn=0;if(d>1.5&&(q.x-x)*cdir>0){const lim=TURN*dt;turn=Math.max(-lim,Math.min(lim,da));ang+=turn}
   x+=Math.cos(ang)*v*dt;y+=Math.sin(ang)*v*dt;dist+=v*dt;
+  /* stay glued to the line when it moves under him (rolling waves, plucks, scroll jumps) */
+  {const g0=geom(L,0),fx=(x-g0.x)/g0.w;if(fx>-.1&&fx<1.1){const gy=geom(L,fx).y;y+=(gy-y)*Math.min(1,dt*12)}}
   /* jumps: launched by plucks, simple gravity, wobble on landing */
   if(vz>0||z>0){vz-=900*dt;z=Math.max(0,z+vz*dt);if(z===0&&vz<0){vz=0;wob=.5}}
   if(wob>0)wob=Math.max(0,wob-dt);
-  draw(Math.floor(dist/11)%4);place()};
+  /* race clock: wall to wall, measured at the front axle */
+  {const a=geom(L,0).x,b=geom(L,1).x,xf=x+Math.cos(ang)*15;if(!timing&&!timed&&(cdir>0?xf>=a:xf<=b))timing=true;if(timing)rideT+=dt;
+   if(timing&&(cdir>0?xf>=b:xf<=a)){timing=false;timed=true;const e=geom(L,cdir>0?1:0);showTime(rideT,cdir>0?b:a,cdir<0,e.y)}}
+  draw(Math.floor(dist/11)%4);place();
+  if(gl&&R3){if(z===0)crank+=v*dt*.065;pedal+=((z>0?0:1)-pedal)*Math.min(1,dt*8);const om=dt>0?turn/dt:0;leanS+=(Math.max(-.14,Math.min(.14,om*.10))-leanS)*(1-Math.exp(-dt*6));
+   dg.style.top=(44-z*.6*.574).toFixed(1)+'px';
+   try{R3.update({ang,crank,dist,lean:leanS,z,vz,wob,bob:pedal,night:document.documentElement.hasAttribute('data-night')})}catch(e){R3=null;gl=false;el.classList.remove('gl')}}};
  requestAnimationFrame(tick);
 })();
 let io=null;
