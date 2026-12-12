@@ -50,10 +50,10 @@ h1,h2,.name{color:var(--pin)}
 #topo{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 3s ease}
 #topo.on{opacity:1}
 #home,#project{position:relative;z-index:1}
-#rider{position:absolute;left:0;top:0;width:28px;height:44px;z-index:4;pointer-events:none;opacity:0;transition:opacity .8s;will-change:transform,filter;filter:drop-shadow(1.5px 2px 1.2px rgba(20,18,60,.28))}
+#rider{position:absolute;left:0;top:0;width:26px;height:58px;z-index:4;pointer-events:none;opacity:0;transition:opacity .8s;will-change:transform,filter;filter:drop-shadow(1.5px 2px 1.2px rgba(20,18,60,.28))}
 #rider.on{opacity:1}
 #rider .body{position:absolute;inset:0;will-change:transform}
-#rider canvas{position:absolute;inset:0;width:28px;height:44px;pointer-events:auto;cursor:pointer}
+#rider canvas{position:absolute;inset:0;width:26px;height:58px;pointer-events:auto;cursor:pointer}
 :root[data-night] #rider{filter:drop-shadow(1.5px 2px 1.2px rgba(0,0,0,.5))}
 #rider .ding{position:absolute;left:50%;top:-6px;font:700 12px/1 Barlow,sans-serif;color:var(--pin);opacity:0;pointer-events:none;white-space:nowrap}
 #rider .ding.go{animation:ding .9s ease-out}
@@ -148,7 +148,7 @@ h2 a:hover{color:var(--pin)}
 <body>
 <canvas id="topo" aria-hidden="true"></canvas>
 <div id="home">
-<div id="rider" aria-hidden="true"><div class="body"><canvas width="56" height="88"></canvas></div><b class="ding">ding!</b></div>
+<div id="rider" aria-hidden="true"><div class="body"><canvas width="52" height="116"></canvas></div><b class="ding">ding!</b></div>
 <div class="wrap">
   <main class="feed" id="feed" aria-label="Projects"></main>
   <aside class="side">
@@ -492,15 +492,17 @@ const MAP={lines:[],ripples:[],yAt:null};
 /* a tiny top-down pixel cyclist that cruises the routes, hops to the route you're reading, gets launched by plucks and rings a bell.
    It steers like a bike: it chases a point that moves along the route, with a limited turning rate, so every turn is a smooth arc. */
 (()=>{const el=document.getElementById('rider'),body=el.querySelector('.body'),cv=el.querySelector('canvas'),g=cv.getContext('2d'),dg=el.querySelector('.ding'),homeEl=document.getElementById('home');
- const PAL={k:'#25233f',p:'#ff3c80',g:'#56546e',s:'#e3a77d',y:'#ffd23f',v:'#25233f',b:'#1c1ad6',l:'#33317a',o:'#ff7a1a'};
- const A=["......kk......","......kk......","......kk......","....s.kk.s....","....ggppgg....","....b.pp.b....","....b.yy.b....","....byvvyb....","....byyyyb....","....bbyybb....","....bbbbbb....","....bbbbbb....",".....lppl.....","....l.pp.l....","...o..pp..l...","......pp...o..","......kk......","......kk......","......kk......","......kk......","......kk......",".............."];
+ const PAL={k:'#25233f',p:'#ff3c80',g:'#56546e',s:'#e3a77d',y:'#ffd23f',v:'#25233f',b:'#1c1ad6',c:'#4643f0',l:'#25233f',o:'#ff7a1a'};
+ /* drawn after a top-down road cyclist: long thin wheels, drop bars, arms reaching forward, helmet, wide back */
+ const TOP=["......k......","......k......","......k......","......k......","......k......","......p......","...s..p..s...","...gggpggg...","...s..y..s...","...s.yyy.s...","..s.yvyvy.s..","..s.yvyvy.s..","..bbyyyyybb..",".bbbbyyybbbb.",".bbbbbbbbbbb.",".bbcbbbbbcbb.","..bbbbbbbbb..","..bbbbbbbbb..","...bbbbbbb..."];
+ const BOT=[".....p.p.....",".....p.p.....","......k......","......k......","......k......","......k......","......k......"];
  /* pedaling, seen from above: feet sit right beside the frame and move fore and aft with the cranks */
- const legs=(lf,rf,lout)=>{const R=A.slice(0,12).concat(A.slice(16));const mid=[];for(let y=12;y<16;y++){let row=[...'......pp......'];
-   if(lout){if(y===12)row[5]='l';if(y===13){row[4]='l'}if(y===14)row[3]='o'}else{if(y<lf)row[5]='l';if(y===lf)row[5]='o'}
-   if(y<rf)row[8]='l';if(y===rf)row[8]='o';mid.push(row.join(''))}return R.slice(0,12).concat(mid,R.slice(12))};
- const CYC=[legs(14,15),legs(14,15),legs(15,14),legs(15,14)],STILL=legs(0,14,1);
- let lastFrame=-1;const draw=i=>{if(i===lastFrame)return;lastFrame=i;const rows=i<0?STILL:CYC[i];g.clearRect(0,0,56,88);
-  rows.forEach((row,y)=>{for(let x=0;x<14;x++){const c=row[x];if(c!=='.'){g.fillStyle=PAL[c];g.fillRect(x*4,y*4,4,4)}}})};
+ const legs=(lf,rf,lout)=>{const mid=[];for(let y=19;y<22;y++){const row=[...(y===20?'.....ppp.....':y===21?'......p......':'....bbbbb....')];
+   if(lout){if(y===19)row[3]='l';if(y===20)row[2]='l';if(y===21)row[1]='o'}else{if(y<lf)row[3]='l';if(y===lf)row[3]='o'}
+   if(y<rf)row[9]='l';if(y===rf)row[9]='o';mid.push(row.join(''))}return TOP.concat(mid,BOT)};
+ const CYC=[legs(21,20),legs(21,20),legs(20,21),legs(20,21)],STILL=legs(0,20,1);
+ let lastFrame=-1;const draw=i=>{if(i===lastFrame)return;lastFrame=i;const rows=i<0?STILL:CYC[i];g.clearRect(0,0,52,116);
+  rows.forEach((row,y)=>{for(let x=0;x<13;x++){const c=row[x];if(c!=='.'){g.fillStyle=PAL[c];g.fillRect(x*4,y*4,4,4)}}})};
  draw(-1);
  const SPD=38,TSPD=230,TURN=2.6;
  let L=null,cf=0,cdir=1,state='wait',tStart=performance.now(),pause=0,x=0,y=0,ang=0,v=0,dist=0,z=0,vz=0,wob=0,tgt=null,tgtSince=0,trav=null,last=0;
@@ -508,7 +510,7 @@ const MAP={lines:[],ripples:[],yAt:null};
   return {x:rc.left-hr.left+fc*rc.width,y:rc.top-hr.top+MAP.yAt(l,fc)*sy,w:rc.width}};
  const nearest=()=>{let best=null,bd=1e9;const mid=innerHeight*.55;for(const l of MAP.lines){const rc=l.el.getBoundingClientRect();if(rc.bottom<0||rc.top>innerHeight)continue;const d=Math.abs(rc.top+rc.height/2-mid);if(d<bd){bd=d;best=l}}return best};
  const place=()=>{const s=1+z*.012,w=wob>0?Math.sin(wob*40)*wob*.25:0;
-  el.style.transform=`translate3d(${(x-14).toFixed(2)}px,${(y-22).toFixed(2)}px,0)`;
+  el.style.transform=`translate3d(${(x-13).toFixed(2)}px,${(y-29).toFixed(2)}px,0)`;
   body.style.transform=`rotate(${((ang+w)*57.2958+90).toFixed(2)}deg) scale(${s.toFixed(3)})`;
   if(z>.5)el.style.filter=`drop-shadow(${(1.5+z*.35).toFixed(1)}px ${(2+z*.35).toFixed(1)}px ${(1.2+z*.06).toFixed(1)}px rgba(20,18,60,${(.28-Math.min(.16,z*.003)).toFixed(3)}))`;else el.style.filter=''};
  MAP.onPluck=(l,p,d)=>{if(l!==L||state==='wait'||state==='travel')return;const f=(x-geom(l,0).x)/geom(l,0).w,near=Math.exp(-(((p-f)*3)**2))*.8+.2,amp=Math.min(1,Math.abs(d)/18)*near;if(amp<.08)return;vz=Math.max(vz,90+300*amp)};
