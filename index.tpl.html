@@ -67,6 +67,7 @@ img,video{max-width:100%;display:block}
 .stickers img:nth-child(4){transform:rotate(-5deg) translateY(8px)}
 .stickcap{font-size:13px;color:var(--soft);margin:12px 0 0;max-width:230px}
 .stop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 170px;gap:24px;align-items:start}
+.hcap{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--soft)}
 .media{position:relative;border-radius:6px;overflow:hidden;background:var(--chip);aspect-ratio:16/9}
 .media video,.media img{width:100%;height:100%;object-fit:cover}
 .media.fit img{object-fit:contain}
@@ -108,7 +109,7 @@ h2 a:hover{color:var(--pin)}
 .call p{margin:0 0 8px;max-width:46ch}
 .call p:last-child{margin-bottom:0}
 .call ul{margin:4px 0 0;padding-left:18px}
-.lead{position:absolute;height:0;border-top:2.5px dashed var(--route);pointer-events:none}
+.lead{display:none!important;position:absolute;height:0;border-top:2.5px dashed var(--route);pointer-events:none}
 .lead::before{content:"";position:absolute;left:-6px;top:-7.25px;width:12px;height:12px;border-radius:50%;background:var(--pin)}
 .sep{height:46px}
 .next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:2px dashed var(--route);margin-top:56px;padding-top:22px}
@@ -160,7 +161,7 @@ h2 a:hover{color:var(--pin)}
 const V=(f,mode,o={})=>({v:f,mode,...o}); // mode: auto = autoplay muted loop; click = player, with o.muted / o.loop as on the original site
 const I=(f,alt)=>({i:f,alt});
 const projects=[
- {id:"srl-identities",g:"srl",t:"SRL show and podcast identities",w:"PBS News Student Reporting Labs · 2021–now",home:V("slates","auto"),
+ {id:"srl-identities",g:"srl",t:"SRL show and podcast identities",w:"PBS News Student Reporting Labs · 2021–now",home:V("slates","auto"),hc:"Show titles I made for SRL's video series.",
   sum:["Every series and podcast at SRL gets its own look. I work them out in design sessions with the producers and the students in the show, then build the whole kit: logo, opening titles, episode art, trailers and social posts.","Two podcasts across eight seasons, and show packages for many of SRL's video series."],
   c:[["Role","Designer, animator"],["Includes","On Our Minds, Teacher Reporting Labs, Second Nature, We The Young People"],["Podcasts","2 podcasts, 8 seasons. On Our Minds guests included LeBron James and Surgeon General Vivek Murthy"],["Awards","Edward R. Murrow Award, 2022 and Best Podcast, 57th Public Media Awards (On Our Minds) · Silver and Bronze Telly, 2023 (We The Young People)",1],["Reposted by","PBS News accounts, including the Webby-winning PBS News Hour Instagram (People's Voice Award, 2024)"]],
   lede:["At PBS News Student Reporting Labs, I conceptualized and made intro animations, posters, logos, lower thirds, social media posts, stickers, invitations, t-shirts, business cards, gifs, standees, reports, books and everything else a national broadcaster and journalism training organization would need."],
@@ -173,7 +174,7 @@ const projects=[
    {m:[I("srl-guide","Illustrated guide to filming social media videos")],k:"vert",cap:["Instructional guide for students."]},
    {m:[I("sticker1.gif","Press badge sticker"),I("sticker2.gif","What's your story? sticker"),I("sticker3.gif","Camera sticker"),I("sticker4.gif","On Our Minds sticker")],k:"stk",cap:["I'm always interested in finding ways to use design to keep our audience engaged. I made these stickers using Spline and After Effects and got SRL verified on Giphy, so they can be found on Instagram, TikTok and elsewhere."]}
   ]},
- {id:"storymaker",g:"srl",t:"StoryMaker website",w:"PBS News Student Reporting Labs · 2022–now",home:I("sm-live-home","The StoryMaker home page"),
+ {id:"storymaker",g:"srl",t:"StoryMaker website",w:"PBS News Student Reporting Labs · 2022–now",home:I("sm-live-home","The StoryMaker home page"),hc:"SRL's free journalism and video production training platform for students and teachers, with more than 10,500 registered educators.",
   sum:["StoryMaker is SRL's free platform for learning and teaching video journalism. I designed about 12 pages and hundreds of UI elements in Figma, and developers built the site from my designs."],
   c:[["Role","Designer"],["Tool","Figma"],["Reach","10,500+ registered educators in 50 states and 136 countries"],["Also","Art-directed its tutorial series with Columbia University"]],
   lede:["StoryMaker (story-maker.org) is SRL's free platform for learning and teaching video journalism. I designed its pages in Figma, including the home page, dashboard, resource library, educator directory, a page that teaches students how to pitch a story, and a page for booking meetings with SRL staff. Developers built the site from these designs."],
@@ -187,7 +188,7 @@ const projects=[
    {m:[I("sm-site-popups","Pop-up and banner designs")],cap:["One template for pop-ups and banners, adapted for fundraising and announcements across SRL, PBS News Hour and StoryMaker."]},
    {m:[I("sm-pitch-full","The full Pitch your story page")],cap:["Pitch your story: a page that teaches student reporters how to pitch a story to SRL, with a video and seven practical tips."]}
   ]},
- {id:"moments-of-truth",g:"srl",t:"Moments of Truth",w:"PBS News Student Reporting Labs · 2022–23",home:V("mot-yikyak","auto"),
+ {id:"moments-of-truth",g:"srl",t:"Moments of Truth",w:"PBS News Student Reporting Labs · 2022–23",home:V("mot-yikyak","auto"),hc:"Graphics I made about Yik Yak, a social media app where anonymous posting enabled cyberbullying on college campuses.",
   sum:["A series about running into problems in our digital world, like disinformation or addiction, and how people move past them. I designed the look of the show and animated sequences like this one, about how the anonymous app Yik Yak enabled cyberbullying on college campuses."],
   c:[["Role","Designer, animator, editor"],["Reach","230,000+ YouTube views, a 220,000-view TikTok clip, and a PBS News Hour segment seen by about 2.4 million viewers"],["Awards","Gold Telly, 2023",1]],
   lede:["One of my favorite projects at SRL is a series called Moments of Truth. It's about encountering problems with our digital world, like disinformation or addiction, and how people move past them.","I developed and designed the look of the show by running design sessions with the producers and consulting the subjects. I learned how to run these from my colleagues at PBS News.","All the interviews and most of the filming here and at SRL in general were done by high school students. The SRL producers and I handled post-production after the rough cut."],
@@ -196,7 +197,7 @@ const projects=[
    {m:[V("mot-psychosis","click",{muted:1,loop:1})],cap:["Clips from an episode about a man who became obsessed with online conspiracies and suffered from drug-induced psychosis."]},
    {m:[V("mot-yikyak","click",{muted:1,loop:1})],cap:["These clips explain how the anonymous social app Yik Yak enabled bullying on college campuses, and its eventual takeover by Sidechat."]}
   ]},
- {id:"run-hide-fight",g:"srl",t:"Run, Hide, Fight: Growing Up Under the Gun",w:"PBS News Student Reporting Labs · 2024",home:V("rhf-philly","click"),
+ {id:"run-hide-fight",g:"srl",t:"Run, Hide, Fight: Growing Up Under the Gun",w:"PBS News Student Reporting Labs · 2024",home:V("rhf-philly","click"),hc:"I made this sequence to show a middle school student's experience of losing a classmate to gun violence.",
   sum:["Students in five cities talk about growing up with gun violence. To recreate events from the past, I worked with stock footage and played with frame rates, overlays and delays."],
   c:[["Role","Designer, animator"],["Reach","89 airings on 34 PBS stations, 36,000+ YouTube views, 15+ screenings"],["Screened","SXSW EDU, Oakland International Film Festival"]],
   lede:["Run, Hide, Fight: Growing Up Under the Gun was another series that was student filmed and produced. In this series, I worked with the subjects to recreate their experiences with gun violence."],
@@ -205,7 +206,7 @@ const projects=[
    {m:[V("rhf","click")],cap:["To recreate events from the past, I had to use stock footage, and play with frame rates, overlays, delays and other effects to show their harrowing experiences."]},
    {m:[V("rhf-philly","click")],cap:["It has been screened at festivals like SXSW EDU Film and the Oakland International Film Festival, was broadcast on 34 local TV stations, and has since been shown at many community and school screenings."]}
   ]},
- {id:"print",g:"srl",t:"Reports, lesson guides and handouts",w:"PBS News Student Reporting Labs · 2021–now",home:I("report-numbers","Annual report spread: by the numbers"),hk:"fit",
+ {id:"print",g:"srl",t:"Reports, lesson guides and handouts",w:"PBS News Student Reporting Labs · 2021–now",home:I("report-numbers","Annual report spread: by the numbers"),hc:"A page from the 2024–25 Annual Community Report with the year's key numbers.",hk:"fit",
   sum:["Page design for SRL: a 25–30 page Annual Community Report each year, booklets of lesson plans and worksheets that teachers use in class, and guides for students.","I lay them out in InDesign and Affinity Publisher, and make the maps in QGIS and Illustrator."],
   c:[["Role","Designer"],["Tools","InDesign, Affinity Publisher, QGIS, Illustrator"],["Includes","Annual Community Report (three editions, 2022–23 to 2024–25), A Guide to Science Communication, Social Media Video Production Guidelines"],["Length","Annual reports 25–30 pages, teacher booklets 30+ pages"]],
   lede:["One of the big projects each year is the Annual Community Report. It's usually a 25–30 page document that I design, summarizing the year in a way that's easy to digest.","Alongside the videos and podcasts, SRL makes lesson plans and worksheets for teachers to use in their classrooms. I design them as booklets that are easy to follow and print."],
@@ -222,17 +223,16 @@ const projects=[
    {m:[I("lesson-p15","Worksheets divider spread"),I("lesson-p16","Worksheet spread")],k:"grid2",cap:["Worksheets students fill in as they plan their videos."]},
    {h:"Guides for students",m:[I("guide-p1","Guide cover: SRL Social Media Video Production Guidelines"),I("guide-p2","Guide page on planning and sound"),I("guide-p3","Guide page on location, lighting and framing"),I("guide-p4","Guide page on music, on-screen text and a sign-off")],k:"grid2",cap:["SRL's Social Media Video Production Guidelines, an illustrated guide for students filming videos on their phones. I designed it as an Instagram carousel that students can save and pull up the next time they're in the field."],link:["Download the guide (PDF)","social-video-production-guide.pdf"]}
   ]},
- {id:"decks",g:"srl",t:"Presentations and slide decks",w:"PBS News Student Reporting Labs · 2021–now",home:I("deck-teacher-who","Who we are slide from SRL's teacher presentation template"),hk:"fit",
+ {id:"decks",g:"srl",t:"Presentations and slide decks",w:"PBS News Student Reporting Labs · 2021–now",home:I("workshop-mobile-journalism1","Mobile journalism session title slide"),hc:"Title slide for the Mobile Journalism session at SRL's 2022 Teacher Workshop.",hk:"fit",
   sum:["Presentation templates and talk decks for SRL: for teacher workshops, conferences, student career hours and training sessions."],
   c:[["Role","Designer"],["Includes","Templates, conference talks, career hours, workshop sessions"],["Workshops","Trained about 50 teachers in After Effects across 5 Teacher Workshops, and guided about 125 students across 5 SRL Academies"]],
   lede:["I designed all of SRL's presentation templates and the decks staff use for workshops, conferences and student events."],
   blocks:[
-   {m:[I("deck-teacher-who","Who we are slide"),I("deck-teacher-srl","About SRL slide"),I("deck-teacher-oom","On Our Minds podcast slide"),I("deck-teacher-training","Free in-person training slide")],k:"grid2",cap:["SRL's 2026 presentation template for teacher audiences."]},
-   {m:[I("deck-climate-title","Ask a Climate Journalist title slide"),I("deck-climate-fellowship","College climate fellowship slide")],k:"grid2",cap:["Ask a Climate Journalist, a career hour for students."]},
-   {m:[I("deck-neta-title","NETA conference title slide"),I("deck-neta-srl","SRL slide from the NETA deck")],k:"grid2",cap:["A conference deck for NETA on how public media can connect with young people."]},
-   {m:[I("workshop-camerabasics1","Camera basics session title slide"),I("workshop-editing1","Editing session title slide"),I("workshop-graphics1","Graphics and lower thirds session title slide"),I("workshop-mobile-journalism1","Mobile journalism session title slide")],k:"grid2",cap:["Session title slides for the 2022 SRL Teacher Workshop. I taught the graphics and lower thirds session."]}
+   {m:[I("deck-teacher-who","Who we are slide"),I("deck-teacher-srl","About SRL slide")],k:"grid2",cap:["SRL's 2026 presentation template for teacher audiences."]},
+   {m:[I("deck-climate-title","Ask a Climate Journalist title slide"),I("deck-neta-title","NETA conference title slide")],k:"grid2",cap:["Left: Ask a Climate Journalist, a career hour for students. Right: a conference deck for NETA on how public media can connect with young people."]},
+   {m:[I("workshop-mobile-journalism1","Mobile journalism session title slide"),I("workshop-graphics1","Graphics and lower thirds session title slide")],k:"grid2",cap:["Session title slides for the 2022 SRL Teacher Workshop. I taught the graphics and lower thirds session."]}
   ]},
- {id:"conversation",g:"conv",t:"Explainer videos at The Conversation",w:"The Conversation · 2020–21",home:V("conv","auto"),
+ {id:"conversation",g:"conv",t:"Explainer videos at The Conversation",w:"The Conversation · 2020–21",home:V("conv","auto"),hc:"I experimented a lot with 3D and 2D maps.",
   sum:["I interviewed scholars and turned their research into short videos, often with nothing but motion graphics, remote interviews, stock and found footage. I also published interviews with scholars as Q&A articles, with illustrations and gifs."],
   c:[["Role","Multimedia editor"],["Pace","About 10 videos a month"],["Reach","The Conversation reaches 20 million monthly U.S. users and 60 million readers worldwide"],["Republished by","CNN, The Washington Post, Business Insider, Fast Company, Salon, El Financiero (Mexico), Rappler (Philippines), India Times and others"],["Also","Video and graphics for an analysis of the January 6 Capitol crowd size, republished by Yahoo News and cited on Wikipedia, and illustrations that became top Google Images results for terms like mRNA"]],
   lede:["At my previous job at The Conversation, I was the multimedia editor. I spoke to scholars and made videos explaining their research, often using just motion graphics, remote interviews, stock and found footage. I made about 10 videos a month in this way.","I also interviewed scholars and published those as Q&A articles. When needed, I made illustrations and gifs that helped viewers understand the story better. All the work was republished by publications around the world under a Creative Commons license. Some of the articles:"],ledeList:[["What you need to know about the new COVID-19 variants","https://theconversation.com/what-you-need-to-know-about-the-new-covid-19-variants-153366"],["How COVID-19 vaccines will get from the factory to your local pharmacy","https://www.salon.com/2020/12/14/how-covid-19-vaccines-will-get-from-the-factory-to-your-local-pharmacy_partner/"],["Rats help clear minefields in Cambodia, and suspicion of the military","https://www.businessinsider.com/rats-are-cleaning-landmines-and-suspicions-about-military-in-cambodia-2020-10"],["Here's how to stay safe while buying groceries amid the coronavirus pandemic","https://www.indiatimes.com/technology/science-and-future/washing-vegetables-to-using-gloves-virologist-busts-covid-19-myths-on-food-shopping-513693.html"],["How pandemics have changed American cities, often for the better","https://theconversation.com/how-pandemics-have-changed-american-cities-often-for-the-better-137945"]],
@@ -242,7 +242,7 @@ const projects=[
    {m:[V("conv-protein","click")],cap:["This one is a bit low tech: I asked a scientist to explain what proteins are, to help viewers understand what the COVID-19 vaccine does. These are clips from two videos stitched together."]},
    {m:[V("conv-fashion","click")],cap:["Another one I'm proud of: a video about the historical function of fashion as a tool for social distancing."],link:["Watch the full video","https://theconversation.com/the-fashionable-history-of-social-distancing-134464"]}
   ]},
- {id:"lede",g:"lede",t:"Data maps and interactive sites at LEDE",w:"LEDE Program, Columbia Journalism School · 2025",home:I("lede-ukraine","Map of areas in Ukraine bombed by Russia"),hk:"fit",
+ {id:"lede",g:"lede",t:"Data maps and interactive sites at LEDE",w:"LEDE Program, Columbia Journalism School · 2025",home:I("lede-ukraine","Map of areas in Ukraine bombed by Russia"),hc:"How heavily areas of Ukraine were bombed by Russia, in a map styled after The New York Times.",hk:"fit",
   sum:["A summer of data journalism: maps styled after The New York Times, and two interactive bike sites, one on Brooklyn's most dangerous intersections and one on my bike tour across Korea."],
   c:[["Role","Data, maps, design and code"],["Tools","Python, GeoPandas, QGIS, Illustrator, After Effects, Scrollama"]],
   lede:["In the summer of 2025, I took part in the LEDE program at the Columbia Journalism School, where I learned how to gather, process and present data, make all kinds of static and interactive maps, and tell stories using interactive tools.","I made these maps trying to copy the style of The New York Times."],
@@ -254,7 +254,7 @@ const projects=[
    {m:[V("lede-korea-plan","click",{muted:1,loop:1})],k:"vert",cap:["The second site was more of a personal project, and had two parts. The first was about my bike tour across Korea: how the trip came about, how I packed my bike and luggage, how I planned the route. I used JavaScript for the interactive elements and Photoshop and Illustrator for everything else.","I initially planned a book, but I wanted to be very detailed with the info and it would have ended up very large, so I turned it into a website instead."],link:["Open the Korea site","https://anuragpapolu10.github.io/koreabike/"]},
    {m:[V("lede-korea-journey","click",{muted:1,loop:1})],k:"vert",cap:["The second part is the journey tab, with my thoughts on each day's ride and a map that shows my journey as you scroll. I made the map animation in After Effects and used a JavaScript library called Scrollyvideo.js to control playback by scrolling.","After making this site, I realized that ideally I would have done this with a completely different process, using apps like Rive."]}
   ]},
- {id:"explainers",g:"maps",t:"Map explainers",w:"Personal projects · 2025–26",home:V("explain-malacca","auto"),
+ {id:"explainers",g:"maps",t:"Map explainers",w:"Personal projects · 2025–26",home:V("explain-malacca","auto"),hc:"A map animation of the Strait of Malacca.",
   sum:["Short videos and map animations that explain and teach new things about the world, made with After Effects, QGIS and Geo Layers."],
   c:[["Role","Designer, animator"],["Tools","After Effects, Photoshop, Illustrator, QGIS, Geo Layers"]],
   lede:["I would love to make more videos that involve explaining and teaching new things about the world. Here are some examples of videos and map animations made using After Effects, Photoshop, Illustrator, QGIS and Geo Layers."],
@@ -263,7 +263,7 @@ const projects=[
    {m:[V("explain-medog","auto")],cap:["A map animation about the Medog Hydro Power Project in China."]},
    {m:[V("explain-malacca","auto")],cap:["A map animation showing the Strait of Malacca."]}
   ]},
- {id:"map-studio",g:"maps",t:"Editorial Map Studio",w:"Personal project · 2026",home:V("ems","auto"),
+ {id:"map-studio",g:"maps",t:"Editorial Map Studio",w:"Personal project · 2026",home:V("ems","auto"),hc:"A sped-up demo of me making a map of the dispute between Egypt and Ethiopia over sharing the Nile's water.",
   sum:["A free, open-source tool for newsrooms without a graphics desk. Search a place, draw shapes and arrows, drop in data from a spreadsheet, and export a clean map in minutes."],
   c:[["Role","Design and code"],["Try it","editorialmapstudio.com"]],
   lede:["I found that making simple maps is way harder than it should be. So I made this tool, called Editorial Map Studio, to create clean, simple and highly customizable maps for free. What would take an hour or more now takes 5–10 minutes.","One way I feel like I can leverage AI is by making tools that make things that are hard to do easy."],
@@ -271,7 +271,7 @@ const projects=[
    {m:[V("ems","auto")],cap:["This map took about 12 minutes to make."],link:["Try Editorial Map Studio","https://editorialmapstudio.com"]},
    {m:[I("ems-hormuz","Map of the Strait of Hormuz with missile sites and shipping routes"),I("ems-parade","Street map of a Chinatown parade route")],k:"grid2",cap:["Features include:"],list:[["Search with OpenStreetMap"],["Draw outlines, shapes and arrows, with custom strokes, fills, dashes and arrowheads"],["Add a legend, inset map, scale bar, title and compass"],["Change the map's aspect ratio for export"],["Download a .jpg or .png with base map, drawn features and legend as separate layers"],["Export drawn shapes as .geojson or .svg"],["Paste CSV data to place points or value bubbles, with auto-geocoding and label placement options"]],link:["Code on GitHub","https://github.com/anuragpapolu10/editorial-map-studio"]}
   ]},
- {id:"mile-prints",g:"maps",t:"Mile Prints",w:"Personal project · 2026",home:I("mp-interface","The Mile Prints poster editor"),hk:"fit",
+ {id:"mile-prints",g:"maps",t:"Mile Prints",w:"Personal project · 2026",home:I("mp-interface","The Mile Prints poster editor"),hc:"The interface of the Mile Prints poster generator.",hk:"fit",
   sum:["Connect your Strava account and turn a ride or run into a printed poster. It handles checkout and ships the print for you."],
   c:[["Role","Design and code"],["Built with","Strava, Stripe, Prodigi"],["Try it","mileprints.com"]],
   lede:["Exploring building tools has taught me a lot about planning design systems and connecting services together to make a fully functioning service for others to use.","For mileprints.com I learned to integrate map making tools and connect them to the Strava, Stripe and Prodigi print APIs, so users can upload their routes, photos and logos, customize the look, and order a print that's shipped to their home."],
@@ -305,7 +305,7 @@ const route=(i,solid)=>{const a=14+rnd()*16,b=14+rnd()*16;
  return `<svg class="route" data-wave="${c.toFixed(3)},${A.toFixed(2)},${ph.toFixed(3)},${tl.toFixed(2)}" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="${wave(c,A,ph,tl)}" vector-effect="non-scaling-stroke"/></svg>`};
 const cred=p=>`<dl class="cred">${p.c.map(([k,v,w])=>`<dt>${esc(k)}</dt><dd${w?' class="win"':''}>${esc(v)}</dd>`).join('')}</dl>`;
 document.getElementById('feed').innerHTML=projects.map((p,i)=>
- (i?route(i,projects[i-1].g!==p.g):'')+`<article class="stop"><div class="media ${p.hk||''}">${one(p.home,'Clip from '+p.t)}</div><div class="text"><h2><a href="#${p.id}">${esc(p.t)}</a></h2><p class="where">${where(p.w)}</p>${p.sum.map(x=>`<p>${esc(x)}</p>`).join('')}<a class="pill solid more" href="#${p.id}">See more →</a></div>${cred(p)}</article>`
+ (i?route(i,projects[i-1].g!==p.g):'')+`<article class="stop"><div class="mcol"><div class="media ${p.hk||''}">${one(p.home,'Clip from '+p.t)}</div>${p.hc?`<p class="hcap">${esc(p.hc)}</p>`:''}</div><div class="text"><h2><a href="#${p.id}">${esc(p.t)}</a></h2><p class="where">${where(p.w)}</p>${p.sum.map(x=>`<p>${esc(x)}</p>`).join('')}<a class="pill solid more" href="#${p.id}">See more →</a></div>${cred(p)}</article>`
 ).join('')+route(projects.length,1)+`<p class="note">More: <a href="#fun-stuff">Fun stuff</a>, the things I make when I'm not at work.</p>`;
 const page=p=>{
  const i=projects.indexOf(p),nx=projects[(i+1)%projects.length];
