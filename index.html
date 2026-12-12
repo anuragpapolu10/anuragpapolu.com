@@ -293,11 +293,16 @@ const shapes=[
  (a,b)=>`M0 ${35+a*.5} Q 500 ${35-b} 1000 ${35+a*.4}`,
  (a,b)=>`M0 35 C 250 ${35-a}, 420 ${35+b}, 600 35 S 880 ${35-a}, 1000 35`,
  (a,b)=>`M0 ${35-a*.4} C 300 ${35+b}, 700 ${35+b}, 1000 ${35-a*.5}`,
- (a,b)=>`M0 35 Q 125 ${35-a} 250 35 T 500 35 T 750 35 T 1000 35`,
+ (a,b)=>`M0 ${35+a*.3} C 200 ${35+a*.3}, 300 ${35-b}, 500 ${35-b*.5} S 800 ${35+a*.5}, 1000 ${35-b*.2}`,
  (a,b)=>`M0 ${35+b*.5} C 150 ${35+b*.5}, 350 ${35-a}, 520 ${35-a*.6} S 850 ${35+b*.3}, 1000 ${35-b*.4}`,
  (a,b)=>`M0 ${35-a*.6} L 1000 ${35+b*.3}`
 ];
-const route=(i,solid)=>{const a=14+rnd()*16,b=14+rnd()*16;return `<svg class="route${solid?' main':''}" data-k="${i%shapes.length}" data-a="${a.toFixed(2)}" data-b="${b.toFixed(2)}" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="${shapes[i%shapes.length](a,b)}" vector-effect="non-scaling-stroke"/></svg>`};
+const wave=(c,A,ph,tl)=>{let d='';const n=50,pts=[];for(let j=0;j<=n;j++){const x=j*1000/n;pts.push([x,35+A*Math.sin(2*Math.PI*c*x/1000+ph)+tl*(x/1000-.5)])}
+ d=`M${pts[0][0]} ${pts[0][1].toFixed(1)}`;for(let j=1;j<n;j++){const [x,y]=pts[j],[x2,y2]=pts[j+1];d+=` Q${x} ${y.toFixed(1)} ${((x+x2)/2).toFixed(1)} ${((y+y2)/2).toFixed(1)}`}return d+` L1000 ${pts[n][1].toFixed(1)}`};
+const route=(i,solid)=>{const a=14+rnd()*16,b=14+rnd()*16;
+ if(solid)return `<svg class="route main" data-k="${i%shapes.length}" data-a="${a.toFixed(2)}" data-b="${b.toFixed(2)}" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="${shapes[i%shapes.length](a,b)}" vector-effect="non-scaling-stroke"/></svg>`;
+ const c=1+rnd()*1.6,A=7+rnd()*8,ph=rnd()*6.28,tl=(rnd()-.5)*24;
+ return `<svg class="route" data-wave="${c.toFixed(3)},${A.toFixed(2)},${ph.toFixed(3)},${tl.toFixed(2)}" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="${wave(c,A,ph,tl)}" vector-effect="non-scaling-stroke"/></svg>`};
 const cred=p=>`<dl class="cred">${p.c.map(([k,v,w])=>`<dt>${esc(k)}</dt><dd${w?' class="win"':''}>${esc(v)}</dd>`).join('')}</dl>`;
 document.getElementById('feed').innerHTML=projects.map((p,i)=>
  (i?route(i,projects[i-1].g!==p.g):'')+`<article class="stop"><div class="media ${p.hk||''}">${one(p.home,'Clip from '+p.t)}</div><div class="text"><h2><a href="#${p.id}">${esc(p.t)}</a></h2><p class="where">${where(p.w)}</p>${p.sum.map(x=>`<p>${esc(x)}</p>`).join('')}<a class="pill solid more" href="#${p.id}">See more →</a></div>${cred(p)}</article>`
@@ -356,15 +361,16 @@ let leadRO=null;
 const watchLeads=root=>{if(leadRO)leadRO.disconnect();leadRO=new ResizeObserver(()=>placeLeads(root));leadRO.observe(root);root.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>placeLeads(root));m.addEventListener('loadedmetadata',()=>placeLeads(root))});placeLeads(root)};
 document.addEventListener('click',e=>{const b=e.target.closest('.yt[data-yt]');if(!b)return;b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;b.removeAttribute('data-yt')});
 const rm=matchMedia('(prefers-reduced-motion: reduce)');
-/* separator lines wobble like plucked strings when you scroll, then settle */
-(()=>{const lines=[...document.querySelectorAll('#feed .route')].map((el,i)=>({el,p:el.querySelector('path'),k:+el.dataset.k,a:+el.dataset.a,b:+el.dataset.b,i,on:false}));
+/* section lines (solid) wobble like plucked strings when you scroll; dashed lines roll as smooth waves */
+(()=>{const lines=[...document.querySelectorAll('#feed .route')].map((el,i)=>{const w=el.dataset.wave?el.dataset.wave.split(',').map(Number):null;return {el,p:el.querySelector('path'),w,k:+el.dataset.k,a:+el.dataset.a,b:+el.dataset.b,i,on:false}});
  const vis=new IntersectionObserver(es=>es.forEach(e=>{const l=lines.find(x=>x.el===e.target);if(l)l.on=e.isIntersecting}),{rootMargin:'100px 0px'});lines.forEach(l=>vis.observe(l.el));
  let E=0,t=0,lastY=scrollY,raf=0;
  const draw=()=>{t+=.016;E*=.955;const done=E<.004;if(done)E=0;
-  for(const l of lines){if(!l.on&&!done)continue;const w=E*Math.sin(t*9+l.i*1.9),u=E*Math.cos(t*7.3+l.i*1.3);
-   l.p.setAttribute('d',shapes[l.k](l.a*(1+1.4*w)+10*u,l.b*(1-1.4*u)+10*w))}
+  for(const l of lines){if(!l.on&&!done)continue;
+   if(l.w){const [c,A,ph,tl]=l.w;l.p.setAttribute('d',wave(c,A*(1+.6*E),ph+scrollY*.006*(l.i%2?1:-1),tl))}
+   else{const w=E*Math.sin(t*9+l.i*1.9),u=E*Math.cos(t*7.3+l.i*1.3);l.p.setAttribute('d',shapes[l.k](l.a*(1+1.4*w)+10*u,l.b*(1-1.4*u)+10*w))}}
   raf=done?0:requestAnimationFrame(draw)};
- addEventListener('scroll',()=>{const dy=Math.abs(scrollY-lastY);lastY=scrollY;if(rm.matches||home.hidden)return;E=Math.min(1,E+dy*.005);for(const l of lines)if(l.on)l.p.style.strokeDashoffset=(-scrollY*.25).toFixed(1);if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
+ addEventListener('scroll',()=>{const dy=Math.abs(scrollY-lastY);lastY=scrollY;if(rm.matches||home.hidden)return;E=Math.min(1,E+dy*.005);if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
 })();
 let io=null;
 const wire=root=>{if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(rm.matches){v.pause();return}e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{rootMargin:'200px'});root.querySelectorAll('video.auto').forEach(v=>{if(rm.matches){v.removeAttribute('autoplay');v.pause()}io.observe(v)})};
