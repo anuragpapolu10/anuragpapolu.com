@@ -434,30 +434,30 @@ const MAP={lines:[],ripples:[],yAt:null};
   const c=[[x0,y0,z0,0,0,0],[x0-i1+Gs,y0-j1+Gs,z0-k1+Gs,i1,j1,k1],[x0-i2+2*Gs,y0-j2+2*Gs,z0-k2+2*Gs,i2,j2,k2],[x0-1+.5,y0-1+.5,z0-1+.5,1,1,1]];let n=0;const ii=i&255,jj=j&255,kk=k&255;
   for(const [a,b,d,di,dj,dk] of c){let tt=.6-a*a-b*b-d*d;if(tt>0){const g=G[P[ii+di+P[jj+dj+P[kk+dk]]]%12];tt*=tt;n+=tt*tt*(g[0]*a+g[1]*b+g[2]*d)}}return 32*n};
  let W=0,H=0,dpr=1,cell=14,cols=0,rows=0,F=null;
- const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cell=W<700?18:14;cols=Math.ceil(W/cell)+1;rows=Math.ceil(H/cell)+1;F=new Float32Array(cols*rows)};
+ const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cell=W<700?18:14;cols=Math.ceil(W/cell)+1;rows=Math.ceil(H/cell)+2;F=new Float32Array(cols*rows)};
  size();addEventListener('resize',size);
  let mx=-999,my=-999,hx=-999,hy=-999,hill=0,want=0,idle=0,time=Math.random()*50,last=0;
  const near=(x,y)=>{mx=x;my=y;want=1;idle=0;if(hx<-900){hx=x;hy=y}};
  addEventListener('pointermove',e=>near(e.clientX,e.clientY),{passive:true});
  addEventListener('touchmove',e=>{const k=e.touches[0];if(k)near(k.clientX,k.clientY)},{passive:true});
  const LV=.14,SIG=72,SLOPE=LV/28,RSPD=240,RW=26,RAMP=.55;
- const draw=()=>{const night=document.documentElement.hasAttribute('data-night'),sc=1/300,oy=scrollY*.06;
+ const draw=()=>{const night=document.documentElement.hasAttribute('data-night'),sc=1/300,base=Math.floor(scrollY/cell)*cell,off=scrollY-base;
   hx+=(mx-hx)*.03;hy+=(my-hy)*.03;hill+=(want-hill)*.015;const s2=2*130*130;
   /* routes on screen: their current (plucked) shape per column, and the terrain height along them */
   const RT=[];if(!document.getElementById('home').hidden&&MAP.yAt)for(const l of MAP.lines){if(!l.on)continue;const rc=l.el.getBoundingClientRect();if(rc.bottom<-SIG*3||rc.top>H+SIG*3)continue;
    const sy=rc.height/70,ly=new Float32Array(cols),lb=new Float32Array(cols),in_=new Uint8Array(cols),ew=new Float32Array(cols);
    for(let c=0;c<cols;c++){const x=c*cell,f=(x-rc.left)/rc.width;if(f<-.1||f>1.1)continue;const ff=Math.min(1,Math.max(0,f));in_[c]=1;{const o=Math.max(0,-f,f-1)/.1;ew[c]=1-o*o*(3-2*o)}ly[c]=rc.top+MAP.yAt(l,ff)*sy;
-    lb[c]=n3(x*sc,(ly[c]+oy)*sc,time)*.9;}
+    lb[c]=n3(x*sc,(ly[c]+scrollY)*sc,time)*.9;}
    let m=0,n=0;for(let c=0;c<cols;c++)if(in_[c]){m+=lb[c];n++}m/=n||1;m=(Math.floor(m/LV)+.5)*LV;for(let c=0;c<cols;c++)lb[c]=m+(lb[c]-m)*.08;
    RT.push({ly,lb,in_,ew})}
   const now=performance.now();MAP.ripples=MAP.ripples.filter(q=>now-q.t0<2200);
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=c*cell,y=r*cell;let v=n3(x*sc,(y+oy)*sc,time)*.9+n3(x*sc*2.3,(y+oy)*sc*2.3,time*1.4)*.25;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=c*cell,y=r*cell-off,yp=base+r*cell;let v=n3(x*sc,yp*sc,time)*.9+n3(x*sc*2.3,yp*sc*2.3,time*1.4)*.25;
    for(const R of RT){if(!R.in_[c])continue;const d=y-R.ly[c];if(d>SIG*3||d<-SIG*3)continue;const w=Math.exp(-d*d/(2*SIG*SIG))*.95*R.ew[c];v=v*(1-w)+w*(R.lb[c]+Math.abs(d)*SLOPE)}
    if(hill>.01){const dx=x-hx,dy=y-hy;v+=hill*.45*Math.exp(-(dx*dx+dy*dy)/s2)}
    for(const q of MAP.ripples){const age=(now-q.t0)/1000,dx=x-q.x,dy=y-(q.y-scrollY),rr=Math.sqrt(dx*dx+dy*dy),front=rr-RSPD*age;if(front>RW*3||front<-RW*5)continue;
     v+=q.A*RAMP*Math.exp(-age*1.6)*Math.sin(front/RW*2.4)*Math.exp(-front*front/(2*RW*RW*3))}
    F[r*cols+c]=v}
-  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.setTransform(dpr,0,0,dpr,0,-off*dpr);
   const col=night?'243,239,248':'28,26,214';let glow=1;for(const q of MAP.ripples)glow=Math.max(glow,1+1.3*q.A*Math.exp(-(now-q.t0)/1000*1.8));
   for(const major of [0,1]){cx.beginPath();cx.lineWidth=major?1.2:.8;cx.strokeStyle=`rgba(${col},${(major?.075:.04)*glow})`;
    for(let r=0;r<rows-1;r++)for(let c=0;c<cols-1;c++){const a=F[r*cols+c],b=F[r*cols+c+1],d=F[(r+1)*cols+c],e=F[(r+1)*cols+c+1];
@@ -467,7 +467,8 @@ const MAP={lines:[],ripples:[],yAt:null};
      if((d<L)!==(e<L))pts.push(x+cell*(L-d)/(e-d),y+cell);if((a<L)!==(d<L))pts.push(x,y+cell*(L-a)/(d-a));
      if(pts.length>=4){cx.moveTo(pts[0],pts[1]);cx.lineTo(pts[2],pts[3]);if(pts.length===8){cx.moveTo(pts[4],pts[5]);cx.lineTo(pts[6],pts[7])}}}}
    cx.stroke()}};
- const loop=ts=>{requestAnimationFrame(loop);if(document.hidden||ts-last<33)return;const dt=Math.min(.1,(ts-last)/1000);last=ts;
+ let busyAt=0;addEventListener('scroll',()=>{busyAt=performance.now()},{passive:true});addEventListener('pointermove',()=>{busyAt=performance.now()},{passive:true});
+ const loop=ts=>{requestAnimationFrame(loop);if(document.hidden)return;const fast=ts-busyAt<500||MAP.ripples.length;if(!fast&&ts-last<33)return;const dt=Math.min(.1,(ts-last)/1000);last=ts;
   idle+=dt;if(idle>2.5)want=0;time+=dt*.014;draw()};
  if(rm.matches){draw()}else requestAnimationFrame(loop);
  setTimeout(()=>cv.classList.add('on'),2500);
