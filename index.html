@@ -539,6 +539,7 @@ const MAP={lines:[],ripples:[],yAt:null};
  /* he shows up now and then: rides one route from one end to the other, then fades away until next time */
  let L=null,cf=0,cdir=1,state='idle',nextAt=performance.now()+9000,x=0,y=0,ang=0,v=0,dist=0,z=0,vz=0,wob=0,last=0;
  /* 3D look (NYT "little athletes" style): loaded a few seconds after the page, swapped in only between rides; the pixel sprite is the fallback */
+ let hop=null,crouch=0,pitch=0;
  let R3=null,gl=false,crank=0,leanS=0,pedal=1,rideT=0,timing=false,timed=false;const glc=el.querySelector('canvas.gl'),rt=document.getElementById('rtime');
  const load3D=()=>{if(rm.matches||(navigator.connection&&navigator.connection.saveData))return;try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))return}catch(e){return}
   import('./vendor/rider3d.js').then(m=>{try{R3=m.makeRider(glc,Math.min(2,devicePixelRatio||1));glc.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;gl=false;el.classList.remove('gl')})}catch(e){R3=null}}).catch(()=>{})};
@@ -554,7 +555,7 @@ const MAP={lines:[],ripples:[],yAt:null};
   if(L){const a=geom(L,0).x,b=geom(L,1).x,ol=x-64;el.style.clipPath=`inset(-20px ${Math.max(0,Math.min(128,ol+128-b)).toFixed(1)}px -20px ${Math.max(0,Math.min(128,a-ol)).toFixed(1)}px)`}
   body.style.transform=`rotate(${((ang+w)*57.2958+90).toFixed(2)}deg) scale(${s.toFixed(3)})`;
   if(gl)return;if(z>.5)el.style.filter=`drop-shadow(${(1.5+z*.35).toFixed(1)}px ${(2+z*.35).toFixed(1)}px ${(1.2+z*.06).toFixed(1)}px rgba(20,18,60,${(.28-Math.min(.16,z*.003)).toFixed(3)}))`;else el.style.filter=''};
- MAP.onPluck=(l,p,d)=>{if(l!==L||state!=='ride')return;const f=(x-geom(l,0).x)/geom(l,0).w,near=Math.exp(-(((p-f)*3)**2))*.8+.2,amp=Math.min(1,Math.abs(d)/18)*near;if(amp<.08)return;vz=Math.max(vz,90+300*amp)};
+ MAP.onPluck=(l,p,d)=>{if(l!==L||state!=='ride'||hop||z>0)return;const f=(x-geom(l,0).x)/geom(l,0).w,near=Math.exp(-(((p-f)*3)**2))*.8+.2,amp=Math.min(1,Math.abs(d)/18)*near;if(amp<.08)return;hop={t:0,v0:90+300*amp,up:false}};
  let lastDing=0;const ding=()=>{const n=performance.now();if(n-lastDing<600)return;lastDing=n;dg.classList.remove('go');void dg.offsetWidth;dg.classList.add('go')};
  cv.addEventListener('click',()=>ding());
  cv.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')ding()});
@@ -575,6 +576,9 @@ const MAP={lines:[],ripples:[],yAt:null};
   x+=Math.cos(ang)*v*dt;y+=Math.sin(ang)*v*dt;dist+=v*dt;
   /* stay glued to the line when it moves under him (rolling waves, plucks, scroll jumps) */
   {const g0=geom(L,0),fx=(x-g0.x)/g0.w;if(fx>-.1&&fx<1.1){const gy=geom(L,fx).y;y+=(gy-y)*Math.min(1,dt*12)}}
+  /* bunny hop: quick crouch, spring up front wheel first, level out at the top, touch down and absorb */
+  if(hop){hop.t+=dt;if(!hop.up){crouch=Math.min(1,hop.t/.13);if(hop.t>=.13){hop.up=true;hop.ta=0;vz=hop.v0}}
+   else{hop.ta+=dt;crouch=Math.max(0,crouch-dt*9);const u=hop.ta/(2*hop.v0/900);pitch=.34*Math.exp(-(((u-.18)/.13)**2))-.07*Math.exp(-(((u-.8)/.12)**2));if(z===0&&hop.ta>.05){hop=null;pitch=0}}}
   /* jumps: launched by plucks, simple gravity, wobble on landing */
   if(vz>0||z>0){vz-=900*dt;z=Math.max(0,z+vz*dt);if(z===0&&vz<0){vz=0;wob=.5}}
   if(wob>0)wob=Math.max(0,wob-dt);
@@ -582,9 +586,9 @@ const MAP={lines:[],ripples:[],yAt:null};
   {const a=geom(L,0).x,b=geom(L,1).x,xf=x+Math.cos(ang)*15;if(!timing&&!timed&&(cdir>0?xf>=a:xf<=b))timing=true;if(timing)rideT+=dt;
    if(timing&&(cdir>0?xf>=b:xf<=a)){timing=false;timed=true;const e=geom(L,cdir>0?1:0);showTime(rideT,cdir>0?b:a,cdir<0,e.y)}}
   draw(Math.floor(dist/11)%4);place();
-  if(gl&&R3){if(z===0)crank+=v*dt*.065;pedal+=((z>0?0:1)-pedal)*Math.min(1,dt*8);const om=dt>0?turn/dt:0;leanS+=(Math.max(-.14,Math.min(.14,om*.10))-leanS)*(1-Math.exp(-dt*6));
+  if(gl&&R3){if(z===0&&!hop)crank+=v*dt*.065;pedal+=((z>0?0:1)-pedal)*Math.min(1,dt*8);const om=dt>0?turn/dt:0;leanS+=(Math.max(-.14,Math.min(.14,om*.10))-leanS)*(1-Math.exp(-dt*6));
    dg.style.top=(44-z*.6*.574).toFixed(1)+'px';
-   try{R3.update({ang,crank,dist,lean:leanS,z,vz,wob,bob:pedal,night:document.documentElement.hasAttribute('data-night')})}catch(e){R3=null;gl=false;el.classList.remove('gl')}}};
+   try{R3.update({ang,crank,dist,lean:leanS,z,vz,wob,bob:pedal,pitch,crouch,night:document.documentElement.hasAttribute('data-night')})}catch(e){R3=null;gl=false;el.classList.remove('gl')}}};
  requestAnimationFrame(tick);
 })();
 let io=null;

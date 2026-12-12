@@ -52,10 +52,11 @@ export function makeRider(canvas,dpr){
   const psi=-Math.atan2(Math.sin(st.ang)/cT,Math.cos(st.ang));
   root.position.set(st.rx||0,0,(st.ry||0)/cT);root.scale.setScalar(K);
   yaw.rotation.y=psi+w*.12;yaw.position.y=Yh;yaw.scale.setScalar(1+Yh*.003);
-  air.rotation.z=st.z>0?Math.max(-.2,Math.min(.24,st.vz*.0007)):0;lean.rotation.x=st.lean+w*.5;
+  /* bunny-hop pitch pivots on the rear tyre (front up) or the front tyre (nose down) */
+  const pt=st.pitch!=null?st.pitch:(st.z>0?Math.max(-.2,Math.min(.24,st.vz*.0007)):0),pv=pt>=0?-15:15;air.rotation.z=pt;air.position.set(pv-pv*Math.cos(pt),-pv*Math.sin(pt),0);lean.rotation.x=st.lean+w*.5;
   shYaw.rotation.y=psi;shadow.scale.set(62*(1+Yh*.005),22*(1+Yh*.005),1);shadow.position.set(0,.05,0);shYaw.position.set(Yh*.22,0,Yh*.12);smat.opacity=smat.userData.a*(1-Math.min(.55,Yh/70));
   for(const wh of wheels)wh.rotation.z=-st.dist/10;
-  const th=st.crank,dip=st.wob>0?3*(st.wob/.5)**2:0,p=st.bob==null?1:st.bob;
+  const th=st.crank,dip=Math.max(st.wob>0?3*(st.wob/.5)**2:0,(st.crouch||0)*4.5),p=st.bob==null?1:st.bob;
   const hipY=30.9-dip*.5,SH=V(6.2-dip*.3,38.9-dip+.4*p*Math.sin(2*th+.6),.5*p*Math.sin(th)),HP=V(-7.4,hipY+1,0);
   tube(torso,HP,SH,0,torsoG);hipB.position.copy(HP);shB.position.copy(SH);
   head.position.set(SH.x+4.3,SH.y+3.1-.0,SH.z*.5);hel.position.set(SH.x+4.2,SH.y+3.5,SH.z*.5);
