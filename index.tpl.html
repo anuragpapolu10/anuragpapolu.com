@@ -543,7 +543,7 @@ const MAP={lines:[],ripples:[],yAt:null};
  let hop=null,crouch=0,pitch=0;
  let R3=null,gl=false,crank=0,leanS=0,pedal=1,rideT=0,timing=false,timed=false;const glc=el.querySelector('canvas.gl'),rt=document.getElementById('rtime');
  const load3D=()=>{if(rm.matches||(navigator.connection&&navigator.connection.saveData))return;try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))return}catch(e){return}
-  import('./vendor/rider3d.js').then(m=>{try{R3=m.makeRider(glc,Math.min(2,devicePixelRatio||1));glc.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;gl=false;el.classList.remove('gl')})}catch(e){R3=null}}).catch(()=>{})};
+  import('./vendor/rider3d.js?v=sprint2').then(m=>{try{R3=m.makeRider(glc,Math.min(2,devicePixelRatio||1));glc.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;gl=false;el.classList.remove('gl')})}catch(e){R3=null}}).catch(()=>{})};
  setTimeout(()=>(window.requestIdleCallback||setTimeout)(load3D),4000);
  /* coming back to the homepage from a project: he sprints by once, if he hasn't ridden in the last 30 s */
  window.__homeAgain=()=>{const n=performance.now();if(rm.matches||state!=='idle'||n-lastRideEnd<30000)return;sprintRide=true;firstRide=false;nextAt=n+1300};
