@@ -375,7 +375,7 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)');
 /* dividers: scrolling makes section lines wobble and dashed lines roll. Lines can be plucked like strings:
    each string is a sum of a few sine modes (smooth, never jittery). A slow, deliberate pull catches the line and
    lets it stretch before it slips off; a fast accidental pass only brushes it. Lines are stiffer near their ends. */
-(()=>{const K=6,MAX=30,MIN=3.5,S0=.3,F1=2.8,D1=3.6,DK=.55,CALM=1.3,END=.4,FLICK=3.5,SYM=.07,REACH=34,EPS=.12;
+(()=>{const K=6,MAX=30,MIN=4.5,S0=.38,F1=2.8,D1=3.6,DK=.55,CALM=1.3,END=.4,FLICK=3.5,SYM=.07,REACH=34,EPS=.12;
  const SN=[],SG=[];for(let k=1;k<=K;k++){const r=new Float32Array(N+1);for(let j=0;j<=N;j++)r[j]=Math.sin(k*Math.PI*j/N);SN.push(r);const q=Math.PI*k/(K+1);SG.push(Math.sin(q)/q/(k*k))}
  const C=new Float32Array(K);
  const lines=[...document.querySelectorAll('#feed .route')].map(el=>Object.assign(LINES[+el.dataset.li],{el,p:el.querySelector('path'),on:false,a:new Float32Array(K),b:new Float32Array(K),h:new Float32Array(K),g:0,grip:0,gt:0,d:0,dm:1,act:0,last:null}));
