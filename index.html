@@ -493,9 +493,12 @@ const MAP={lines:[],ripples:[],yAt:null};
 (()=>{const el=document.getElementById('rider'),cv=el.querySelector('canvas'),g=cv.getContext('2d'),sh=el.querySelector('.shadow'),dg=el.querySelector('.ding'),homeEl=document.getElementById('home');
  const PAL={k:'#25233f',p:'#ff3c80',g:'#8c8aa6',s:'#e3a77d',h:'#2b1d18',b:'#1c1ad6',l:'#33317a',o:'#ff7a1a'};
  const A=["......kk......","......kk......","......kk......","......kk......","..gggppppggg..","..s...pp...s..","...b..hh..b...","...b.hhhh.b...","....bhhhhb....","....bbhhbb....","....bbbbbb....","....bbbbbb....",".....lppl.....","....l.pp.l....","...o..pp..l...","......pp...o..","......kk......","......kk......","......kk......","......kk......","......kk......",".............."];
- const B=A.slice();B[13]="....l.pp.l....";B[14]="...l..pp..o...";B[15]="..o...pp......";
- const STILL=A.slice();STILL[13]="....l.pp.l....";STILL[14]="...o..pp..o...";STILL[15]="......pp......";
- const draw=(fr,still)=>{g.clearRect(0,0,14,22);const rows=still?STILL:fr?B:A;
+ /* pedaling, seen from above: feet sit right beside the frame and move fore and aft with the cranks */
+ const legs=(lf,rf,lout)=>{const R=A.slice(0,12).concat(A.slice(16));const mid=[];for(let y=12;y<16;y++){let row=[...'......pp......'];
+   if(lout){if(y===12)row[5]='l';if(y===13){row[4]='l'}if(y===14)row[3]='o'}else{if(y<lf)row[5]='l';if(y===lf)row[5]='o'}
+   if(y<rf)row[8]='l';if(y===rf)row[8]='o';mid.push(row.join(''))}return R.slice(0,12).concat(mid,R.slice(12))};
+ const CYC=[legs(13,15),legs(14,14),legs(15,13),legs(14,14)],STILL=legs(0,14,1);
+ const draw=(fr,still)=>{g.clearRect(0,0,14,22);const rows=still?STILL:CYC[fr];
   rows.forEach((row,y)=>{for(let x=0;x<14;x++){const c=row[x];if(c!=='.'){g.fillStyle=PAL[c];g.fillRect(x,y,1,1)}}})};
  draw(0,1);
  let L=null,f=0,dir=1,state='wait',tStart=performance.now(),pause=0,ang=0,dist=0,z=0,vz=0,wob=0,tgtSince=0,tgt=null,trav=null,last=0,px=0,py=0;
@@ -533,7 +536,7 @@ const MAP={lines:[],ripples:[],yAt:null};
   /* jumps: launched by plucks, simple gravity, wobble on landing */
   if(vz>0||z>0){vz-=900*dt;z=Math.max(0,z+vz*dt);if(z===0&&vz<0){vz=0;wob=.5}}
   if(wob>0)wob=Math.max(0,wob-dt);const wa=wob>0?Math.sin(wob*40)*wob*.25:0;
-  draw(Math.floor(dist/6)%2,state!=='ride'&&state!=='travel');place(x,y,ang+wa)};
+  draw(Math.floor(dist/4)%4,state!=='ride'&&state!=='travel');place(x,y,ang+wa)};
  requestAnimationFrame(tick);
 })();
 let io=null;
