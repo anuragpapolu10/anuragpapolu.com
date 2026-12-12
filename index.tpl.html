@@ -72,11 +72,14 @@ img,video{max-width:100%;display:block}
 .sidenav{margin-top:18px}
 .mail{margin:10px 0 0;color:var(--soft);font-size:15px;user-select:all}
 .stickers{margin-top:20px;display:grid;grid-template-columns:repeat(2,120px);gap:4px 10px}
-.stickers img{width:120px;height:auto}
-.stickers img:nth-child(1){transform:rotate(-6deg)}
-.stickers img:nth-child(2){transform:rotate(5deg) translateY(10px)}
-.stickers img:nth-child(3){transform:rotate(4deg)}
-.stickers img:nth-child(4){transform:rotate(-5deg) translateY(8px)}
+.stickers img{width:120px;height:auto;--r:0deg;--y:0px;transform:translateY(var(--y)) rotate(var(--r));filter:drop-shadow(0 1px .6px rgba(20,18,60,.14));transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .35s ease}
+.stickers img:nth-child(1){--r:-6deg}
+.stickers img:nth-child(2){--r:5deg;--y:10px}
+.stickers img:nth-child(3){--r:4deg}
+.stickers img:nth-child(4){--r:-5deg;--y:8px}
+/* stickers lift off the page on hover, like a corner peeling up */
+@media (hover:hover){.stickers img:hover{transform:translateY(calc(var(--y) - 7px)) rotate(calc(var(--r) * -.5)) scale(1.07);filter:drop-shadow(3px 9px 6px rgba(20,18,60,.24))}
+:root[data-night] .stickers img:hover{filter:drop-shadow(3px 9px 7px rgba(0,0,0,.5))}}
 .stickcap{font-size:13px;color:var(--soft);margin:12px 0 0;max-width:230px}
 .stop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 170px;gap:24px;align-items:start}
 .hcap{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--soft)}
