@@ -375,6 +375,8 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)');
 let io=null;
 const wire=root=>{if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(rm.matches){v.pause();return}e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{rootMargin:'200px'});root.querySelectorAll('video.auto').forEach(v=>{if(rm.matches){v.removeAttribute('autoplay');v.pause()}io.observe(v)})};
 const home=document.getElementById('home'),proj=document.getElementById('project');
+/* sidebar taller than the window: let it scroll until its bottom shows, then stick there */
+{const sd=document.querySelector('.side'),fit=()=>{sd.style.top=matchMedia('(max-width:900px)').matches?'':Math.min(0,innerHeight-sd.offsetHeight)+'px'};new ResizeObserver(fit).observe(sd);addEventListener('resize',fit);fit()}
 const show=()=>{
  const id=({'annual-report':'print',lessons:'print'})[location.hash.slice(1)]||location.hash.slice(1),p=projects.find(x=>x.id===id);
  document.querySelectorAll('video').forEach(v=>v.pause());
