@@ -412,14 +412,14 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)');
  const near=(x,y)=>{mx=x;my=y;want=1;idle=0;if(hx<-900){hx=x;hy=y}};
  addEventListener('pointermove',e=>near(e.clientX,e.clientY),{passive:true});
  addEventListener('touchmove',e=>{const k=e.touches[0];if(k)near(k.clientX,k.clientY)},{passive:true});
- const LV=.11;
+ const LV=.14;
  const draw=()=>{const night=document.documentElement.hasAttribute('data-night'),sc=1/300,oy=scrollY*.12;
   hx+=(mx-hx)*.08;hy+=(my-hy)*.08;hill+=(want-hill)*.04;const s2=2*130*130;
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=c*cell,y=r*cell;let v=n3(x*sc,(y+oy)*sc,time)*.9+n3(x*sc*2.3,(y+oy)*sc*2.3,time*1.4)*.25;
    if(hill>.01){const dx=x-hx,dy=y-hy;v+=hill*.75*Math.exp(-(dx*dx+dy*dy)/s2)}F[r*cols+c]=v}
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
   const col=night?'243,239,248':'28,26,214';
-  for(const major of [0,1]){cx.beginPath();cx.lineWidth=major?1.2:.8;cx.strokeStyle=`rgba(${col},${night?(major?.13:.07):(major?.14:.075)})`;
+  for(const major of [0,1]){cx.beginPath();cx.lineWidth=major?1.2:.8;cx.strokeStyle=`rgba(${col},${night?(major?.075:.04):(major?.075:.04)})`;
    for(let r=0;r<rows-1;r++)for(let c=0;c<cols-1;c++){const a=F[r*cols+c],b=F[r*cols+c+1],d=F[(r+1)*cols+c],e=F[(r+1)*cols+c+1];
     const lo=Math.min(a,b,d,e),hi=Math.max(a,b,d,e);let k=Math.ceil(lo/LV);
     for(;k*LV<=hi;k++){if((((k%5)+5)%5===0)!==!!major)continue;const L=k*LV,x=c*cell,y=r*cell,pts=[];
