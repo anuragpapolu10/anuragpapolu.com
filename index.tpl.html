@@ -504,8 +504,9 @@ const MAP={lines:[],ripples:[],yAt:null};
  let lastFrame=-1;const draw=i=>{if(i===lastFrame)return;lastFrame=i;const rows=i<0?STILL:CYC[i];g.clearRect(0,0,52,116);
   rows.forEach((row,y)=>{for(let x=0;x<13;x++){const c=row[x];if(c!=='.'){g.fillStyle=PAL[c];g.fillRect(x*4,y*4,4,4)}}})};
  draw(-1);
- const SPD=38,TSPD=230,TURN=2.6;
- let L=null,cf=0,cdir=1,state='wait',tStart=performance.now(),pause=0,x=0,y=0,ang=0,v=0,dist=0,z=0,vz=0,wob=0,tgt=null,tgtSince=0,trav=null,last=0;
+ const SPD=38,TURN=2.6;
+ /* he shows up now and then: rides one route from one end to the other, then fades away until next time */
+ let L=null,cf=0,cdir=1,state='idle',nextAt=performance.now()+9000,x=0,y=0,ang=0,v=0,dist=0,z=0,vz=0,wob=0,last=0;
  const geom=(l,ff)=>{const rc=l.el.getBoundingClientRect(),hr=homeEl.getBoundingClientRect(),sy=rc.height/70,fc=Math.min(1,Math.max(0,ff));
   return {x:rc.left-hr.left+fc*rc.width,y:rc.top-hr.top+MAP.yAt(l,fc)*sy,w:rc.width}};
  const nearest=()=>{let best=null,bd=1e9;const mid=innerHeight*.55;for(const l of MAP.lines){const rc=l.el.getBoundingClientRect();if(rc.bottom<0||rc.top>innerHeight)continue;const d=Math.abs(rc.top+rc.height/2-mid);if(d<bd){bd=d;best=l}}return best};
@@ -513,40 +514,28 @@ const MAP={lines:[],ripples:[],yAt:null};
   el.style.transform=`translate3d(${(x-13).toFixed(2)}px,${(y-29).toFixed(2)}px,0)`;
   body.style.transform=`rotate(${((ang+w)*57.2958+90).toFixed(2)}deg) scale(${s.toFixed(3)})`;
   if(z>.5)el.style.filter=`drop-shadow(${(1.5+z*.35).toFixed(1)}px ${(2+z*.35).toFixed(1)}px ${(1.2+z*.06).toFixed(1)}px rgba(20,18,60,${(.28-Math.min(.16,z*.003)).toFixed(3)}))`;else el.style.filter=''};
- MAP.onPluck=(l,p,d)=>{if(l!==L||state==='wait'||state==='travel')return;const f=(x-geom(l,0).x)/geom(l,0).w,near=Math.exp(-(((p-f)*3)**2))*.8+.2,amp=Math.min(1,Math.abs(d)/18)*near;if(amp<.08)return;vz=Math.max(vz,90+300*amp)};
+ MAP.onPluck=(l,p,d)=>{if(l!==L||state!=='ride')return;const f=(x-geom(l,0).x)/geom(l,0).w,near=Math.exp(-(((p-f)*3)**2))*.8+.2,amp=Math.min(1,Math.abs(d)/18)*near;if(amp<.08)return;vz=Math.max(vz,90+300*amp)};
  let actx=null;const bell=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t0=actx.currentTime,m=actx.createGain();m.gain.value=.12;m.connect(actx.destination);
    for(const [dt,vv] of [[0,1],[.13,.8]])for(const [fq,a] of [[3150,1],[4480,.55],[7350,.22]]){const o=actx.createOscillator(),e=actx.createGain();o.type='sine';o.frequency.value=fq;e.gain.setValueAtTime(0,t0+dt);e.gain.linearRampToValueAtTime(a*vv,t0+dt+.003);e.gain.exponentialRampToValueAtTime(.0001,t0+dt+.7);o.connect(e);e.connect(m);o.start(t0+dt);o.stop(t0+dt+.75)}}catch(e){}};
  let lastDing=0;const ding=sound=>{const n=performance.now();if(n-lastDing<600)return;lastDing=n;dg.classList.remove('go');void dg.offsetWidth;dg.classList.add('go');if(sound)bell()};
  cv.addEventListener('click',()=>ding(1));
  cv.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;ding(navigator.userActivation?navigator.userActivation.hasBeenActive:false)});
- const begin=()=>{L=nearest()||MAP.lines[0];if(!L)return false;cf=0;cdir=1;const q=geom(L,0),q2=geom(L,.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);state='ride';el.classList.add('on');return true};
+ const begin=()=>{L=nearest();if(!L)return false;cdir=Math.random()<.5?1:-1;cf=cdir>0?0:1;const q=geom(L,cf),q2=geom(L,cf+cdir*.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);v=SPD;state='ride';el.classList.add('on');return true};
  const tick=ts=>{requestAnimationFrame(tick);if(document.hidden||homeEl.hidden){last=0;return}const dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;
-  if(state==='wait'){if(rm.matches){if(begin()){cf=.03;state='park'}}else if(ts-tStart>7000)begin();if(state==='wait')return}
-  if(state==='park'){const q=geom(L,cf);x=q.x;y=q.y;ang=0;draw(-1);place();return}
-  /* which route is the reader on? switch after it has been the nearest for a moment */
-  const n=nearest();
-  if(n&&n!==L&&state!=='travel'){if(n!==tgt){tgt=n;tgtSince=ts}else if(ts-tgtSince>700){const q0n=geom(n,0),f1=Math.min(.97,Math.max(.03,(x-q0n.x)/q0n.w)),q1=geom(n,f1);
-    const far=Math.abs(q1.y-y)>innerHeight*1.4;trav={l:n,f1,x0:x,y0:y,cx:(x+q1.x)/2+Math.cos(ang)*60,cy:(y+q1.y)/2,t:0,far};state='travel';if(far){el.classList.remove('on')}}}
-  else if(n===L)tgt=null;
-  /* where the carrot is */
-  let cx,cy,vmin=SPD*.55,vmax=SPD*1.6;
-  if(state==='travel'){const q1=geom(trav.l,trav.f1);if(trav.far){trav.t+=dt*1.2;if(trav.t>=1){x=q1.x;y=q1.y}}else{const len=Math.hypot(q1.x-trav.x0,q1.y-trav.y0)+1;trav.t=Math.min(1,trav.t+TSPD*dt/len)}
-   const t=Math.min(1,trav.t),u=1-t;cx=u*u*trav.x0+2*u*t*trav.cx+t*t*q1.x;cy=u*u*trav.y0+2*u*t*trav.cy+t*t*q1.y;vmax=TSPD*1.25;vmin=SPD;
-   if(trav.t>=1&&Math.hypot(cx-x,cy-y)<6){L=trav.l;cf=trav.f1;cdir=cf<.5?1:-1;state='ride';tgt=null;el.classList.add('on')}}
-  else{const w=geom(L,0).w;
-   if(state==='ride'){cf+=cdir*SPD*dt/w;if(cf>=1||cf<=0){cf=Math.min(1,Math.max(0,cf));const q=geom(L,cf);if(Math.hypot(q.x-x,q.y-y)<4){state='stop';pause=1.3}}}
-   else if(state==='stop'){vmin=0;pause-=dt;if(pause<=0){cdir=-cdir;state='ride'}}
-   const lead=Math.min(1,Math.max(0,cf+cdir*10/w)),q=geom(L,state==='stop'?cf:lead);cx=q.x;cy=q.y}
-  /* steer toward the carrot with a limited turn rate; speed eases with distance */
-  const dx=cx-x,dy=cy-y,d=Math.hypot(dx,dy);
-  let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));const slow=Math.max(.28,Math.cos(Math.min(1.5708,Math.abs(da))));
-  const vt=Math.max(vmin,Math.min(vmax,d*2.4))*(d>1.5?slow:1);v+=(vt-v)*Math.min(1,dt*4);if(state==='stop'&&d<1.5)v*=Math.max(0,1-dt*6);
-  if(d>1.5&&v>2){const lim=TURN*dt*(state==='travel'?1.6:1);ang+=Math.max(-lim,Math.min(lim,da))}
+  if(state==='idle'){if(rm.matches||ts<nextAt)return;if(!begin()){nextAt=ts+3000;return}}
+  if(state==='leaving'){if(ts>nextAt-1){state='idle';nextAt=ts+45000+Math.random()*45000}return}
+  const w=geom(L,0).w;cf+=cdir*SPD*dt/w;
+  if(cf>=1.04||cf<=-.04){el.classList.remove('on');state='leaving';nextAt=ts+900;return}
+  const lead=Math.min(1,Math.max(0,cf+cdir*10/w)),q=geom(L,lead);
+  /* steer toward a point just ahead on the route with a limited turn rate */
+  const dx=q.x-x,dy=q.y-y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));
+  const vt=cf>1||cf<0?SPD:Math.max(SPD*.55,Math.min(SPD*1.6,d*2.4));v+=(vt-v)*Math.min(1,dt*4);
+  if(d>1.5){const lim=TURN*dt;ang+=Math.max(-lim,Math.min(lim,da))}
   x+=Math.cos(ang)*v*dt;y+=Math.sin(ang)*v*dt;dist+=v*dt;
   /* jumps: launched by plucks, simple gravity, wobble on landing */
   if(vz>0||z>0){vz-=900*dt;z=Math.max(0,z+vz*dt);if(z===0&&vz<0){vz=0;wob=.5}}
   if(wob>0)wob=Math.max(0,wob-dt);
-  draw(v<4?-1:Math.floor(dist/5)%4);place()};
+  draw(Math.floor(dist/5)%4);place()};
  requestAnimationFrame(tick);
 })();
 let io=null;
