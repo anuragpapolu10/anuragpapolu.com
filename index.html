@@ -372,6 +372,7 @@ let leadRO=null;
 const watchLeads=root=>{if(leadRO)leadRO.disconnect();leadRO=new ResizeObserver(()=>placeLeads(root));leadRO.observe(root);root.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>placeLeads(root));m.addEventListener('loadedmetadata',()=>placeLeads(root))});placeLeads(root)};
 document.addEventListener('click',e=>{const b=e.target.closest('.yt[data-yt]');if(!b)return;b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;b.removeAttribute('data-yt')});
 const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const MAP={lines:[],ripples:[],yAt:null};
 /* dividers: scrolling makes section lines wobble and dashed lines roll. Lines can be plucked like strings:
    each string is a sum of a few sine modes (smooth, never jittery). A slow, deliberate pull catches the line and
    lets it stretch before it slips off; a fast accidental pass only brushes it. Lines are stiffer near their ends. */
@@ -381,6 +382,7 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)');
  const lines=[...document.querySelectorAll('#feed .route')].map(el=>Object.assign(LINES[+el.dataset.li],{el,p:el.querySelector('path'),on:false,a:new Float32Array(K),b:new Float32Array(K),h:new Float32Array(K),g:0,grip:0,gt:0,d:0,dm:1,act:0,last:null}));
  const vis=new IntersectionObserver(es=>es.forEach(e=>{const l=lines.find(x=>x.el===e.target);if(l)l.on=e.isIntersecting}),{rootMargin:'120px 0px'});lines.forEach(l=>vis.observe(l.el));
  let E=0,t=0,lastY=scrollY,raf=0,px=-1,py=-1,pt=0,spd=0,lastTs=0;
+ MAP.lines=lines;MAP.yAt=(l,f)=>{let y=baseY(l,f*1000,E,scrollY*.006,t);for(let k=0;k<K;k++)y+=(l.a[k]+l.h[k])*Math.sin((k+1)*Math.PI*f);return y};
  const roll=()=>scrollY*.006;
  const render=l=>{const ys=[],R=roll();for(let j=0;j<=N;j++){let y=baseY(l,j*1000/N,E,R,t);for(let k=0;k<K;k++)y+=(l.a[k]+l.h[k])*SN[k][j];ys.push(y)}l.p.setAttribute('d',pathOf(ys))};
  /* rounded-triangle pluck shape peaked at p (0..1) with height d, written into C */
@@ -396,9 +398,9 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)');
  const gripNow=()=>MIN+(MAX-MIN)/(1+(spd/S0)**2),stiff=p=>END+(1-END)*Math.sin(Math.PI*p);
  const calm=(l,dpx)=>{const dm=1+CALM*(1-Math.min(1,Math.abs(dpx)/MAX));l.dm=l.act>EPS?Math.min(l.dm,dm):dm};
  const kick=(l,p,dpx,sy)=>{shape(p,dpx/sy);calm(l,dpx);for(let k=0;k<K;k++)l.b[k]+=C[k];cap(l);l.act=Math.max(l.act,EPS*2);wake()};
- const release=l=>{if(!l.g)return;l.g=0;calm(l,l.d);for(let k=0;k<K;k++){l.a[k]+=l.h[k];l.h[k]=0}cap(l);l.act=Math.max(l.act,EPS*2);
+ const release=l=>{if(!l.g)return;l.g=0;if(Math.abs(l.d)>8&&l.gp!=null){const rc=l.el.getBoundingClientRect(),sy=rc.height/70;MAP.ripples.push({x:rc.left+l.gp*rc.width,y:rc.top+MAP.yAt(l,l.gp)*sy+scrollY,t0:performance.now(),A:Math.min(1,Math.abs(l.d)/MAX)});if(MAP.ripples.length>6)MAP.ripples.shift()}calm(l,l.d);for(let k=0;k<K;k++){l.a[k]+=l.h[k];l.h[k]=0}cap(l);l.act=Math.max(l.act,EPS*2);
   if(Math.abs(l.d)>10&&SYM>0){const i=lines.indexOf(l);for(const n of [lines[i-1],lines[i+1]])if(n&&n.on&&!n.g){n.b[0]+=SYM*l.d;n.act=Math.max(n.act,EPS*2)}}wake()};
- const hold=(l,p,dy,sy)=>{const lim=l.grip*stiff(p)/.75,q=Math.min(Math.abs(dy),lim)/lim;l.d=Math.sign(dy)*Math.min(Math.abs(dy),lim)*(1-.25*q*q);shape(p,l.d/sy);l.h.set(C);return Math.abs(dy)>=lim};
+ const hold=(l,p,dy,sy)=>{l.gp=p;const lim=l.grip*stiff(p)/.75,q=Math.min(Math.abs(dy),lim)/lim;l.d=Math.sign(dy)*Math.min(Math.abs(dy),lim)*(1-.25*q*q);shape(p,l.d/sy);l.h.set(C);return Math.abs(dy)>=lim};
  const tick=ts=>{const dt=lastTs?Math.min(.034,(ts-lastTs)/1000):.016;lastTs=ts;t+=.016;E*=.955;if(E<.004)E=0;let busy=E>0;
   for(const l of lines){if(l.act>0||l.g)step(l,dt);
    if(!l.g&&l.act>0&&l.act<EPS){l.a.fill(0);l.b.fill(0);l.act=0;render(l);continue}
@@ -438,14 +440,26 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)');
  const near=(x,y)=>{mx=x;my=y;want=1;idle=0;if(hx<-900){hx=x;hy=y}};
  addEventListener('pointermove',e=>near(e.clientX,e.clientY),{passive:true});
  addEventListener('touchmove',e=>{const k=e.touches[0];if(k)near(k.clientX,k.clientY)},{passive:true});
- const LV=.14;
+ const LV=.14,SIG=72,SLOPE=LV/28,RSPD=240,RW=26,RAMP=.55;
  const draw=()=>{const night=document.documentElement.hasAttribute('data-night'),sc=1/300,oy=scrollY*.06;
   hx+=(mx-hx)*.03;hy+=(my-hy)*.03;hill+=(want-hill)*.015;const s2=2*130*130;
+  /* routes on screen: their current (plucked) shape per column, and the terrain height along them */
+  const RT=[];if(!document.getElementById('home').hidden&&MAP.yAt)for(const l of MAP.lines){if(!l.on)continue;const rc=l.el.getBoundingClientRect();if(rc.bottom<-SIG*3||rc.top>H+SIG*3)continue;
+   const sy=rc.height/70,ly=new Float32Array(cols),lb=new Float32Array(cols),in_=new Uint8Array(cols),ew=new Float32Array(cols);
+   for(let c=0;c<cols;c++){const x=c*cell,f=(x-rc.left)/rc.width;if(f<-.1||f>1.1)continue;const ff=Math.min(1,Math.max(0,f));in_[c]=1;{const o=Math.max(0,-f,f-1)/.1;ew[c]=1-o*o*(3-2*o)}ly[c]=rc.top+MAP.yAt(l,ff)*sy;
+    lb[c]=n3(x*sc,(ly[c]+oy)*sc,time)*.9;}
+   let m=0,n=0;for(let c=0;c<cols;c++)if(in_[c]){m+=lb[c];n++}m/=n||1;m=(Math.floor(m/LV)+.5)*LV;for(let c=0;c<cols;c++)lb[c]=m+(lb[c]-m)*.08;
+   RT.push({ly,lb,in_,ew})}
+  const now=performance.now();MAP.ripples=MAP.ripples.filter(q=>now-q.t0<2200);
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=c*cell,y=r*cell;let v=n3(x*sc,(y+oy)*sc,time)*.9+n3(x*sc*2.3,(y+oy)*sc*2.3,time*1.4)*.25;
-   if(hill>.01){const dx=x-hx,dy=y-hy;v+=hill*.45*Math.exp(-(dx*dx+dy*dy)/s2)}F[r*cols+c]=v}
+   for(const R of RT){if(!R.in_[c])continue;const d=y-R.ly[c];if(d>SIG*3||d<-SIG*3)continue;const w=Math.exp(-d*d/(2*SIG*SIG))*.95*R.ew[c];v=v*(1-w)+w*(R.lb[c]+Math.abs(d)*SLOPE)}
+   if(hill>.01){const dx=x-hx,dy=y-hy;v+=hill*.45*Math.exp(-(dx*dx+dy*dy)/s2)}
+   for(const q of MAP.ripples){const age=(now-q.t0)/1000,dx=x-q.x,dy=y-(q.y-scrollY),rr=Math.sqrt(dx*dx+dy*dy),front=rr-RSPD*age;if(front>RW*3||front<-RW*5)continue;
+    v+=q.A*RAMP*Math.exp(-age*1.6)*Math.sin(front/RW*2.4)*Math.exp(-front*front/(2*RW*RW*3))}
+   F[r*cols+c]=v}
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
-  const col=night?'243,239,248':'28,26,214';
-  for(const major of [0,1]){cx.beginPath();cx.lineWidth=major?1.2:.8;cx.strokeStyle=`rgba(${col},${night?(major?.075:.04):(major?.075:.04)})`;
+  const col=night?'243,239,248':'28,26,214';let glow=1;for(const q of MAP.ripples)glow=Math.max(glow,1+1.3*q.A*Math.exp(-(now-q.t0)/1000*1.8));
+  for(const major of [0,1]){cx.beginPath();cx.lineWidth=major?1.2:.8;cx.strokeStyle=`rgba(${col},${(major?.075:.04)*glow})`;
    for(let r=0;r<rows-1;r++)for(let c=0;c<cols-1;c++){const a=F[r*cols+c],b=F[r*cols+c+1],d=F[(r+1)*cols+c],e=F[(r+1)*cols+c+1];
     const lo=Math.min(a,b,d,e),hi=Math.max(a,b,d,e);let k=Math.ceil(lo/LV);
     for(;k*LV<=hi;k++){if((((k%5)+5)%5===0)!==!!major)continue;const L=k*LV,x=c*cell,y=r*cell,pts=[];
