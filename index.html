@@ -372,28 +372,54 @@ let leadRO=null;
 const watchLeads=root=>{if(leadRO)leadRO.disconnect();leadRO=new ResizeObserver(()=>placeLeads(root));leadRO.observe(root);root.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>placeLeads(root));m.addEventListener('loadedmetadata',()=>placeLeads(root))});placeLeads(root)};
 document.addEventListener('click',e=>{const b=e.target.closest('.yt[data-yt]');if(!b)return;b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;b.removeAttribute('data-yt')});
 const rm=matchMedia('(prefers-reduced-motion: reduce)');
-/* dividers: scrolling makes section lines wobble and dashed lines roll; the cursor (or a finger) can pluck any of them like a string */
-(()=>{const lines=[...document.querySelectorAll('#feed .route')].map(el=>{const L=LINES[+el.dataset.li];return Object.assign(L,{el,p:el.querySelector('path'),on:false,u:new Float32Array(N+1),v:new Float32Array(N+1),g:-1,last:null,act:0})});
+/* dividers: scrolling makes section lines wobble and dashed lines roll. Lines can be plucked like strings:
+   each string is a sum of a few sine modes (smooth, never jittery). A slow, deliberate pull catches the line and
+   lets it stretch before it slips off; a fast accidental pass only brushes it. Lines are stiffer near their ends. */
+(()=>{const K=6,MAX=30,MIN=3.5,S0=.3,F1=2.8,D1=3.6,DK=.55,CALM=1.3,END=.4,FLICK=3.5,SYM=.07,REACH=34,EPS=.12;
+ const SN=[],SG=[];for(let k=1;k<=K;k++){const r=new Float32Array(N+1);for(let j=0;j<=N;j++)r[j]=Math.sin(k*Math.PI*j/N);SN.push(r);const q=Math.PI*k/(K+1);SG.push(Math.sin(q)/q/(k*k))}
+ const C=new Float32Array(K);
+ const lines=[...document.querySelectorAll('#feed .route')].map(el=>Object.assign(LINES[+el.dataset.li],{el,p:el.querySelector('path'),on:false,a:new Float32Array(K),b:new Float32Array(K),h:new Float32Array(K),g:0,grip:0,gt:0,d:0,dm:1,act:0,last:null}));
  const vis=new IntersectionObserver(es=>es.forEach(e=>{const l=lines.find(x=>x.el===e.target);if(l)l.on=e.isIntersecting}),{rootMargin:'120px 0px'});lines.forEach(l=>vis.observe(l.el));
- let E=0,t=0,lastY=scrollY,raf=0,px=-1,py=-1;const MAX=34;
+ let E=0,t=0,lastY=scrollY,raf=0,px=-1,py=-1,pt=0,spd=0,lastTs=0;
  const roll=()=>scrollY*.006;
- const render=l=>{const ys=[];const R=roll();for(let j=0;j<=N;j++)ys.push(baseY(l,j*1000/N,E,R,t)+l.u[j]);l.p.setAttribute('d',pathOf(ys))};
- const step=l=>{const u=l.u,v=l.v;let en=0;for(let s=0;s<3;s++){for(let j=1;j<N;j++)v[j]+=.45*(u[j-1]+u[j+1]-2*u[j]);for(let j=1;j<N;j++){v[j]*=.992;u[j]+=v[j]}}for(let j=1;j<N;j++)en+=Math.abs(u[j])+Math.abs(v[j]);l.act=en};
- const tick=()=>{t+=.016;E*=.955;if(E<.004)E=0;let busy=E>0;
-  for(const l of lines){if(l.g<0&&l.act>0)step(l);if(l.act<.05&&l.g<0){if(l.act>0){l.u.fill(0);l.v.fill(0);l.act=0;render(l)}}else busy=true;if(l.on||l.act>0)render(l)}
-  raf=busy?requestAnimationFrame(tick):0};
+ const render=l=>{const ys=[],R=roll();for(let j=0;j<=N;j++){let y=baseY(l,j*1000/N,E,R,t);for(let k=0;k<K;k++)y+=(l.a[k]+l.h[k])*SN[k][j];ys.push(y)}l.p.setAttribute('d',pathOf(ys))};
+ /* rounded-triangle pluck shape peaked at p (0..1) with height d, written into C */
+ const shape=(p,d)=>{p=Math.min(.97,Math.max(.03,p));let vp=0,m=0;
+  for(let k=0;k<K;k++){const sk=Math.sin((k+1)*Math.PI*p);C[k]=SG[k]*sk;vp+=C[k]*sk}
+  for(let j=1;j<N;j++){let v=0;for(let k=0;k<K;k++)v+=C[k]*SN[k][j];if(v>m)m=v}
+  const n=d/Math.max(vp,.7*m);for(let k=0;k<K;k++)C[k]*=n};
+ const cap=l=>{let sum=0;for(let k=0;k<K;k++)sum+=Math.abs(l.a[k])+Math.abs(l.b[k]);const lim=2.4*MAX;if(sum>lim){const f=lim/sum;for(let k=0;k<K;k++){l.a[k]*=f;l.b[k]*=f}}};
+ const step=(l,dt)=>{let en=0;
+  if(l.g){const m=Math.exp(-12*dt);for(let k=0;k<K;k++){l.a[k]*=m;l.b[k]*=m;en+=Math.abs(l.a[k])+Math.abs(l.b[k])}}
+  else for(let k=0;k<K;k++){const th=6.2832*F1*(k+1)*dt,c=Math.cos(th),sn=Math.sin(th),e=Math.exp(-D1*l.dm*(1+DK*k)*dt),a=l.a[k],b=l.b[k];l.a[k]=(a*c+b*sn)*e;l.b[k]=(b*c-a*sn)*e;en+=Math.abs(l.a[k])+Math.abs(l.b[k])}
+  l.act=en};
+ const gripNow=()=>MIN+(MAX-MIN)/(1+(spd/S0)**2),stiff=p=>END+(1-END)*Math.sin(Math.PI*p);
+ const calm=(l,dpx)=>{const dm=1+CALM*(1-Math.min(1,Math.abs(dpx)/MAX));l.dm=l.act>EPS?Math.min(l.dm,dm):dm};
+ const kick=(l,p,dpx,sy)=>{shape(p,dpx/sy);calm(l,dpx);for(let k=0;k<K;k++)l.b[k]+=C[k];cap(l);l.act=Math.max(l.act,EPS*2);wake()};
+ const release=l=>{if(!l.g)return;l.g=0;calm(l,l.d);for(let k=0;k<K;k++){l.a[k]+=l.h[k];l.h[k]=0}cap(l);l.act=Math.max(l.act,EPS*2);
+  if(Math.abs(l.d)>10&&SYM>0){const i=lines.indexOf(l);for(const n of [lines[i-1],lines[i+1]])if(n&&n.on&&!n.g){n.b[0]+=SYM*l.d;n.act=Math.max(n.act,EPS*2)}}wake()};
+ const hold=(l,p,dy,sy)=>{const lim=l.grip*stiff(p)/.75,q=Math.min(Math.abs(dy),lim)/lim;l.d=Math.sign(dy)*Math.min(Math.abs(dy),lim)*(1-.25*q*q);shape(p,l.d/sy);l.h.set(C);return Math.abs(dy)>=lim};
+ const tick=ts=>{const dt=lastTs?Math.min(.034,(ts-lastTs)/1000):.016;lastTs=ts;t+=.016;E*=.955;if(E<.004)E=0;let busy=E>0;
+  for(const l of lines){if(l.act>0||l.g)step(l,dt);
+   if(!l.g&&l.act>0&&l.act<EPS){l.a.fill(0);l.b.fill(0);l.act=0;render(l);continue}
+   if(l.act>0)busy=true;if(l.on&&(busy||l.act>0||l.g))render(l)}
+  if(busy)raf=requestAnimationFrame(tick);else{raf=0;lastTs=0}};
  const wake=()=>{if(!raf)raf=requestAnimationFrame(tick)};
- const tri=(l,i,d)=>{for(let j=0;j<=N;j++)l.u[j]=j<=i?d*j/i:d*(N-j)/(N-i);l.v.fill(0);l.act=1};
- const feel=sc=>{if(px<0||home.hidden||rm.matches)return;
+ const feel=sc=>{if(px<0||home.hidden||rm.matches)return;const now=performance.now();
   for(const l of lines){if(!l.on)continue;const r=l.el.getBoundingClientRect(),sy=r.height/70;
-   if(px<r.left||px>r.right){if(l.g>=0){l.g=-1;wake()}l.last=null;continue}
-   const xv=(px-r.left)/r.width*1000,i=Math.min(N-1,Math.max(1,Math.round(xv/1000*N))),rest=r.top+baseY(l,xv,E,roll(),t)*sy,dy=py-rest;
-   if(l.g>=0){if(Math.abs(dy)>MAX){l.g=-1;l.act=1}else{l.g=i;tri(l,i,dy/sy)}wake()}
-   else if(l.last!==null&&Math.sign(l.last)!==Math.sign(dy)&&Math.abs(dy)<MAX&&Math.abs(l.last)<MAX){if(sc){tri(l,i,Math.sign(dy)*4/sy)}else{l.g=i;tri(l,i,dy/sy)}wake()}
+   if(px<r.left||px>r.right){if(l.g)release(l);l.last=null;continue}
+   const p=(px-r.left)/r.width,xv=p*1000,rest=r.top+baseY(l,xv,E,roll(),t)*sy,dy=py-rest;
+   if(l.g){const g=gripNow();l.grip=now-l.gt<140?Math.min(l.grip,g):Math.max(l.grip,g);if(hold(l,p,dy,sy))release(l);else render(l)}
+   else if(l.last!==null&&Math.sign(l.last)!==Math.sign(dy)){
+    if(sc){if(Math.abs(dy)<REACH&&Math.abs(l.last)<REACH)kick(l,p,Math.sign(dy)*FLICK*stiff(p),sy)}
+    else{const g=gripNow(),lim=g*stiff(p)/.75;
+     if(Math.abs(dy)>=lim)kick(l,p,Math.sign(dy)*g*stiff(p),sy);
+     else{l.g=1;l.grip=g;l.gt=now;hold(l,p,dy,sy);render(l);wake()}}}
    l.last=dy}};
- const letgo=()=>{for(const l of lines){if(l.g>=0){l.g=-1;l.act=1}l.last=null}px=-1;wake()};
- addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;px=e.clientX;py=e.clientY;feel()},{passive:true});
- addEventListener('touchmove',e=>{const k=e.touches[0];if(!k)return;px=k.clientX;py=k.clientY;feel()},{passive:true});
+ const move=(x,y)=>{const ts=performance.now(),dt=ts-pt;const v=py<0?0:Math.abs(y-py)/(dt>100?16:Math.max(dt,1));spd=dt>100?v:spd*.5+v*.5;pt=ts;px=x;py=y;feel()};
+ const letgo=()=>{for(const l of lines){if(l.g)release(l);l.last=null}px=-1;py=-1;wake()};
+ addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;move(e.clientX,e.clientY)},{passive:true});
+ addEventListener('touchmove',e=>{const k=e.touches[0];if(k)move(k.clientX,k.clientY)},{passive:true});
  addEventListener('touchend',letgo,{passive:true});document.addEventListener('mouseleave',letgo);addEventListener('blur',letgo);
  addEventListener('scroll',()=>{const dy=Math.abs(scrollY-lastY);lastY=scrollY;if(rm.matches||home.hidden)return;E=Math.min(.45,E+dy*.0022);feel(1);wake()},{passive:true});
 })();
