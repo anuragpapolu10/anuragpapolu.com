@@ -50,11 +50,11 @@ h1,h2,.name{color:var(--pin)}
 #topo{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 3s ease}
 #topo.on{opacity:1}
 #home,#project{position:relative;z-index:1}
-#rider{position:absolute;left:0;top:0;width:28px;height:44px;z-index:4;pointer-events:none;opacity:0;transition:opacity .8s;will-change:transform}
+#rider{position:absolute;left:0;top:0;width:28px;height:44px;z-index:4;pointer-events:none;opacity:0;transition:opacity .8s;will-change:transform,filter;filter:drop-shadow(1.5px 2px 1.2px rgba(20,18,60,.28))}
 #rider.on{opacity:1}
-#rider canvas{position:absolute;inset:0;width:28px;height:44px;image-rendering:pixelated;pointer-events:auto;cursor:pointer}
-#rider .shadow{position:absolute;left:7px;top:6px;width:14px;height:32px;border-radius:50%;background:rgba(20,18,60,.18);filter:blur(2px)}
-:root[data-night] #rider .shadow{background:rgba(0,0,0,.45)}
+#rider .body{position:absolute;inset:0;will-change:transform}
+#rider canvas{position:absolute;inset:0;width:28px;height:44px;pointer-events:auto;cursor:pointer}
+:root[data-night] #rider{filter:drop-shadow(1.5px 2px 1.2px rgba(0,0,0,.5))}
 #rider .ding{position:absolute;left:50%;top:-6px;font:700 12px/1 Barlow,sans-serif;color:var(--pin);opacity:0;pointer-events:none;white-space:nowrap}
 #rider .ding.go{animation:ding .9s ease-out}
 @keyframes ding{0%{opacity:0;transform:translate(-50%,0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-18px)}}
@@ -148,7 +148,7 @@ h2 a:hover{color:var(--pin)}
 <body>
 <canvas id="topo" aria-hidden="true"></canvas>
 <div id="home">
-<div id="rider" aria-hidden="true"><i class="shadow"></i><canvas width="14" height="22"></canvas><b class="ding">ding!</b></div>
+<div id="rider" aria-hidden="true"><div class="body"><canvas width="56" height="88"></canvas></div><b class="ding">ding!</b></div>
 <div class="wrap">
   <main class="feed" id="feed" aria-label="Projects"></main>
   <aside class="side">
@@ -489,8 +489,9 @@ const MAP={lines:[],ripples:[],yAt:null};
  if(rm.matches){draw()}else requestAnimationFrame(loop);
  setTimeout(()=>cv.classList.add('on'),2500);
 })();
-/* a tiny top-down pixel cyclist that cruises the routes, hops to the route you're reading, gets launched by plucks and rings a bell */
-(()=>{const el=document.getElementById('rider'),cv=el.querySelector('canvas'),g=cv.getContext('2d'),sh=el.querySelector('.shadow'),dg=el.querySelector('.ding'),homeEl=document.getElementById('home');
+/* a tiny top-down pixel cyclist that cruises the routes, hops to the route you're reading, gets launched by plucks and rings a bell.
+   It steers like a bike: it chases a point that moves along the route, with a limited turning rate, so every turn is a smooth arc. */
+(()=>{const el=document.getElementById('rider'),body=el.querySelector('.body'),cv=el.querySelector('canvas'),g=cv.getContext('2d'),dg=el.querySelector('.ding'),homeEl=document.getElementById('home');
  const PAL={k:'#25233f',p:'#ff3c80',g:'#56546e',s:'#e3a77d',y:'#ffd23f',v:'#25233f',b:'#1c1ad6',l:'#33317a',o:'#ff7a1a'};
  const A=["......kk......","......kk......","......kk......","....s.kk.s....","....ggppgg....","....b.pp.b....","....b.yy.b....","....byvvyb....","....byyyyb....","....bbyybb....","....bbbbbb....","....bbbbbb....",".....lppl.....","....l.pp.l....","...o..pp..l...","......pp...o..","......kk......","......kk......","......kk......","......kk......","......kk......",".............."];
  /* pedaling, seen from above: feet sit right beside the frame and move fore and aft with the cranks */
@@ -498,45 +499,52 @@ const MAP={lines:[],ripples:[],yAt:null};
    if(lout){if(y===12)row[5]='l';if(y===13){row[4]='l'}if(y===14)row[3]='o'}else{if(y<lf)row[5]='l';if(y===lf)row[5]='o'}
    if(y<rf)row[8]='l';if(y===rf)row[8]='o';mid.push(row.join(''))}return R.slice(0,12).concat(mid,R.slice(12))};
  const CYC=[legs(14,15),legs(14,15),legs(15,14),legs(15,14)],STILL=legs(0,14,1);
- const draw=(fr,still)=>{g.clearRect(0,0,14,22);const rows=still?STILL:CYC[fr];
-  rows.forEach((row,y)=>{for(let x=0;x<14;x++){const c=row[x];if(c!=='.'){g.fillStyle=PAL[c];g.fillRect(x,y,1,1)}}})};
- draw(0,1);
- let L=null,f=0,dir=1,state='wait',tStart=performance.now(),pause=0,ang=0,dist=0,z=0,vz=0,wob=0,tgtSince=0,tgt=null,trav=null,last=0,px=0,py=0;
- const SPD=38,TSPD=230;
+ let lastFrame=-1;const draw=i=>{if(i===lastFrame)return;lastFrame=i;const rows=i<0?STILL:CYC[i];g.clearRect(0,0,56,88);
+  rows.forEach((row,y)=>{for(let x=0;x<14;x++){const c=row[x];if(c!=='.'){g.fillStyle=PAL[c];g.fillRect(x*4,y*4,4,4)}}})};
+ draw(-1);
+ const SPD=38,TSPD=230,TURN=2.6;
+ let L=null,cf=0,cdir=1,state='wait',tStart=performance.now(),pause=0,x=0,y=0,ang=0,v=0,dist=0,z=0,vz=0,wob=0,tgt=null,tgtSince=0,trav=null,last=0;
  const geom=(l,ff)=>{const rc=l.el.getBoundingClientRect(),hr=homeEl.getBoundingClientRect(),sy=rc.height/70,fc=Math.min(1,Math.max(0,ff));
-  return {x:rc.left-hr.left+ff*rc.width,y:rc.top-hr.top+MAP.yAt(l,fc)*sy,w:rc.width,sy}};
+  return {x:rc.left-hr.left+fc*rc.width,y:rc.top-hr.top+MAP.yAt(l,fc)*sy,w:rc.width}};
  const nearest=()=>{let best=null,bd=1e9;const mid=innerHeight*.55;for(const l of MAP.lines){const rc=l.el.getBoundingClientRect();if(rc.bottom<0||rc.top>innerHeight)continue;const d=Math.abs(rc.top+rc.height/2-mid);if(d<bd){bd=d;best=l}}return best};
- const place=(x,y,a)=>{const s=1+z*.012;el.style.transform=`translate3d(${(x-14).toFixed(1)}px,${(y-22).toFixed(1)}px,0) rotate(${(a*57.2958+90).toFixed(1)}deg) scale(${s.toFixed(3)})`;
-  sh.style.transform=`translate(${(z*.35).toFixed(1)}px,${(z*.35).toFixed(1)}px) scale(${(1-z*.006).toFixed(3)})`;sh.style.opacity=(1-Math.min(.6,z*.012)).toFixed(2)};
- MAP.onPluck=(l,p,d)=>{if(l!==L||state==='wait'||state==='travel')return;const near=Math.exp(-(((p-f)*3)**2))*.8+.2,amp=Math.min(1,Math.abs(d)/18)*near;if(amp<.08)return;vz=Math.max(vz,90+300*amp)};
+ const place=()=>{const s=1+z*.012,w=wob>0?Math.sin(wob*40)*wob*.25:0;
+  el.style.transform=`translate3d(${(x-14).toFixed(2)}px,${(y-22).toFixed(2)}px,0)`;
+  body.style.transform=`rotate(${((ang+w)*57.2958+90).toFixed(2)}deg) scale(${s.toFixed(3)})`;
+  if(z>.5)el.style.filter=`drop-shadow(${(1.5+z*.35).toFixed(1)}px ${(2+z*.35).toFixed(1)}px ${(1.2+z*.06).toFixed(1)}px rgba(20,18,60,${(.28-Math.min(.16,z*.003)).toFixed(3)}))`;else el.style.filter=''};
+ MAP.onPluck=(l,p,d)=>{if(l!==L||state==='wait'||state==='travel')return;const f=(x-geom(l,0).x)/geom(l,0).w,near=Math.exp(-(((p-f)*3)**2))*.8+.2,amp=Math.min(1,Math.abs(d)/18)*near;if(amp<.08)return;vz=Math.max(vz,90+300*amp)};
  let actx=null;const bell=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t0=actx.currentTime,m=actx.createGain();m.gain.value=.12;m.connect(actx.destination);
-   for(const [dt,v] of [[0,1],[.13,.8]])for(const [fq,a] of [[3150,1],[4480,.55],[7350,.22]]){const o=actx.createOscillator(),e=actx.createGain();o.type='sine';o.frequency.value=fq;e.gain.setValueAtTime(0,t0+dt);e.gain.linearRampToValueAtTime(a*v,t0+dt+.003);e.gain.exponentialRampToValueAtTime(.0001,t0+dt+.7);o.connect(e);e.connect(m);o.start(t0+dt);o.stop(t0+dt+.75)}}catch(e){}};
+   for(const [dt,vv] of [[0,1],[.13,.8]])for(const [fq,a] of [[3150,1],[4480,.55],[7350,.22]]){const o=actx.createOscillator(),e=actx.createGain();o.type='sine';o.frequency.value=fq;e.gain.setValueAtTime(0,t0+dt);e.gain.linearRampToValueAtTime(a*vv,t0+dt+.003);e.gain.exponentialRampToValueAtTime(.0001,t0+dt+.7);o.connect(e);e.connect(m);o.start(t0+dt);o.stop(t0+dt+.75)}}catch(e){}};
  let lastDing=0;const ding=sound=>{const n=performance.now();if(n-lastDing<600)return;lastDing=n;dg.classList.remove('go');void dg.offsetWidth;dg.classList.add('go');if(sound)bell()};
  cv.addEventListener('click',()=>ding(1));
  cv.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;ding(navigator.userActivation?navigator.userActivation.hasBeenActive:false)});
- const begin=()=>{L=nearest()||MAP.lines[0];if(!L)return false;f=0;dir=1;state='ride';el.classList.add('on');return true};
- const tick=ts=>{requestAnimationFrame(tick);if(document.hidden||homeEl.hidden)return;const dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;
-  if(state==='wait'){if(rm.matches){if(begin()){f=.03;state='park'}}else if(ts-tStart>7000)begin();if(state==='wait')return}
-  if(state==='park'){const q=geom(L,f);place(q.x,q.y,0);return}
+ const begin=()=>{L=nearest()||MAP.lines[0];if(!L)return false;cf=0;cdir=1;const q=geom(L,0),q2=geom(L,.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);state='ride';el.classList.add('on');return true};
+ const tick=ts=>{requestAnimationFrame(tick);if(document.hidden||homeEl.hidden){last=0;return}const dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;
+  if(state==='wait'){if(rm.matches){if(begin()){cf=.03;state='park'}}else if(ts-tStart>7000)begin();if(state==='wait')return}
+  if(state==='park'){const q=geom(L,cf);x=q.x;y=q.y;ang=0;draw(-1);place();return}
   /* which route is the reader on? switch after it has been the nearest for a moment */
-  const n=nearest();if(n&&n!==L&&state!=='travel'){if(n!==tgt){tgt=n;tgtSince=ts}else if(ts-tgtSince>700){const q0=geom(L,f),sideF=Math.min(.97,Math.max(.03,(q0.x-geom(n,0).x)/geom(n,0).w)),q1=geom(n,sideF);
-    const far=Math.abs(q1.y-q0.y)>innerHeight*1.4;trav={l:n,f1:sideF,x0:q0.x,y0:q0.y,cx:(q0.x+q1.x)/2+(Math.random()-.5)*160,cy:(q0.y+q1.y)/2,t:0,far};state='travel';if(far)el.classList.remove('on')}}
+  const n=nearest();
+  if(n&&n!==L&&state!=='travel'){if(n!==tgt){tgt=n;tgtSince=ts}else if(ts-tgtSince>700){const q0n=geom(n,0),f1=Math.min(.97,Math.max(.03,(x-q0n.x)/q0n.w)),q1=geom(n,f1);
+    const far=Math.abs(q1.y-y)>innerHeight*1.4;trav={l:n,f1,x0:x,y0:y,cx:(x+q1.x)/2+Math.cos(ang)*60,cy:(y+q1.y)/2,t:0,far};state='travel';if(far){el.classList.remove('on')}}}
   else if(n===L)tgt=null;
-  let x,y;
-  if(state==='travel'){const q1=geom(trav.l,trav.f1),len=Math.hypot(q1.x-trav.x0,q1.y-trav.y0)+1;trav.t=Math.min(1,trav.t+(trav.far?dt*1.4:TSPD*dt/len));const t=trav.t,u=1-t;
-   x=u*u*trav.x0+2*u*t*trav.cx+t*t*q1.x;y=u*u*trav.y0+2*u*t*trav.cy+t*t*q1.y;const tx=2*u*(trav.cx-trav.x0)+2*t*(q1.x-trav.cx),ty=2*u*(trav.cy-trav.y0)+2*t*(q1.y-trav.cy);
-   if(!trav.far){let da=Math.atan2(ty,tx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));ang+=da*Math.min(1,dt*8)}dist+=TSPD*dt;
-   if(t>=1){L=trav.l;f=trav.f1;dir=f<.5?1:-1;state='ride';tgt=null;el.classList.add('on');ang=dir>0?0:Math.PI}}
-  else{const q=geom(L,f);
-   if(state==='ride'){f+=dir*SPD*dt/q.w;dist+=SPD*dt;if(f>=1||f<=0){f=Math.min(1,Math.max(0,f));state='stop';pause=1.3}}
-   else if(state==='stop'){pause-=dt;if(pause<=0){state='turn';pause=.7}}
-   else if(state==='turn'){pause-=dt;if(pause<=0){dir=-dir;state='ride'}}
-   const p2=geom(L,Math.min(1,Math.max(0,f+.012))),p1=geom(L,Math.max(0,Math.min(1,f-.012)));let heading=Math.atan2(p2.y-p1.y,p2.x-p1.x);if(state==='turn'){heading+=Math.PI*(dir>0?(1-pause/.7):(pause/.7))}else if(dir<0)heading+=Math.PI;
-   let da=heading-ang;da=Math.atan2(Math.sin(da),Math.cos(da));ang+=da*Math.min(1,dt*10);x=q.x;y=q.y}
+  /* where the carrot is */
+  let cx,cy,vmin=SPD*.55,vmax=SPD*1.6;
+  if(state==='travel'){const q1=geom(trav.l,trav.f1);if(trav.far){trav.t+=dt*1.2;if(trav.t>=1){x=q1.x;y=q1.y}}else{const len=Math.hypot(q1.x-trav.x0,q1.y-trav.y0)+1;trav.t=Math.min(1,trav.t+TSPD*dt/len)}
+   const t=Math.min(1,trav.t),u=1-t;cx=u*u*trav.x0+2*u*t*trav.cx+t*t*q1.x;cy=u*u*trav.y0+2*u*t*trav.cy+t*t*q1.y;vmax=TSPD*1.25;vmin=SPD;
+   if(trav.t>=1&&Math.hypot(cx-x,cy-y)<6){L=trav.l;cf=trav.f1;cdir=cf<.5?1:-1;state='ride';tgt=null;el.classList.add('on')}}
+  else{const w=geom(L,0).w;
+   if(state==='ride'){cf+=cdir*SPD*dt/w;if(cf>=1||cf<=0){cf=Math.min(1,Math.max(0,cf));const q=geom(L,cf);if(Math.hypot(q.x-x,q.y-y)<4){state='stop';pause=1.3}}}
+   else if(state==='stop'){vmin=0;pause-=dt;if(pause<=0){cdir=-cdir;state='ride'}}
+   const lead=Math.min(1,Math.max(0,cf+cdir*10/w)),q=geom(L,state==='stop'?cf:lead);cx=q.x;cy=q.y}
+  /* steer toward the carrot with a limited turn rate; speed eases with distance */
+  const dx=cx-x,dy=cy-y,d=Math.hypot(dx,dy);
+  let da=Math.atan2(dy,dx)-ang;da=Math.atan2(Math.sin(da),Math.cos(da));const slow=Math.max(.28,Math.cos(Math.min(1.5708,Math.abs(da))));
+  const vt=Math.max(vmin,Math.min(vmax,d*2.4))*(d>1.5?slow:1);v+=(vt-v)*Math.min(1,dt*4);if(state==='stop'&&d<1.5)v*=Math.max(0,1-dt*6);
+  if(d>1.5&&v>2){const lim=TURN*dt*(state==='travel'?1.6:1);ang+=Math.max(-lim,Math.min(lim,da))}
+  x+=Math.cos(ang)*v*dt;y+=Math.sin(ang)*v*dt;dist+=v*dt;
   /* jumps: launched by plucks, simple gravity, wobble on landing */
   if(vz>0||z>0){vz-=900*dt;z=Math.max(0,z+vz*dt);if(z===0&&vz<0){vz=0;wob=.5}}
-  if(wob>0)wob=Math.max(0,wob-dt);const wa=wob>0?Math.sin(wob*40)*wob*.25:0;
-  draw(Math.floor(dist/5)%4,state!=='ride'&&state!=='travel');place(x,y,ang+wa)};
+  if(wob>0)wob=Math.max(0,wob-dt);
+  draw(v<4?-1:Math.floor(dist/5)%4);place()};
  requestAnimationFrame(tick);
 })();
 let io=null;
