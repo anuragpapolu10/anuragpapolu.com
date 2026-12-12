@@ -50,6 +50,25 @@ h1,h2,.name{color:var(--pin)}
 #topo{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 3s ease}
 #topo.on{opacity:1}
 #home,#project{position:relative;z-index:1}
+/* click to enlarge on project pages */
+#project .work img:not(.yt img),#project .masonry img{cursor:zoom-in}
+@media (hover:hover){#project .work img,#project .masonry img{transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease}
+ #project .work img:not(.yt img):hover,#project .masonry img:hover{transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(20,18,60,.4)}
+ :root[data-night] #project .work img:hover,:root[data-night] #project .masonry img:hover{box-shadow:0 10px 24px -8px rgba(0,0,0,.7)}}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(12,10,24,.88);display:grid;place-items:center;opacity:0;transition:opacity .22s ease}
+#lb.open{opacity:1}
+#lb[hidden]{display:none}
+#lb figure{margin:0;display:grid;gap:10px;justify-items:center;max-width:94vw;transform:scale(.97);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+#lb.open figure{transform:none}
+#lb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:4px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6);background:#fff}
+#lb figcaption{color:#e9e6f2;font:500 14px/1.4 Barlow,sans-serif;max-width:70ch;text-align:center}
+#lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;font:400 30px/1 Barlow,sans-serif;width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+#lb button:hover{background:rgba(255,255,255,.24)}
+#lb .lbx{top:16px;right:16px}
+#lb .lbp{left:16px;top:50%;margin-top:-24px}
+#lb .lbn{right:16px;top:50%;margin-top:-24px}
+#lb.one .lbp,#lb.one .lbn{display:none}
+@media (max-width:600px){#lb .lbp,#lb .lbn{display:none}#lb img{max-height:78vh}}
 #rider{position:absolute;left:0;top:0;width:80px;height:80px;z-index:4;pointer-events:none;opacity:0;will-change:transform,filter,clip-path;filter:drop-shadow(1.5px 2px 1.2px rgba(20,18,60,.28))}
 #rider.on{opacity:1}
 #rider .body{position:absolute;left:27px;top:11px;width:26px;height:58px;will-change:transform}
@@ -173,6 +192,7 @@ h2 a:hover{color:var(--pin)}
 </div>
 </div>
 <div id="project" hidden></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden><figure><img alt=""><figcaption></figcaption></figure><button class="lbx" type="button" aria-label="Close">×</button><button class="lbp" type="button" aria-label="Previous image">‹</button><button class="lbn" type="button" aria-label="Next image">›</button></div>
 <script>
 {
 const V=(f,mode,o={})=>({v:f,mode,...o}); // mode: auto = autoplay muted loop; click = player, with o.muted / o.loop as on the original site
@@ -558,6 +578,21 @@ let night=false;try{night=localStorage.getItem('night')==='1'}catch(e){}
 const syncNight=()=>{if(night)R.setAttribute('data-night','');else R.removeAttribute('data-night');document.querySelectorAll('.night').forEach(b=>{b.textContent=night?'Day mode':'Night mode';b.setAttribute('aria-pressed',String(night))})};
 document.addEventListener('click',e=>{if(!e.target.closest('.night'))return;night=!night;try{localStorage.setItem('night',night?'1':'0')}catch(err){}syncNight()});
 addEventListener('hashchange',()=>{show();syncNight()});show();syncNight();
+/* lightbox: click an image on a project page to see it large; arrows or swipe to flip through the page's images; Esc, click outside or swipe down to close */
+(()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('figcaption');let list=[],i=0,back=null;
+ const pick=()=>[...document.querySelectorAll('#project .work img, #project .masonry img')].filter(x=>!x.closest('.yt,a'));
+ const showI=()=>{const src=list[i];im.src=src.currentSrc||src.src;im.alt=src.alt||'';cap.textContent=list.length>1?`${i+1} / ${list.length}`:''};
+ const open=el=>{list=pick();i=Math.max(0,list.indexOf(el));back=document.activeElement;lb.classList.toggle('one',list.length<2);showI();lb.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>lb.classList.add('open'));lb.querySelector('.lbx').focus()};
+ const close=()=>{if(lb.hidden)return;lb.classList.remove('open');document.documentElement.style.overflow='';setTimeout(()=>{lb.hidden=true;im.removeAttribute('src')},220);if(back&&back.focus)back.focus()};
+ const step=d=>{if(list.length<2)return;i=(i+d+list.length)%list.length;showI()};
+ document.getElementById('project').addEventListener('click',e=>{const t=e.target.closest('img');if(t&&pick().includes(t)){e.preventDefault();open(t)}});
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')close()});
+ lb.querySelector('.lbx').addEventListener('click',close);lb.querySelector('.lbp').addEventListener('click',()=>step(-1));lb.querySelector('.lbn').addEventListener('click',()=>step(1));
+ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')].filter(b=>b.offsetParent);const k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+ let sx=0,sy=0;lb.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+ lb.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);else if(dy>70)close()},{passive:true});
+ addEventListener('hashchange',close);
+})();
 }
 </script>
 </body>
