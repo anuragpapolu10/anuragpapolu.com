@@ -384,18 +384,18 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)');
   raf=busy?requestAnimationFrame(tick):0};
  const wake=()=>{if(!raf)raf=requestAnimationFrame(tick)};
  const tri=(l,i,d)=>{for(let j=0;j<=N;j++)l.u[j]=j<=i?d*j/i:d*(N-j)/(N-i);l.v.fill(0);l.act=1};
- const feel=()=>{if(px<0||home.hidden||rm.matches)return;
+ const feel=sc=>{if(px<0||home.hidden||rm.matches)return;
   for(const l of lines){if(!l.on)continue;const r=l.el.getBoundingClientRect(),sy=r.height/70;
    if(px<r.left||px>r.right){if(l.g>=0){l.g=-1;wake()}l.last=null;continue}
    const xv=(px-r.left)/r.width*1000,i=Math.min(N-1,Math.max(1,Math.round(xv/1000*N))),rest=r.top+baseY(l,xv,E,roll(),t)*sy,dy=py-rest;
    if(l.g>=0){if(Math.abs(dy)>MAX){l.g=-1;l.act=1}else{l.g=i;tri(l,i,dy/sy)}wake()}
-   else if(l.last!==null&&Math.sign(l.last)!==Math.sign(dy)&&Math.abs(dy)<MAX&&Math.abs(l.last)<MAX){l.g=i;tri(l,i,dy/sy);wake()}
+   else if(l.last!==null&&Math.sign(l.last)!==Math.sign(dy)&&Math.abs(dy)<MAX&&Math.abs(l.last)<MAX){if(sc){tri(l,i,Math.sign(dy)*4/sy)}else{l.g=i;tri(l,i,dy/sy)}wake()}
    l.last=dy}};
  const letgo=()=>{for(const l of lines){if(l.g>=0){l.g=-1;l.act=1}l.last=null}px=-1;wake()};
  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;px=e.clientX;py=e.clientY;feel()},{passive:true});
  addEventListener('touchmove',e=>{const k=e.touches[0];if(!k)return;px=k.clientX;py=k.clientY;feel()},{passive:true});
  addEventListener('touchend',letgo,{passive:true});document.addEventListener('mouseleave',letgo);addEventListener('blur',letgo);
- addEventListener('scroll',()=>{const dy=Math.abs(scrollY-lastY);lastY=scrollY;if(rm.matches||home.hidden)return;E=Math.min(1,E+dy*.005);feel();wake()},{passive:true});
+ addEventListener('scroll',()=>{const dy=Math.abs(scrollY-lastY);lastY=scrollY;if(rm.matches||home.hidden)return;E=Math.min(.45,E+dy*.0022);feel(1);wake()},{passive:true});
 })();
 /* topographic background: faint contour lines that drift slowly; the cursor raises a hill they flow around */
 (()=>{const cv=document.getElementById('topo'),cx=cv.getContext('2d');
