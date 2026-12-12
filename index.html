@@ -581,7 +581,9 @@ const R=document.documentElement;
 let night=false;try{night=localStorage.getItem('night')==='1'}catch(e){}
 const syncNight=()=>{if(night)R.setAttribute('data-night','');else R.removeAttribute('data-night');document.querySelectorAll('.night').forEach(b=>{b.textContent=night?'Day mode':'Night mode';b.setAttribute('aria-pressed',String(night))})};
 document.addEventListener('click',e=>{if(!e.target.closest('.night'))return;night=!night;try{localStorage.setItem('night',night?'1':'0')}catch(err){}syncNight()});
-addEventListener('hashchange',()=>{show();syncNight()});show();syncNight();
+/* links that leave the site (resume, social, articles, PDFs) open in a new tab; links within the site stay put */
+const ext=root=>root.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h.startsWith('#')||h.startsWith('mailto:'))return;a.target='_blank';a.rel='noopener'});
+addEventListener('hashchange',()=>{show();syncNight();ext(document)});show();syncNight();ext(document);
 /* lightbox: click an image on a project page to see it large; arrows or swipe to flip through the page's images; Esc, click outside or swipe down to close */
 (()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('figcaption');let list=[],i=0,back=null;
  const onHome=()=>!document.getElementById('home').hidden;
