@@ -497,7 +497,7 @@ const MAP={lines:[],ripples:[],yAt:null};
  const legs=(lf,rf,lout)=>{const R=A.slice(0,12).concat(A.slice(16));const mid=[];for(let y=12;y<16;y++){let row=[...'......pp......'];
    if(lout){if(y===12)row[5]='l';if(y===13){row[4]='l'}if(y===14)row[3]='o'}else{if(y<lf)row[5]='l';if(y===lf)row[5]='o'}
    if(y<rf)row[8]='l';if(y===rf)row[8]='o';mid.push(row.join(''))}return R.slice(0,12).concat(mid,R.slice(12))};
- const CYC=[legs(13,15),legs(14,14),legs(15,13),legs(14,14)],STILL=legs(0,14,1);
+ const CYC=[legs(14,15),legs(14,15),legs(15,14),legs(15,14)],STILL=legs(0,14,1);
  const draw=(fr,still)=>{g.clearRect(0,0,14,22);const rows=still?STILL:CYC[fr];
   rows.forEach((row,y)=>{for(let x=0;x<14;x++){const c=row[x];if(c!=='.'){g.fillStyle=PAL[c];g.fillRect(x,y,1,1)}}})};
  draw(0,1);
@@ -536,7 +536,7 @@ const MAP={lines:[],ripples:[],yAt:null};
   /* jumps: launched by plucks, simple gravity, wobble on landing */
   if(vz>0||z>0){vz-=900*dt;z=Math.max(0,z+vz*dt);if(z===0&&vz<0){vz=0;wob=.5}}
   if(wob>0)wob=Math.max(0,wob-dt);const wa=wob>0?Math.sin(wob*40)*wob*.25:0;
-  draw(Math.floor(dist/4)%4,state!=='ride'&&state!=='travel');place(x,y,ang+wa)};
+  draw(Math.floor(dist/2.5)%4,state!=='ride'&&state!=='travel');place(x,y,ang+wa)};
  requestAnimationFrame(tick);
 })();
 let io=null;
