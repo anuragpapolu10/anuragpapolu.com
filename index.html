@@ -562,7 +562,7 @@ const MAP={lines:[],ripples:[],yAt:null};
  let lastDing=0;const ding=()=>{const n=performance.now();if(n-lastDing<600)return;lastDing=n;dg.classList.remove('go');void dg.offsetWidth;dg.classList.add('go')};
  cv.addEventListener('click',()=>ding());
  cv.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')ding()});
- let nextDir=1,firstRide=true;const begin=()=>{const n=nearest();if(!n)return false;if(firstRide&&MAP.lines.indexOf(n)<Math.floor(MAP.lines.length/2))return false;firstRide=false;L=n;cdir=nextDir;nextDir=-nextDir;
+ let nextDir=1,firstRide=true;const begin=()=>{const n=nearest();if(!n)return false;if(firstRide&&MAP.lines.indexOf(n)<1)return false;firstRide=false;L=n;cdir=nextDir;nextDir=-nextDir;
   const w0=geom(L,0).w;cf=cdir>0?-40/w0:1+40/w0;const q=geom(L,cf),q2=geom(L,cf+cdir*.02);x=q.x;y=q.y;ang=Math.atan2(q2.y-q.y,q2.x-q.x);sprint=sprintRide?1:0;sprintRide=false;SPD=SPD0*(sprint?2:1);TURN=TURN0*(sprint?1.5:1);v=SPD;state='ride';
   gl=!!R3;el.classList.toggle('gl',gl);rideT=0;timing=false;timed=false;rt.classList.remove('in');leanS=0;pedal=1;if(gl){R3.setDpr(Math.min(2,devicePixelRatio||1));place();R3.update({ang,crank,dist,lean:0,z:0,vz:0,wob:0,bob:1,night:document.documentElement.hasAttribute('data-night')})}
   el.classList.add('on');return true};
