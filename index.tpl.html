@@ -107,6 +107,9 @@ img,video{max-width:100%;display:block}
 /* stickers lift off the page on hover, like a corner peeling up */
 @media (hover:hover){.stickers img:hover{transform:translateY(calc(var(--y) - 7px)) rotate(calc(var(--r) * -.5)) scale(1.07);filter:drop-shadow(3px 9px 6px rgba(20,18,60,.24))}
 :root[data-night] .stickers img:hover{filter:drop-shadow(3px 9px 7px rgba(0,0,0,.5))}}
+/* on a phone, a tap does the same lift and springs back */
+.stickers img.pop{transform:translateY(calc(var(--y) - 7px)) rotate(calc(var(--r) * -.5)) scale(1.07);filter:drop-shadow(3px 9px 6px rgba(20,18,60,.24))}
+:root[data-night] .stickers img.pop{filter:drop-shadow(3px 9px 7px rgba(0,0,0,.5))}
 .stickcap{font-size:13px;color:var(--soft);margin:12px 0 0;max-width:230px}
 .stop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 170px;gap:24px;align-items:start}
 .hcap{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--soft)}
@@ -412,6 +415,7 @@ const placeLeads=root=>{
 };
 let leadRO=null;
 const watchLeads=root=>{if(leadRO)leadRO.disconnect();leadRO=new ResizeObserver(()=>placeLeads(root));leadRO.observe(root);root.querySelectorAll('img,video').forEach(m=>{m.addEventListener('load',()=>placeLeads(root));m.addEventListener('loadedmetadata',()=>placeLeads(root))});placeLeads(root)};
+document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;const s=e.target.closest('.stickers img');if(!s)return;s.classList.add('pop');clearTimeout(s._pop);s._pop=setTimeout(()=>s.classList.remove('pop'),420)},{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('.yt[data-yt]');if(!b)return;b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;b.removeAttribute('data-yt')});
 const rm=matchMedia('(prefers-reduced-motion: reduce)');
 const MAP={lines:[],ripples:[],yAt:null};
@@ -465,6 +469,11 @@ const MAP={lines:[],ripples:[],yAt:null};
  const letgo=()=>{for(const l of lines){if(l.g)release(l);l.last=null}px=-1;py=-1;wake()};
  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;move(e.clientX,e.clientY)},{passive:true});
  addEventListener('touchmove',e=>{const k=e.touches[0];if(k)move(k.clientX,k.clientY)},{passive:true});
+ /* phones: a quick tap on or near a line plucks it there (pulled toward the finger, then let go) */
+ let td=null;addEventListener('pointerdown',e=>{td=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,t:performance.now()}:null},{passive:true});
+ addEventListener('pointerup',e=>{const d=td;td=null;if(!d||e.pointerType!=='touch'||rm.matches||home.hidden)return;if(performance.now()-d.t>400||Math.hypot(e.clientX-d.x,e.clientY-d.y)>12)return;
+  let best=null,bd=40,bp=0,bdy=0,bsy=1;for(const l of lines){if(!l.on||l.g)continue;const r=l.el.getBoundingClientRect();if(d.x<r.left||d.x>r.right)continue;const sy=r.height/70,p=(d.x-r.left)/r.width,dy=d.y-(r.top+MAP.yAt(l,p)*sy);if(Math.abs(dy)<bd){bd=Math.abs(dy);best=l;bp=p;bdy=dy;bsy=sy}}
+  if(!best)return;const amp=(18+Math.random()*8)*stiff(bp);best.g=1;best.grip=amp*.75/stiff(bp)*1.01;hold(best,bp,(bdy<0?-1:1)*amp,bsy);release(best);render(best);wake()},{passive:true});
  addEventListener('touchend',letgo,{passive:true});document.addEventListener('mouseleave',letgo);addEventListener('blur',letgo);
  addEventListener('scroll',()=>{const dy=Math.abs(scrollY-lastY);lastY=scrollY;if(rm.matches||home.hidden)return;E=Math.min(.45,E+dy*.0022);feel(1);wake()},{passive:true});
 })();
