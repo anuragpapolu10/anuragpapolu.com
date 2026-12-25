@@ -4,7 +4,7 @@ const TW=512,TH=320;
 export default function holo(cv,{projects,go,reduced}){
  const cx=cv.getContext('2d'),root=document.documentElement,box=cv.parentElement,tag=box.querySelector('.htag'),n=projects.length;
  let W=0,H=0,dpr=1,raf=0,last=0,open=reduced?1:0,sel=0,play=0,yaw=.6,pit=.2,ty=.6,tp=.2,h=0,w=0,gap=0,ox=0,oy=0,drag=null,moved=0,vis=true;
- const lift=projects.map(()=>0),pic=projects.map((p,i)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=TW;c.height=TH;const g=c.getContext('2d'),s=Math.max(TW/im.naturalWidth,TH/im.naturalHeight),a=im.naturalWidth*s,b=im.naturalHeight*s;g.imageSmoothingQuality='high';g.drawImage(im,(TW-a)/2,(TH-b)*.4,a,b);pic[i]=c;wake()};im.src='media/'+(p.home.v||p.home.i)+'.jpg';return null});
+ const lift=projects.map(()=>0),pic=projects.map((p,i)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=TW;c.height=TH;const g=c.getContext('2d'),s=Math.max(TW/im.naturalWidth,TH/im.naturalHeight),a=im.naturalWidth*s,b=im.naturalHeight*s;g.imageSmoothingQuality='high';g.drawImage(im,(TW-a)/2,(TH-b)*.4,a,b);pic[i]=c;wake()};im.src='media/'+(p.reel||p.home.v||p.home.i)+'.jpg';return null});
  const size=()=>{const r=box.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;h=Math.min(H*.42,W*.3);w=h*TW/TH};
  const cam=()=>{const c=Math.cos(yaw),s=Math.sin(yaw),q=Math.sin(pit),k=Math.cos(pit),pad=Math.max(6,W*.03);
   gap=(W-pad*2-w*s)/(n-1)/c;const rise=(n-1)*gap*s*q;ox=pad;oy=H-24-w*c*q;const e=1-Math.pow(1-open,3);
