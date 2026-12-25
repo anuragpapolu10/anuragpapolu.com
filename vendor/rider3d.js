@@ -2,8 +2,8 @@
 import * as T from './three-lite.min.js';
 export const CFG={S:128,OY:24,TILT:35*Math.PI/180,K:1,JUMP:.6};
 const PALS={
- day:{body:'#ffd800',helmet:'#141416',vent:'#4a4a50',frame:'#141416',tyre:'#1c1c20',spoke:'#8c8c92',metal:'#2a2a2e',shoe:'#ffffff',shadow:'#0b0b0e',shA:.34,sky:'#ffffff',gnd:'#8d8a78',hemi:1.9,dir:2.0},
- night:{body:'#ffe24d',helmet:'#ffffff',vent:'#8a8890',frame:'#f0eff3',tyre:'#8a8890',spoke:'#55545c',metal:'#a9a6b0',shoe:'#ffffff',shadow:'#000000',shA:.6,sky:'#ffffff',gnd:'#6a6450',hemi:1.8,dir:1.8}};
+ day:{body:'#3d3bf2',helmet:'#ff3c80',vent:'#c81f5e',frame:'#ff3c80',tyre:'#25233f',spoke:'#8a88a8',metal:'#25233f',shoe:'#f6f4fb',shadow:'#14123c',shA:.34,sky:'#ffffff',gnd:'#6460c8',hemi:1.9,dir:2.0},
+ night:{body:'#8d8bff',helmet:'#ff5c95',vent:'#d63a74',frame:'#ff5c95',tyre:'#77719f',spoke:'#544a74',metal:'#77719f',shoe:'#f3eff8',shadow:'#05030f',shA:.55,sky:'#ffffff',gnd:'#4a4296',hemi:1.9,dir:1.8}};
 export function makeRider(canvas,dpr){
  const {S,OY,TILT}=CFG,cT=Math.cos(TILT),sT=Math.sin(TILT);
  const r=new T.WebGLRenderer({canvas,alpha:true,antialias:true});r.setPixelRatio(dpr);r.setSize(S,S,false);r.setClearColor(0,0);
