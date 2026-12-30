@@ -14,33 +14,31 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17.5 2.5l13 4.5v15l-13-4.5z' fill='%23ff6b1f'/%3E%3Cpath d='M9.5 6l13 4.5v15l-13-4.5z' fill='%23ec1466'/%3E%3Cpath d='M1.5 9.5l13 4.5v15l-13-4.5z' fill='%232a2cee'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="preload" href="vendor/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17.5 2.5l13 4.5v15l-13-4.5z' fill='%23f5b841'/%3E%3Cpath d='M9.5 6l13 4.5v15l-13-4.5z' fill='%23c2371f'/%3E%3Cpath d='M1.5 9.5l13 4.5v15l-13-4.5z' fill='%23115a7d'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preload" href="vendor/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE  personal portfolio for hiring managers: calm, quick to scan, with a few personal objects
-   IDEA   a map read through an instrument: dividers are map lines and scales, the header is his work standing on a timeline
-   COLOUR black text on grey; blue, pink and orange from the original site, a touch more electric; purple night
-   TYPE   Hanken Grotesk light for reading, Geist Mono only for data (labels, clock) */
-@font-face{font-family:"Hanken Grotesk";src:url(vendor/fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+   IDEA   a survey map: sage paper by day, the same map with the lights off by night
+   COLOUR day: water blue, contour brown, road red. night: marigold, coral, on deep petrol
+   TYPE   Source Sans light for reading, Geist Mono only for data (labels, clock) */
+@font-face{font-family:"Source Sans 3";src:url(vendor/fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(vendor/fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#d8d8dc;--ink:#0b0b0c;--soft:#4b4a5c;--rule:#b2b1c0;--route:#ff6b1f;--pin:#ec1466;--win:#b80d54;--chip:#cbcbd4;--hot:#2a2cee;--on:#fff;--red:#ec1466;--blue:#2a2cee;--blend:multiply;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
-h1,h2,.name{color:var(--pin)}
-:root[data-night]{color-scheme:dark;--bg:#171327;--ink:#f3f0fa;--soft:#b5adcb;--rule:#3d365a;--route:#ff8a45;--pin:#ff5c9a;--win:#ff7aae;--chip:#251f3d;--hot:#918eff;--on:#120e22;--red:#ff5c9a;--blue:#7d7aff;--blend:screen}
-:root[data-night] h1,:root[data-night] h2,:root[data-night] .name{color:var(--ink)}
-.pill{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:0;border:1px solid var(--rule);color:var(--ink);background:transparent;font:400 15px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#cfd6cb;--ink:#17201b;--soft:#46534a;--rule:#a5b0a1;--route:#c2371f;--pin:#7d4418;--win:#9c2a15;--chip:#c0c9bc;--hot:#115a7d;--on:#fff;--title:#115a7d;--lab:#7d4418;--red:#c2371f;--blue:#115a7d;--blend:multiply;--sans:"Source Sans 3",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+h1,h2,.name{color:var(--title)}
+:root[data-night]{color-scheme:dark;--bg:#12323a;--ink:#eef2ea;--soft:#a5bfc0;--rule:#33565d;--route:#ff8160;--pin:#f5b841;--win:#f5b841;--chip:#1c414a;--hot:#f5b841;--on:#12262b;--title:#f5b841;--lab:#a5bfc0;--red:#ff8160;--blue:#6fc7d6;--blend:screen}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:0;border:1px solid var(--rule);color:var(--ink);background:transparent;font:400 16px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
 .pill:hover{border-color:var(--ink);box-shadow:-2px 0 0 var(--red),2px 0 0 var(--blue)}
 .pill.solid{background:var(--hot);border-color:var(--hot);color:var(--on)}
 
 .pill.quiet{color:var(--soft)}
 .pill.quiet:hover{color:var(--ink);border-color:var(--soft)}
-.bh{font:340 23px/1.15 var(--sans);color:var(--ink);margin:0 0 14px;letter-spacing:-.01em}
-:root[data-night] .bh{color:var(--ink)}
+.bh{font:350 26px/1.15 var(--sans);color:var(--title);margin:0 0 14px;letter-spacing:-.01em}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .nowrap{white-space:nowrap}
 .name a,.bar .who{color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
-:root:not([data-night]) ::selection{background:#ffe000;color:#0b0b0c}
+::selection{background:var(--hot);color:var(--on)}
 #topo{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity 3s ease}
 #topo.on{opacity:1}
 #home,#project{position:relative;z-index:1}
@@ -58,7 +56,7 @@ h1,h2,.name{color:var(--pin)}
 #lb figure{margin:0;display:grid;gap:10px;justify-items:center;max-width:94vw;transform:scale(.97);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 #lb.open figure{transform:none}
 #lb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:4px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6);background:#fff}
-#lb figcaption{color:#e9e6f2;font:350 15px/1.4 var(--sans);max-width:70ch;text-align:center}
+#lb figcaption{color:#e9e6f2;font:350 16px/1.4 var(--sans);max-width:70ch;text-align:center}
 #lb figcaption a{color:#fff;font-weight:500;margin-left:10px;white-space:nowrap}
 #lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;font:300 30px/1 var(--sans);width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
 #lb button:hover{background:rgba(255,255,255,.24)}
@@ -80,8 +78,8 @@ h1,h2,.name{color:var(--pin)}
 #rider .ding.go{animation:ding .9s ease-out}
 @keyframes ding{0%{opacity:0;transform:translate(-50%,0)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-18px)}}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:320 15.5px/1.5 var(--sans);overflow-x:clip}
-:root[data-night] body{font-weight:300}
+body{margin:0;background:var(--bg);color:var(--ink);font:350 17px/1.46 var(--sans);overflow-x:clip}
+:root[data-night] body{font-weight:330}
 a{color:var(--hot);text-underline-offset:3px;text-decoration-thickness:1px}
 a:not(.pill):hover{text-shadow:-1.2px 0 0 var(--red),1.2px 0 0 var(--blue)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--pin);outline-offset:3px;border-radius:2px}
@@ -89,12 +87,17 @@ img,video{max-width:100%;display:block}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px}
 .feed{padding-block:32px 80px}
 .side{position:sticky;top:0;align-self:start;padding-block:32px 36px}
-.name{font:300 clamp(40px,3.3vw,46px)/1 var(--sans);letter-spacing:-.04em;margin:0 0 16px -2px;white-space:nowrap}
+.name{font:300 54px/1 var(--sans);letter-spacing:-.025em;margin:0 0 16px -2px;white-space:nowrap}
 .name a{color:inherit;text-decoration:none}
 .bio{margin:0 0 12px}
 .bio b{font-weight:500}
 .sidenav{margin-top:18px}
-.mail{margin:10px 0 0;color:var(--soft);font-size:15px;user-select:all}
+/* contact row, ruled like the project notes */
+.sfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;border-block:1px solid var(--rule)}
+.mail{margin:0}
+.mail a{display:inline-flex;align-items:center;min-height:42px;color:var(--ink);text-decoration:none}
+.mail a:hover{color:var(--hot);text-decoration:underline}
+.sfoot .pill{border:0;padding:0;min-height:42px}.sfoot .pill:hover{box-shadow:none;text-decoration:underline;text-underline-offset:3px}
 .stickers{margin-top:20px;display:grid;grid-template-columns:repeat(2,120px);gap:4px 10px}
 .stickers img{width:120px;height:auto;--r:0deg;--y:0px;transform:translateY(var(--y)) rotate(var(--r));filter:drop-shadow(0 1px .6px rgba(11,11,14,.14));transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .35s ease}
 .stickers img:nth-child(1){--r:-6deg}
@@ -107,26 +110,25 @@ img,video{max-width:100%;display:block}
 /* on a phone, a tap does the same lift and springs back */
 .stickers img.pop{transform:translateY(calc(var(--y) - 7px)) rotate(calc(var(--r) * -.5)) scale(1.07);filter:drop-shadow(3px 9px 6px rgba(11,11,14,.24))}
 :root[data-night] .stickers img.pop{filter:drop-shadow(3px 9px 7px rgba(0,0,0,.5))}
-.stickcap{font-size:14px;color:var(--soft);margin:12px 0 0;max-width:230px}
+.stickcap{font-size:15px;color:var(--soft);margin:12px 0 0;max-width:230px}
 .holo{position:relative;height:clamp(210px,23vw,320px);margin:0 0 44px}
 .holo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
 .holo canvas:active{cursor:grabbing!important}
 .htag{position:absolute;left:0;top:0;pointer-events:none;font:450 11.5px/1 var(--mono);padding:5px 7px;background:var(--hot);color:var(--on);white-space:nowrap;opacity:0;transition:opacity .4s}
-:root[data-night] .htag{background:#2a2cee;color:#fff}
 .htag.on{opacity:1}
 .stop{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr) 168px;gap:26px;align-items:start}
-.hcap{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--soft)}
+.hcap{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--soft)}
 .media{position:relative;border-radius:0;overflow:hidden;background:var(--chip);aspect-ratio:16/9}
 .media video,.media img{width:100%;height:100%;object-fit:cover}
 .media.fit img{object-fit:contain}
-h2{font:320 26px/1.12 var(--sans);margin:-3px 0 8px;letter-spacing:-.025em;text-wrap:balance}
+h2{font:350 30px/1.08 var(--sans);margin:-4px 0 8px;letter-spacing:-.015em;text-wrap:balance}
 h2 a{color:inherit;text-decoration:none}
 h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .where{margin:0 0 12px;color:var(--soft)}
 .text p{margin:0 0 10px}
 .more{margin-top:6px}.pill.more{background:transparent;color:var(--hot)}.pill.more:hover{background:var(--hot);color:var(--on)}
-.cred{font-size:13.5px;line-height:1.4;margin:0}
-.cred dt{font:400 11px/1.3 var(--mono);color:var(--soft);border-top:1px solid var(--rule);padding-top:7px;margin-top:9px}
+.cred{font-size:15px;line-height:1.4;margin:0}
+.cred dt{font:400 11.5px/1.3 var(--mono);color:var(--lab);border-top:1px solid var(--rule);padding-top:7px;margin-top:9px}
 .cred dt:first-child{margin-top:0}
 .cred dd{margin:2px 0 0}
 .cred .win{color:var(--win);font-weight:400}
@@ -185,9 +187,12 @@ h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underlin
 .yt .pl::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid var(--on);border-top:12px solid transparent;border-bottom:12px solid transparent}
 .yt iframe{width:100%;height:100%;border:0;display:block}
 .ytlink{font-size:14px}
+/* the sidebar stays short enough to fit a laptop window */
+@media (min-width:901px){.stickers{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}.stickers img{width:100%;--y:0px!important}.stickcap{max-width:none;margin-top:8px}}
+@media (min-width:901px) and (max-height:760px){.side{padding-block:24px 20px}.stickcap{display:none}}
 @media (max-width:1100px){.stop{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.cred{grid-column:2}}
 @media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}.side{padding-top:48px}.feed{padding-top:28px}.side{position:static;order:-1;padding-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px}.side>*{grid-column:1}.stickers{grid-column:2;grid-row:1/span 4;grid-template-columns:repeat(2,90px);margin-top:6px}.stickers img{width:90px}.stickcap{display:none}.head,.pinned{grid-template-columns:minmax(0,1fr)}.call{padding-top:14px}.lead{display:none}.pinned .work.vert{justify-content:center}.pinned .work.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.holo{margin-top:18px}.side{padding-top:32px}.bar .who{font-size:20px}.bar .pill{min-height:40px;padding:0 13px;font-size:14px}.page{padding-top:22px}.head h1{font-size:36px}.next{flex-direction:column}.next .pill{justify-content:center;text-align:center}.sidenav .pill{min-height:42px}.fun h2{font-size:30px}.masonry{columns:1}.stop{grid-template-columns:minmax(0,1fr);gap:14px}.cred{grid-column:1}.side{display:block}.stickers{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stickers img{width:100%}h2{font-size:28px}.pinned .work.grid2,.pinned .work.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.name{font-size:46px}.holo{margin-top:18px}.side{padding-top:32px}.bar .who{font-size:20px}.bar .pill{min-height:40px;padding:0 13px;font-size:14px}.page{padding-top:22px}.head h1{font-size:36px}.next{flex-direction:column}.next .pill{justify-content:center;text-align:center}.sidenav .pill{min-height:42px}.fun h2{font-size:30px}.masonry{columns:1}.stop{grid-template-columns:minmax(0,1fr);gap:14px}.cred{grid-column:1}.side{display:block}.stickers{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stickers img{width:100%}h2{font-size:28px}.pinned .work.grid2,.pinned .work.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -202,13 +207,11 @@ h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underlin
     <p class="bio">Right now I design for <b>PBS News Student Reporting Labs</b>, working with producers, student journalists and the PBS News design team. Before that I made about ten explainer videos a month at <b>The Conversation</b>.</p>
     <nav class="pills sidenav" aria-label="Contact and pages">
       <a class="pill solid" href="Anurag_Papolu_Resume.pdf">Resume (PDF)</a>
-      <a class="pill" href="mailto:anuragpapolu10@gmail.com">Email</a>
       <a class="pill" href="https://www.linkedin.com/in/anurag-prasad-papolu-49404813a">LinkedIn</a>
       <a class="pill" href="https://www.instagram.com/nowatermarks">Instagram</a>
       <a class="pill" href="#fun-stuff">Fun stuff</a>
-      <button class="pill quiet night" type="button" aria-pressed="false">Night mode</button>
     </nav>
-    <p class="mail">anuragpapolu10@gmail.com</p>
+    <div class="sfoot"><p class="mail"><a href="mailto:anuragpapolu10@gmail.com">anuragpapolu10@gmail.com</a></p><button class="pill quiet night" type="button" aria-pressed="false">Night mode</button></div>
     <div class="stickers"><img src="media/sticker1.gif" alt="Animated SRL press badge sticker" width="480" height="480"><img src="media/sticker2.gif" alt="Animated What's your story? sticker" width="480" height="480"><img src="media/sticker3.gif" alt="Animated SRL camera sticker" width="480" height="438"><img src="media/sticker4.gif" alt="Animated On Our Minds sticker with headphones and a microphone" width="480" height="480"></div>
     <p class="stickcap">Stickers I made for SRL. They're on Giphy, so anyone can add them to Instagram and TikTok.</p>
   </aside>
@@ -561,7 +564,7 @@ const MAP={lines:[],ripples:[],yAt:null};
     v+=q.A*RAMP*Math.exp(-age*1.6)*Math.sin(front/RW*2.4)*Math.exp(-front*front/(2*RW*RW*3))}
    F[r*cols+c]=v}
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.setTransform(dpr,0,0,dpr,0,-off*dpr);
-  const col=night?'206,190,240':'34,32,140';let glow=1;for(const q of MAP.ripples)glow=Math.max(glow,1+.35*q.A*Math.exp(-(now-q.t0)/1000*1.8));
+  const col=night?'160,205,205':'125,68,24';let glow=1;for(const q of MAP.ripples)glow=Math.max(glow,1+.35*q.A*Math.exp(-(now-q.t0)/1000*1.8));
   for(const major of [0,1]){cx.beginPath();cx.lineWidth=major?1.2:.8;cx.strokeStyle=`rgba(${col},${(night?(major?.085:.045):(major?.06:.03))*glow})`;
    for(let r=0;r<rows-1;r++)for(let c=0;c<cols-1;c++){const a=F[r*cols+c],b=F[r*cols+c+1],d=F[(r+1)*cols+c],e=F[(r+1)*cols+c+1];
     const lo=Math.min(a,b,d,e),hi=Math.max(a,b,d,e);let k=Math.ceil(lo/LV);
@@ -580,7 +583,7 @@ import('./vendor/holo.js?v=6').then(m=>m.default(document.querySelector('.holo c
 /* a tiny top-down pixel cyclist that cruises the routes, hops to the route you're reading, gets launched by plucks and says ding.
    It steers like a bike: it chases a point that moves along the route, with a limited turning rate, so every turn is a smooth arc. */
 (()=>{const el=document.getElementById('rider'),body=el.querySelector('.body'),cv=el.querySelector('.body canvas'),g=cv.getContext('2d'),dg=el.querySelector('.ding'),homeEl=document.getElementById('home');
- const PAL={k:'#25233f',p:'#ff3c80',g:'#56546e',s:'#e3a77d',y:'#ffd23f',v:'#25233f',b:'#2a2cee',c:'#5553ff',l:'#25233f',o:'#ff6b1f'};
+ const PAL={k:'#17201b',p:'#c2371f',g:'#56546e',s:'#e3a77d',y:'#ffd23f',v:'#25233f',b:'#115a7d',c:'#2a7ba0',l:'#25233f',o:'#ff6b1f'};
  /* drawn after a top-down road cyclist: long thin wheels, drop bars, arms reaching forward, helmet, wide back */
  const TOP=["......k......","......k......","......k......","......k......","......k......","......p......","...s..p..s...","...gggpggg...","...s..y..s...","...s.yyy.s...","..s.yvyvy.s..","..s.yvyvy.s..","..bbyyyyybb..",".bbbbyyybbbb.",".bbbbbbbbbbb.",".bbcbbbbbcbb.","..bbbbbbbbb..","..bbbbbbbbb..","...bbbbbbb..."];
  const BOT=[".....p.p.....",".....p.p.....","......k......","......k......","......k......","......k......","......k......"];
@@ -600,7 +603,7 @@ import('./vendor/holo.js?v=6').then(m=>m.default(document.querySelector('.holo c
  let hop=null,crouch=0,pitch=0;
  let R3=null,gl=false,crank=0,leanS=0,pedal=1,rideT=0,timing=false,timed=false;const glc=el.querySelector('canvas.gl'),rt=document.getElementById('rtime');
  const load3D=()=>{if(rm.matches||(navigator.connection&&navigator.connection.saveData))return;try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))return}catch(e){return}
-  import('./vendor/rider3d.js?v=holo2').then(m=>{try{R3=m.makeRider(glc,Math.min(2,devicePixelRatio||1));glc.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;gl=false;el.classList.remove('gl')})}catch(e){R3=null}}).catch(()=>{})};
+  import('./vendor/rider3d.js?v=atlas1').then(m=>{try{R3=m.makeRider(glc,Math.min(2,devicePixelRatio||1));glc.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;gl=false;el.classList.remove('gl')})}catch(e){R3=null}}).catch(()=>{})};
  setTimeout(()=>(window.requestIdleCallback||setTimeout)(load3D),4000);
  /* coming back to the homepage from a project: he sprints by once, if he hasn't ridden in the last 30 s */
  let sprintAt=0;window.__homeAgain=()=>{const n=performance.now();if(rm.matches)return;
