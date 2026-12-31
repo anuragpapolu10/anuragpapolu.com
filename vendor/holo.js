@@ -5,9 +5,18 @@ export default function holo(cv,{projects,go,reduced}){
  const cx=cv.getContext('2d'),root=document.documentElement,box=cv.parentElement,tag=box.querySelector('.htag'),n=projects.length;
  let W=0,H=0,dpr=1,raf=0,last=0,open=reduced?1:0,sel=0,play=0,yaw=.6,pit=.2,ty=.6,tp=.2,h=0,w=0,gap=0,ox=0,oy=0,drag=null,moved=0,vis=true;
  const lift=projects.map(()=>0),pic=projects.map((p,i)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=TW;c.height=TH;const g=c.getContext('2d'),s=Math.max(TW/im.naturalWidth,TH/im.naturalHeight),a=im.naturalWidth*s,b=im.naturalHeight*s;g.imageSmoothingQuality='high';g.drawImage(im,(TW-a)/2,(TH-b)*.4,a,b);pic[i]=c;wake()};im.src='media/'+(p.reel||p.home.v||p.home.i)+'.jpg';return null});
- const size=()=>{const r=box.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;h=Math.min(H*.42,W*.3);w=h*TW/TH};
+ const size=()=>{const r=box.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;F=parseFloat(getComputedStyle(box).getPropertyValue('--foot'))||0;h=Math.min((H-F)*.42,W*.3);w=h*TW/TH;place()};
+ /* section labels: each hangs on a line from the first frame of its section. Placed for the resting view; only the lines follow a turn.
+    Wide: labels sit right of their lines, last section highest. Narrow: left of their lines, last section lowest. Either way no line crosses a label. */
+ let F=0,marks=[];const btns=[...box.querySelectorAll('.jump button')],first=btns.map(b=>Math.max(0,projects.findIndex(p=>p.g===b.dataset.sec)));
+ const place=()=>{const y0=yaw,p0=pit;yaw=.6;pit=.2;const R=cam(),left=F>80,m=btns.length;
+  marks=btns.map((b,j)=>{const i=first[j],x=R.P(i*gap,0,w+h*.1)[0],bw=b.offsetWidth;
+   const top=left?(j?H-44*(m-j):H-F-4):H-36-(j?38*(j-1):0),want=left?x-8-bw:x+8,lx=Math.max(0,Math.min(W-bw,want));
+   b.style.left=lx.toFixed(1)+'px';b.style.top=top.toFixed(1)+'px';
+   return {i,x,y:lx<x&&lx+bw>x?top-2:top+16}});
+  yaw=y0;pit=p0;box.classList.add('ready')};
  const cam=()=>{const c=Math.cos(yaw),s=Math.sin(yaw),q=Math.sin(pit),k=Math.cos(pit),pad=Math.max(6,W*.03);
-  gap=(W-pad*2-w*s)/(n-1)/c;const rise=(n-1)*gap*s*q;ox=pad;oy=H-24-w*c*q;const e=1-Math.pow(1-open,3);
+  gap=(W-pad*2-w*s)/(n-1)/c;const rise=(n-1)*gap*s*q;ox=pad;oy=H-F-24-w*c*q;const e=1-Math.pow(1-open,3);
   return {P:(X,Y,Z)=>[ox+X*c+Z*s,oy-Y*k-X*s*q+Z*c*q],c,s,q,k,e,rise,step:gap*c}};
  /* how far a frame can rise and still leave room for its name */
  const up=i=>Math.max(h*.2,Math.min(h*.62,(C.P(i*gap,h,0)[1]-30)/C.k));
@@ -18,6 +27,8 @@ export default function holo(cv,{projects,go,reduced}){
   /* the timeline: a graduated rail along the front of the frames */
   const Z=w+h*.1,sub=5;line(P(0,0,Z),P(X(n-1),0,Z),soft,1,.8);
   for(let i=0;i<=(n-1)*sub;i++){const x=i/sub*gap*e,m=i%sub===0;line(P(x,0,Z),P(x,0,Z+h*(m?.085:.045)),soft,1,m?.9:.5)}
+  /* lines down to the section labels */
+  {const al=Math.max(0,(open-.7)/.3)*.8;if(al)for(const m of marks)line(P(X(m.i),0,Z),[m.x,m.y],soft,1,al)}
   /* frames, far to near */
   for(let i=n-1;i>=0;i--){const L=lift[i]*up(i),x=X(i),a=P(x,L+h,0),on=lift[i];
    const path=(o=0)=>{const A=P(x,L+h,0),B=P(x,L+h,w),D=P(x,L,w),E=P(x,L,0);cx.beginPath();[A,B,D,E].forEach((p,j)=>j?cx.lineTo(p[0]+o,p[1]):cx.moveTo(p[0]+o,p[1]));cx.closePath()};
@@ -44,6 +55,8 @@ export default function holo(cv,{projects,go,reduced}){
   if(e.pointerType==='touch')return;if(!onOut(x,y))set(pick(x))});
  cv.addEventListener('pointerdown',e=>{const [x,y]=at(e);drag={x,y,out:onOut(x,y)};moved=0;if(e.pointerType==='mouse'){try{cv.setPointerCapture(e.pointerId)}catch(_){}}});
  cv.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||moved>8)return;const [x]=at(e);if(e.pointerType==='touch'&&!d.out){set(pick(x));return}go(projects[sel].id)});
+ btns.forEach((b,j)=>{const f=()=>set(first[j]);b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')f()});b.addEventListener('focus',f)});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{size();draw()});
  cv.addEventListener('pointercancel',()=>{drag=null});
  cv.addEventListener('pointerleave',()=>{if(!drag){ty=.6;tp=.2;wake()}});
  new ResizeObserver(()=>{size();draw();wake()}).observe(box);new IntersectionObserver(r=>{vis=r[0].isIntersecting;if(vis)wake()}).observe(box);

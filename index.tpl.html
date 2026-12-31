@@ -110,11 +110,16 @@ img,video{max-width:100%;display:block}
 .stickers img.pop{transform:translateY(calc(var(--y) - 7px)) rotate(calc(var(--r) * -.5)) scale(1.07);filter:drop-shadow(3px 9px 6px rgba(11,11,14,.24))}
 :root[data-night] .stickers img.pop{filter:drop-shadow(3px 9px 7px rgba(0,0,0,.5))}
 .stickcap{font-size:15px;color:var(--soft);margin:12px 0 0;max-width:230px}
-.holo{position:relative;height:clamp(210px,23vw,320px);margin:0 0 18px}
-/* section links under the timeline, and the matching label where each section starts */
-.jump{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0 20px;border-block:1px solid var(--rule);margin:0 0 44px}
-.jump button{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.jump b{font-weight:400;font-size:16px;line-height:1.2;color:var(--hot);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--rule)}
+/* --foot: room under the timeline for the section labels. Narrow columns stack them to the left of their lines */
+.holo{--foot:40px;position:relative;height:calc(clamp(210px,23vw,320px) + var(--foot));margin:0 0 44px}
+@media (max-width:782px),(min-width:901px) and (max-width:1169px){.holo{--foot:115px}.jump button{min-height:44px;text-align:right;align-items:flex-end}}
+/* section links hang off the timeline; the matching label sits where each section starts */
+.jump{position:absolute;inset:0;pointer-events:none}
+.jump button{position:absolute;left:0;top:0;visibility:hidden;pointer-events:auto;white-space:nowrap;display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.holo.ready .jump button{visibility:visible}
+.holo.flat{height:auto}.holo.flat canvas,.holo.flat .htag{display:none}
+.holo.flat .jump{position:static;display:flex;flex-wrap:wrap;gap:12px 28px}.holo.flat .jump button{position:static;visibility:visible;text-align:left;align-items:flex-start}
+.jump b{font-weight:400;font-size:15px;line-height:1.2;color:var(--hot);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--rule)}
 .jump button:hover b{text-decoration-color:currentColor}
 .jump span,.sec{font:400 11.5px/1.35 var(--mono);color:var(--lab)}
 .sec{display:flex;justify-content:space-between;gap:20px;margin:0 0 20px;scroll-margin-top:28px;outline:0}
@@ -200,7 +205,7 @@ h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underlin
 @media (min-width:901px) and (max-height:760px){.side{padding-block:24px 20px}.stickcap{display:none}}
 @media (max-width:1100px){.stop{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.cred{grid-column:2}}
 @media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}.side{padding-top:48px}.feed{padding-top:28px}.side{position:static;order:-1;padding-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px}.side>*{grid-column:1}.stickers{grid-column:2;grid-row:1/span 4;grid-template-columns:repeat(2,90px);margin-top:6px}.stickers img{width:90px}.stickcap{display:none}.head,.pinned{grid-template-columns:minmax(0,1fr)}.call{padding-top:14px}.lead{display:none}.pinned .work.vert{justify-content:center}.pinned .work.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.jump{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:normal}.jump button{min-height:44px}.jump button:nth-child(n+3){border-top:1px solid var(--rule)}.name{font-size:46px}.holo{margin-top:18px}.side{padding-top:32px}.bar .who{font-size:20px}.bar .pill{min-height:40px;padding:0 13px;font-size:14px}.page{padding-top:22px}.head h1{font-size:36px}.next{flex-direction:column}.next .pill{justify-content:center;text-align:center}.sidenav .pill{min-height:42px}.fun h2{font-size:30px}.masonry{columns:1}.stop{grid-template-columns:minmax(0,1fr);gap:14px}.cred{grid-column:1}.side{display:block}.stickers{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stickers img{width:100%}h2{font-size:28px}.pinned .work.grid2,.pinned .work.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.name{font-size:46px}.holo{margin-top:18px}.side{padding-top:32px}.bar .who{font-size:20px}.bar .pill{min-height:40px;padding:0 13px;font-size:14px}.page{padding-top:22px}.head h1{font-size:36px}.next{flex-direction:column}.next .pill{justify-content:center;text-align:center}.sidenav .pill{min-height:42px}.fun h2{font-size:30px}.masonry{columns:1}.stop{grid-template-columns:minmax(0,1fr);gap:14px}.cred{grid-column:1}.side{display:block}.stickers{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stickers img{width:100%}h2{font-size:28px}.pinned .work.grid2,.pinned .work.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -420,7 +425,7 @@ const cred=p=>`<dl class="cred">${p.c.map(([k,v,w])=>`<dt>${esc(k)}</dt><dd${w?'
 /* sections, in the order of projects: g, short name for the links, full name, years */
 const SEC=[["srl","PBS News SRL","PBS News Student Reporting Labs","2021–now"],["conv","The Conversation","The Conversation","2020–21"],["lede","LEDE Program","LEDE Program, Columbia Journalism School","2025"],["maps","My own maps and tools","My own maps and tools","2025–26"]];
 const secHead=g=>{const x=SEC.find(q=>q[0]===g);return `<p class="sec" id="sec-${g}" tabindex="-1"><span>${esc(x[2])}</span><span>${x[3]}</span></p>`};
-document.getElementById('feed').innerHTML=`<div class="holo" aria-hidden="true"><canvas></canvas><span class="htag"></span></div><nav class="jump" aria-label="Jump to a section">${SEC.map(x=>`<button type="button" data-sec="${x[0]}"><b>${esc(x[1])}</b><span>${x[3]}</span></button>`).join('')}</nav>`+projects.map((p,i)=>
+document.getElementById('feed').innerHTML=`<div class="holo"><canvas aria-hidden="true"></canvas><span class="htag" aria-hidden="true"></span><nav class="jump" aria-label="Jump to a section">${SEC.map(x=>`<button type="button" data-sec="${x[0]}"><b>${esc(x[1])}</b><span>${x[3]}</span></button>`).join('')}</nav></div>`+projects.map((p,i)=>
  (i?route(i,projects[i-1].g!==p.g):'')+(!i||projects[i-1].g!==p.g?secHead(p.g):'')+`<article class="stop"><div class="mcol"><div class="media ${p.hk||''}">${one(p.home,'Clip from '+p.t)}</div>${p.hc?`<p class="hcap">${esc(p.hc)}</p>`:''}</div><div class="text"><h2><a href="#${p.id}">${esc(p.t)}</a></h2><p class="where">${where(p.w)}</p>${p.sum.map(x=>`<p>${esc(x)}</p>`).join('')}<a class="pill solid more" href="#${p.id}">See more →</a></div>${cred(p)}</article>`
 ).join('')+route(projects.length,1)+`<p class="note">More: <a href="#fun-stuff">Fun stuff</a>, the things I make when I'm not at work.</p>`;
 document.querySelector('.jump').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=document.getElementById('sec-'+b.dataset.sec);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});t.focus({preventScroll:true})});
@@ -593,7 +598,7 @@ const MAP={lines:[],ripples:[],yAt:null};
  if(rm.matches){draw()}else requestAnimationFrame(loop);
  setTimeout(()=>cv.classList.add('on'),2500);
 })();
-import('./vendor/holo.js?v=6').then(m=>m.default(document.querySelector('.holo canvas'),{projects,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,go:id=>{location.hash=id}})).catch(()=>{document.querySelector('.holo').hidden=true});
+import('./vendor/holo.js?v=7').then(m=>m.default(document.querySelector('.holo canvas'),{projects,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,go:id=>{location.hash=id}})).catch(()=>{document.querySelector('.holo').classList.add('flat')});
 /* a tiny top-down pixel cyclist that cruises the routes, hops to the route you're reading, gets launched by plucks and says ding.
    It steers like a bike: it chases a point that moves along the route, with a limited turning rate, so every turn is a smooth arc. */
 (()=>{const el=document.getElementById('rider'),body=el.querySelector('.body'),cv=el.querySelector('.body canvas'),g=cv.getContext('2d'),dg=el.querySelector('.ding'),homeEl=document.getElementById('home');
