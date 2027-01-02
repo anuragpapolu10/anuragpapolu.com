@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Swap Meet: gravel bike builder</title>
-<meta name="description" content="Pick a gravel bike, choose a color, swap the parts and load it with bags. An unofficial 3D bike builder.">
-<meta property="og:image" content="https://www.anuragpapolu.com/swap-meet/preview.png">
-<meta property="og:title" content="Swap Meet: gravel bike builder"><meta property="og:type" content="website">
-<meta property="og:description" content="Pick a gravel bike, choose a color, swap the parts and load it with bags.">
+<title>Swap Meet: Bike Customizer</title>
+<meta name="description" content="Pick a gravel bike, choose a color, swap the parts and load it with bags. An unofficial 3D bike customizer.">
+<meta property="og:image" content="https://www.anuragpapolu.com/swap-meet/preview.png?v=2">
+<meta property="og:title" content="Swap Meet: Bike Customizer"><meta property="og:type" content="website">
+<meta property="og:description" content="Pick a frame, find your size, swap the parts and see the whole bike in 3D.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ece53c'/%3E%3Cg fill='none' stroke='%231f1a63' stroke-width='3'%3E%3Ccircle cx='9' cy='20' r='5.5'/%3E%3Ccircle cx='23' cy='20' r='5.5'/%3E%3Cpath d='M9 20l5-9h7l2 9M14 11l3 9h-8'/%3E%3C/g%3E%3C/svg%3E">
-<meta name="claude:search" content="An interactive 3D gravel bike builder styled like a two-color bike zine. Pick a Crust Bombora, Stinner Carrizo, Lynskey GR300, Surly Straggler, Velo Orange Neutrino or Rivendell Appaloosa, then change the paint, tires, wheels, brakes, bars, saddle, gears and pedals, add racks, bikepacking bags, fenders and lights, size it with an adjustable rider, set stem, crank, saddle height and bar width, add mud and stickers, take it apart, play a build film, and save builds. A bicycle configurator, like a car spec tool for alt-cycling.">
+<meta name="claude:search" content="An interactive 3D gravel bike customizer styled like a two-color bike zine. Pick a Crust Bombora, Stinner Carrizo, Lynskey GR300, Surly Straggler, Velo Orange Neutrino or Rivendell Appaloosa, then change the paint, tires, wheels, brakes, bars, saddle, gears and pedals, add racks, bikepacking bags, fenders and lights, size it with an adjustable rider, set stem, crank, saddle height and bar width, add mud and stickers, take it apart, play a build film, and save builds. A bicycle configurator, like a car spec tool for alt-cycling.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ header{position:absolute;left:24px;top:20px;pointer-events:none}header h1{font-s
   <div class="big" id="word" aria-hidden="true">BOMBORA</div><div id="tarp"></div>
   <p id="load">Unloading the van…</p>
   <script>{ const say = m => { const p = document.getElementById('load'); if (p) p.textContent = m; }; let gl; try { gl = document.createElement('canvas').getContext('webgl2'); } catch {} if (!gl) say('This needs 3D graphics, and this browser has them switched off.'); else { addEventListener('error', () => say('Something didn’t load. Try reloading the page.'), true); setTimeout(() => say('Still unloading. Slow connection?'), 12000); } }</script>
-  <header><h1>Swap Meet</h1><p>Unofficial gravel bike builder</p></header>
+  <header><h1>Swap Meet</h1><p>Unofficial bike customizer</p></header>
   <div id="angles" hidden></div><div id="notes" aria-hidden="true"></div>
   <div id="acts"><button id="undo">Undo</button><button id="flip">Other side</button><button id="zoom" aria-pressed="false">Zoom in</button><button id="apart" aria-pressed="false">Take apart</button><button id="film">Play film</button></div>
   <dl id="stats"><div><dt>Tire room left</dt><dd id="s-room"></dd></div><div><dt>Cargo</dt><dd id="s-cargo"></dd></div><div><dt>Good for</dt><dd id="s-days"></dd></div><div><dt>Condition</dt><dd id="s-cond"></dd></div></dl>
