@@ -7,6 +7,7 @@
 <meta property="og:description" content="Pick a gravel bike, choose a color, swap the parts and load it with bags.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ece53c'/%3E%3Cg fill='none' stroke='%231f1a63' stroke-width='3'%3E%3Ccircle cx='9' cy='20' r='5.5'/%3E%3Ccircle cx='23' cy='20' r='5.5'/%3E%3Cpath d='M9 20l5-9h7l2 9M14 11l3 9h-8'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="An interactive 3D gravel bike builder styled like a two-color bike zine. Pick a Crust Bombora, Stinner Carrizo, Lynskey GR300, Surly Straggler, Velo Orange Neutrino or Rivendell Appaloosa, then change the paint, tires, wheels, brakes, bars, saddle, gears and pedals, add racks, bikepacking bags, fenders and lights, size it with an adjustable rider, set stem, crank, saddle height and bar width, add mud and stickers, take it apart, play a build film, and save builds. A bicycle configurator, like a car spec tool for alt-cycling.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;600;700&family=Gaegu:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -66,11 +67,15 @@ header{position:absolute;left:24px;top:20px;pointer-events:none}header h1{font-s
 <style>
 #panel{display:flex;flex-direction:column;border-left:3px solid var(--ink);height:100dvh;min-width:0}
 #top{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center;padding:10px 16px}
-#steps{display:grid;grid-template-columns:repeat(5,1fr);border:solid var(--ink);border-width:3px 0}#steps button{border:0;border-right:2px solid var(--ink);min-height:54px;padding:5px 2px 6px;line-height:1.1}#steps button:last-child{border-right:0}#steps small{display:block;font-size:13px;font-weight:600}
+#steps{display:grid;grid-template-columns:repeat(7,1fr);border:solid var(--ink);border-width:3px 0}#steps button{border:0;border-right:2px solid var(--ink);min-height:54px;padding:5px 2px 6px;line-height:1.1}#steps button:last-child{border-right:0}#steps small{display:block;font-size:13px;font-weight:600}
 #subs{display:flex;border-bottom:3px solid var(--ink)}#subs button{flex:1 1 auto;border:0;padding:0 4px;min-height:44px;font-weight:500}#subs [aria-current]{font-weight:700;background:none;color:inherit;box-shadow:inset 0 -5px var(--ink)}#steps [aria-current]{background:var(--ink);color:#fff}
 #dock{display:grid;grid-template-columns:76px 1fr 116px;gap:8px;padding:10px 16px;border-top:3px solid var(--ink);background:#fff}#dock button{padding:0 6px}#dock.last{grid-template-columns:76px 1fr}#dock.last #sheetb{background:var(--ink);color:#fff}
 #body{flex:1;min-height:0;overflow-y:auto;padding:18px 16px 32px;outline:0}#body h2{font-size:20px;margin:0 0 10px}#body h2:not(:first-child){margin-top:26px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.c5{grid-template-columns:repeat(6,1fr)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.c5{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:repeat(3,1fr)}
+.sizes{display:grid;gap:6px}.sizes button{display:grid;grid-template-columns:92px 1fr;align-items:center;text-align:left;padding:6px 12px;line-height:1.2}.sizes b{font:400 19px/1 'Dela Gothic One',sans-serif}.sizes span{font-weight:400;font-size:15px}
+.cart{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--ink)}.cart li{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-top:2px solid var(--ink)}.cart i{height:58px;border:2px solid var(--ink);background:var(--stage) center/contain no-repeat}.cart small,.cart b,.cart span{display:block;line-height:1.25}.cart small{font-size:13px}.cart b{font-size:16px}.cart span{font-size:14px}.qty{text-align:right}.qty button{min-height:44px;border:0;padding:0 0 0 10px;background:none;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.cnote{border:2px dashed var(--ink);padding:12px 14px;margin-top:16px;font-size:15px}#body .cnote p{margin:3px 0 0}.cnote ul{margin:6px 0 0;padding-left:20px}
+.nums{margin:10px 0 0}.nums div{display:grid;grid-template-columns:112px 84px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--ink);font-size:15px;line-height:1.25}.nums dt,.nums dd{margin:0}.nums dd:nth-child(2){font-weight:700}
 .card{padding:0 0 9px;text-align:left;line-height:1.15;display:flex;flex-direction:column}.card i{display:block;height:96px;margin-bottom:8px;background:var(--stage) center/contain no-repeat;border-bottom:2px solid var(--ink)}
 .card b,.card small{display:block;padding:0 9px;font-size:15px}.card small{font-size:13.5px;font-weight:400;margin-top:3px}
 .tcard{display:flex;flex-direction:column;border:2px solid var(--ink)}.tcard .card{border:0;flex:1}.dots{display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-top:2px solid var(--ink)}.dots button{min-height:0;width:36px;height:36px;padding:3px;border-color:transparent;background:none}.dots i{display:block;height:100%;border:1px solid var(--ink)}.dots button[aria-pressed=true]{border-color:var(--ink);background:none}.wide{width:100%;margin-top:14px}.card.none{grid-column:1/-1;padding:0}.card.none b{padding:11px 10px}.look i{display:grid;height:44px;grid-template-columns:repeat(4,1fr);background:none}.look u+u{border-left:2px solid var(--ink)}.dress{border-top:3px solid var(--ink);margin-top:26px;padding-top:14px}.plain{padding:8px 10px;line-height:1.15}.sws{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;font-size:15px}.sws span{width:100%}.sws button{width:44px;padding:0}.sws button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #fff}
@@ -79,7 +84,9 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor
 @media(max-width:899px){body{display:block;height:auto;overflow:visible;overflow-x:clip}#stage{height:47svh;min-height:330px;position:sticky;top:0;z-index:1}#panel{display:block;height:auto;border:0;border-top:3px solid var(--ink);background:#fff;position:relative;z-index:2}
 #top{padding:8px 12px;grid-template-columns:128px 1fr;gap:14px}#dock{position:sticky;bottom:0;padding:8px 12px;z-index:3}#body{padding-bottom:24px}
 header{left:16px;top:14px}header h1{font-size:22px}header p{font-size:14px}#acts{left:0;right:0;top:auto;bottom:66px;overflow-x:auto;padding:4px 12px}#acts button{padding:0 11px;font-size:15px}#angles{left:16px;top:66px;font-size:19px}
-#stats{gap:10px;padding:10px 14px 12px}#stats dt{font-size:13px}#stats dd{font-size:14px}#notes span{font-size:15px;max-width:96px}#word{top:19%}}
+#stats{gap:10px;padding:10px 14px 12px}#stats dt{font-size:13px}#stats dd{font-size:14px}#notes span{font-size:15px;max-width:96px}#word{top:19%}
+#steps button{font-size:14px}
+.fit #stage{z-index:3;height:40svh;min-height:270px;border-bottom:3px solid var(--ink)}.fit #stats,.fit header{display:none}.fit #angles{top:10px}.fit #acts{bottom:4px}.fit #panel{border-top:0}}
 </style>
 <aside id="panel">
   <div id="top"><button id="dice">Surprise me</button><div id="reachw"><input type="range" id="reach" min="0" max="2" step="1" aria-label="What Surprise me changes"><div id="reachl" aria-hidden="true"><span>Colors</span><span>+ Parts</span><span>+ Bags</span></div></div></div>
@@ -101,6 +108,6 @@ dialog{border:3px solid var(--ink);padding:0;width:min(720px,calc(100vw - 24px))
 <dialog id="sheet" tabindex="-1" autofocus aria-labelledby="sh-t"><img id="pic" alt="Your bike"><div class="in"><h2 id="sh-t">Your build</h2><dl id="parts"></dl><h3>Shop talk</h3><ul id="checks"></ul>
   <div class="btns"><button id="keep" class="solid">Save to garage</button><button id="copy">Copy list</button><button id="link" hidden>Copy link</button><button id="save" hidden>Save picture</button><button id="close">Close</button></div>
   <h3>Garage</h3><div id="garage"></div>
-  <footer>Frames drawn from each maker’s published geometry chart. Parts are modeled by eye, and colors are ours unless a maker offers them, so treat this as a daydream and check fit with a shop. Not affiliated with any brand shown.</footer></div></dialog>
+  <footer>Frames drawn from each maker’s published geometry chart. Parts are modeled by eye, and colors are ours unless a maker offers them, so treat this as a daydream and check fit with a shop. The rider’s shape comes from MakeHuman’s free CC0 body. Not affiliated with any brand shown.</footer></div></dialog>
 <script type="module" src="app.js"></script>
 </body></html>

@@ -1,4 +1,4 @@
-// Racks, bags, fenders, lights and the rider. Same units and origin as bike.js.
+// Racks, bags, fenders and lights. Same units and origin as bike.js.
 import * as THREE from 'three';
 import { Part, V, lerp, at, rotZ, sweep, rod, zrod, softBox, strap, bagMat, panel, tag, tagFor, canvasTex, std, M, TIRES, BARS, SADDLES } from './bike.js';
 import { jack, jackDeck, archPack } from './more.js';
@@ -227,26 +227,4 @@ function inside(L, both) { // seat tube bottle, and a second cage that stays emp
     if (full) { cy(36.5, 36.5, 76, -40, M.smoke); cy(33, 36.5, 12, 4, M.smoke); cy(33, 33, 14, 17, M.smoke); cy(36.5, 33, 12, 30, M.smoke); cy(36.5, 36.5, 30, 50, M.smoke); cy(35, 37, 22, 76, M.black); cy(14, 30, 12, 92, M.black); cy(9, 11, 18, 105, M.grey); }
     for (const s of [-1, 1]) P.put(sweep([f(-84, -32).add(V(0, 0, s * 8)), f(-86, 8).add(V(0, 0, s * 24)), f(-70, 38).add(V(0, 0, s * 15)), f(-20, 34).add(V(0, 0, s * 22)), f(26, 24).add(V(0, 0, s * 33)), f(44, 0).add(V(0, 0, s * 40)), f(36, -26).add(V(0, 0, s * 28)), f(-10, -37).add(V(0, 0, s * 9))], 3, 70, 10), M.silver); P.put(rod(f(-54, -38), f(24, -38), 5), M.silver); };
   const u = L.dtF.clone().normalize(); cage(L.st, V(L.st.y, -L.st.x), 168, true); cage(u, V(-u.y, u.x), 262, both); return P.done();
-}
-
-/* ---------- the rider: a printed figure, not a portrait ---------- */
-const RM = { body: std(0x1f1a63, .95, 0, {}, .5), shirt: std(0xf4f1e8, .95, 0, {}, .5), cap: std(0xe0452f, .9, 0, {}, .5) };
-export const riderInk = c => RM.body.color.set(c);
-function bend(p, q, a, b, sign) { const d = q.clone().sub(p), D = Math.min(d.length(), a + b - 2), k = (a * a - b * b + D * D) / (2 * D), h = Math.sqrt(Math.max(0, a * a - k * k)); d.z = 0; d.normalize(); const m = p.clone().addScaledVector(d, k).add(V(-d.y * h * sign, d.x * h * sign)); m.z = (p.z + q.z) / 2; return m; }
-export function pose(L, bars, h) {
-  const S = L.sad, B = BARS[bars], hip = V(S.x - 34, S.y + h * .042), g = B.drop ? B.pts[5] : B.pts.at(-1), g2 = B.pts.at(-2), hand = B.drop ? V(L.bar.x + g[0] + 40, L.bar.y + g[1] + 34) : V(L.bar.x + lerp(g2[0], g[0], .6), L.bar.y + lerp(g2[1], g[1], .6) + 18), hz = B.drop ? g[2] + 4 : lerp(g2[2], g[2], .6);
-  const T = h * .295, arm = h * .315, d = hand.clone().sub(hip), D = Math.min(d.length(), T + arm - 4), k = (T * T - arm * arm + D * D) / (2 * D), q = Math.sqrt(Math.max(0, T * T - k * k)); d.normalize(); const sh = hip.clone().addScaledVector(d, k).add(V(-d.y * q, d.x * q));
-  const leg = Math.hypot(hip.x + 95, hip.y + 168 - 95), a = h * .245, b = h * .246, c = Math.max(-1, Math.min(1, (a * a + b * b - leg * leg) / (2 * a * b))); return { hip, sh, hand, hz, back: Math.round(Math.atan2(sh.y - hip.y, sh.x - hip.x) * 57.3), knee: Math.round(180 - Math.acos(c) * 57.3) };
-}
-export function rider(L, bars, h) {
-  const P = new Part(), { hip, sh, hand, hz } = pose(L, bars, h), k = h / 1750;
-  for (const s of [1, -1]) { const H = hip.clone().add(V(0, 0, s * 84 * k)), ped = V(s * 168, -s * 28 + 18, s * 134), an = ped.clone().add(V(-78, 88, -s * 8)), kn = bend(H, an, h * .245, h * .246, 1);
-    P.put(sweep([H, H.clone().lerp(kn, .5), kn], t => lerp(82, 54, t) * k, 30, 20), RM.body).put(sweep([kn, kn.clone().lerp(an, .35).add(V(-14, 0)), an], t => (t < .4 ? lerp(54, 56, t / .4) : lerp(56, 34, (t - .4) / .6)) * k, 30, 20), RM.body).put(new THREE.SphereGeometry(55 * k, 20, 14), RM.body, at(kn));
-    P.put(sweep([an.clone().add(V(-40, -30)), an.clone().add(V(20, -46)), ped.clone().add(V(24, 14)), ped.clone().add(V(76, 10))], t => lerp(38, 26, t) * k, 24, 16), RM.cap).put(new THREE.SphereGeometry(37 * k, 16, 12), RM.body, at(an)).put(softBox(260 * k, 18, 78 * k, 6, 0), M.paper, at(ped.clone().add(V(2, -8))));
-    const A = sh.clone().add(V(0, -14 * k, s * 170 * k)), w = hand.clone(); w.z = s * hz; const el = bend(A, w, h * .165, h * .16, -1); el.z += s * 26;
-    P.put(sweep([A, A.clone().lerp(el, .5)], t => lerp(56, 50, t) * k, 14, 18), RM.shirt).put(sweep([A, el], t => lerp(46, 36, t) * k, 20, 18), RM.body).put(new THREE.SphereGeometry(37 * k, 16, 12), RM.body, at(el)).put(sweep([el, w], t => lerp(36, 26, t) * k, 20, 18), RM.body).put(new THREE.SphereGeometry(33 * k, 18, 14), RM.body, at(w, undefined, V(1.3, .9, 1))).put(new THREE.SphereGeometry(58 * k, 18, 14), RM.shirt, at(A)); }
-  const d = sh.clone().sub(hip), mid = hip.clone().lerp(sh, .5).add(V(-d.y * .1, d.x * .1)), wide = new THREE.Matrix4().makeScale(1, 1, 1.55);
-  P.put(sweep([hip.clone().add(V(-6, -8)), hip.clone().lerp(sh, .2), mid, sh.clone().addScaledVector(d, .02)], t => (t < .08 ? lerp(70, 96, t / .08) : t > .9 ? lerp(112, 60, (t - .9) / .1) : lerp(96, 112, t)) * k, 50, 30), RM.shirt, wide).put(sweep([hip.clone().add(V(-24, -26)), hip.clone().lerp(sh, .16)], t => lerp(100, 105, t) * k, 12, 28), RM.body, wide).put(new THREE.SphereGeometry(90 * k, 24, 16), RM.body, at(hip.clone().add(V(-18, -22)), undefined, V(1, .8, 1.5)));
-  const dir = d.clone().normalize().add(V(.12, .75)).normalize(), hd = sh.clone().addScaledVector(dir, 196 * k); P.put(rod(sh, hd, 50 * k, 44 * k), RM.body).put(new THREE.SphereGeometry(94 * k, 30, 22), RM.body, at(hd, undefined, V(1.02, 1.2, .84))).put(new THREE.SphereGeometry(99 * k, 30, 16, 0, 6.2832, 0, 1.45), RM.cap, at(hd.clone().add(V(-2, 14 * k)), rotZ(.12), V(1.03, 1.12, .88))).put(softBox(88 * k, 9, 120 * k, 3, 0), RM.cap, at(hd.clone().add(V(118 * k, 26 * k)), rotZ(.06)));
-  return P.done();
 }

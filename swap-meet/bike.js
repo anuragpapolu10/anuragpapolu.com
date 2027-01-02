@@ -21,16 +21,16 @@ const BOMB = {
 // Stinner's and Lynskey's charts. Seat angles for the Stinner are worked back from its stack, reach and top tube.
 const row = (st, hta, sta, ht, stack, reach, cs, drop, ett, sad) => ({ st, hta, sta, ht, stack, reach, cs, drop, ett, sad, tt: ett, slope: 0 });
 export const FRAMES = {
-  bombora: { sizes: BOMB, R: 292, ac: 395, rake: 48, max: 58, up: 62, out: 62, lift: 6, tt: 14.6, ring: 44 },
+  bombora: { sizes: BOMB, R: 292, ac: 395, rake: 48, max: 58, up: 62, out: 60, lift: 6, tt: 14.6, ring: 44 },
   surly: { R: 311, ac: 407.6, rake: 44, max: 50, up: 50, out: 80, lift: 2, tt: 14.3, dt: 17.6, stR: 14.3, ht: [22, 22], bb: 20.5, ring: 50, sizes: Object.fromEntries([ // the small ones run 650b
     ['46 cm', 390, 70, 75, 90, 507.9, 363.9, 416, 62, 500, 630], ['49 cm', 430, 71, 73.5, 110, 530.4, 362.9, 416, 62, 520, 660], ['52 cm', 460, 71, 72.5, 135, 554, 365.3, 416, 62, 540, 690], ['54 cm', 490, 71.5, 74, 120, 570.7, 391.4, 435, 72, 555, 715], ['56 cm', 520, 72, 73, 140, 591.6, 389.1, 435, 72, 570, 740], ['58 cm', 545, 72, 72.5, 160, 610.6, 392.5, 435, 72, 585, 765], ['61 cm', 570, 72, 72.5, 190, 639.1, 403.5, 435, 72, 605, 795], ['64 cm', 620, 72, 72.5, 220, 667.7, 419.5, 435, 72, 630, 830]].map(([k, ...a], i) => [k, { ...row(...a), ...(i < 3 ? { R: 292, ac: 387.5 } : {}) }])) },
   // Rivendell's 2026 chart; head tubes are worked back from its stack, reach and bottom bracket drop
-  appa: { rim: true, R: 311, ac: 410, rake: 55, max: 55, up: 84, out: 84, lift: 3, tt: 14.3, dt: 15.9, stR: 14.3, ht: [17.5, 17.5], bb: 20, ring: 46, sizes: {
+  appa: { rim: true, R: 311, ac: 410, rake: 55, max: 55, up: 84, out: 80, lift: 3, tt: 14.3, dt: 15.9, stR: 14.3, ht: [17.5, 17.5], bb: 20, ring: 46, sizes: {
     '46 cm': { ...row(460, 69, 71.5, 122, 533, 384, 515, 67, 565, 650), R: 292, ac: 390 }, '51 cm': { ...row(510, 70, 71.5, 170, 581, 379, 520, 66, 575, 690), R: 292, ac: 390 }, '54 cm': row(540, 70, 71.5, 171, 613, 391, 525, 78, 598, 725), '57 cm': row(570, 70, 71.5, 205, 645, 408, 530, 78, 625, 755), '60 cm': row(600, 70, 71.5, 237, 675, 413, 535, 78, 640, 785) } },
-  neutrino: { R: 203, ac: 325, rake: 25, max: 63, up: 58, out: 62, lift: 4, tt: 15.9, dt: 19, stR: 17.5, ht: [18.5, 18.5], bb: 21, ring: 48, sizes: { S: row(360, 71, 72.5, 180, 450, 398, 370, -30, 540, 655), ML: row(420, 71, 73, 240, 507, 425, 380, -30, 580, 730), XL: row(480, 71, 73.5, 280, 545, 459, 410, -30, 620, 800) } },
-  stinner: { R: 311, ac: 382, rake: 47, max: 40, up: 56, out: 88, lift: 2, tt: 14.3, dt: 18.5, stR: 14.6, ht: [18.5, 23], bb: 23, ring: 44, sizes: {
+  neutrino: { R: 203, ac: 325, rake: 25, max: 63, up: 58, out: 60, lift: 4, tt: 15.9, dt: 19, stR: 17.5, ht: [18.5, 18.5], bb: 21, ring: 48, sizes: { S: row(360, 71, 72.5, 180, 450, 398, 370, -30, 540, 655), ML: row(420, 71, 73, 240, 507, 425, 380, -30, 580, 730), XL: row(480, 71, 73.5, 280, 545, 459, 410, -30, 620, 800) } },
+  stinner: { R: 311, ac: 382, rake: 47, max: 40, up: 56, out: 90, lift: 2, tt: 14.3, dt: 18.5, stR: 14.6, ht: [18.5, 23], bb: 23, ring: 44, sizes: {
     '50 cm': row(480, 71, 74.3, 98, 526, 377, 426, 77, 525, 680), '52 cm': row(500, 71.5, 73.9, 110, 539, 382, 426, 77, 538, 700), '54 cm': row(520, 72, 73.5, 128, 556, 388, 426, 75, 553, 725), '56 cm': row(540, 72.5, 73.5, 148, 577, 392, 426, 75, 563, 745), '58 cm': row(560, 72.5, 73.2, 175, 603, 399, 426, 75, 581, 770), '60 cm': row(580, 73, 73, 195, 624, 407, 426, 75, 598, 795) } },
-  lynskey: { R: 311, ac: 395, rake: 47, max: 45, up: 50, out: 88, lift: 2, tt: 16, dt: 19, stR: 15.9, ht: [22, 22], bb: 21, ring: 46, sizes: {
+  lynskey: { R: 311, ac: 395, rake: 47, max: 45, up: 50, out: 90, lift: 2, tt: 16, dt: 19, stR: 15.9, ht: [22, 22], bb: 21, ring: 46, sizes: {
     XS: row(450, 70, 74, 110, 530, 370, 435, 80, 524, 660), S: row(470, 70, 73.5, 126, 550, 375, 435, 77.5, 538, 695), M: row(490, 70.5, 73.5, 145, 570, 380, 435, 77.5, 550, 725), ML: row(510, 70.5, 73, 169, 590, 385, 435, 75, 565, 750), L: row(530, 71, 73, 193, 615, 390, 435, 75, 580, 780), XL: row(550, 71, 72.5, 217, 635, 400, 435, 72.5, 600, 810) } },
 };
 // Half a handlebar each: centre line from the stem out to the end [x, y, z]
@@ -243,7 +243,15 @@ function decal(a, b, t, r, len, wide, tex, side = 1, lift = .35) {
 const decalMat = tex => muddy(new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .4, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
 
 /* ---------- where everything goes ---------- */
-export function layout(frame, size, sadH) {
+// what a bar measures, and where: at the hoods for most drops, at the ends for the rest [half width as drawn, widths sold, the one we show first]
+export const WIDTHS = { towel: ['end', 332, [600, 630, 660], 2], nulla: ['hood', 228, [480, 500, 520], 0], noodle: ['hood', 229, [400, 420, 440, 460, 480, 520, 540], 3], coast: ['hood', 248, [440, 480, 520], 1], gravel: ['hood', 214, [380, 400, 420, 440, 460, 480, 500, 520], 3], bosco: ['end', 290, [520, 550, 580], 2], albatross: ['end', 275, [550], 0], moustache: ['end', 272, [515], 0], bmx: ['end', 324, [680], 0], jones: ['end', 355, [710], 0], moloko: ['end', 367, [735], 0], mushman: ['end', 400, [800], 0], crazy: ['end', 390, [780], 0], persuader: ['end', 400, [800], 0] };
+export function setWidth(key, mm) { // wider bars are longer across the tops, so slide everything past the clamp outward
+  const B = BARS[key], [, half] = WIDTHS[key], d = mm / 2 - half, far = Math.min(half, B.drop ? B.pts[4][2] : half); B.was ||= { pts: B.pts, more: B.more }; if (B.mm === mm) return; B.mm = mm;
+  const f = p => [p[0], p[1], p[2] <= 50 ? p[2] : p[2] + d * Math.min(1, (p[2] - 50) / (far - 50))]; B.pts = B.was.pts.map(f); if (B.more) B.more = B.was.more.map(l => l.map(f));
+}
+export const armOf = kind => kind === 'apex' ? 165 : ['eagle', 'axs', 'grx', 'cues'].includes(kind) ? 170 : 170;
+
+export function layout(frame, size, sadH, stem) {
   const F = FRAMES[frame], s = F.sizes[size], sa = rad(s.sta), ha = rad(s.hta), L = {};
   L.s = s; L.F = F; L.key = frame; L.R = s.R || F.R; const old = frame === 'bombora';
   L.st = V(-Math.cos(sa), Math.sin(sa)); L.hd = V(Math.cos(ha), -Math.sin(ha)); // seat tube up, head axis down
@@ -258,8 +266,8 @@ export function layout(frame, size, sadH) {
   const fl = Math.sqrt((s.ac || F.ac) ** 2 - F.rake ** 2);
   L.front = L.crown.clone().addScaledVector(L.hd, fl).addScaledVector(L.rk, F.rake); L.front.y = s.drop; L.fl = fl;
   L.stem = L.htTop.clone().addScaledVector(L.hd, -F.up); L.up = F.up;
-  L.bar = L.stem.clone().addScaledVector(L.rk, F.out).add(V(0, F.lift));
-  L.sadH = Math.max(s.st + 75, sadH || s.sad); L.sad = L.st.clone().multiplyScalar(L.sadH);
+  L.bar = L.stem.clone().addScaledVector(L.rk, stem || F.out).add(V(0, F.lift));
+  L.reachOut = stem || F.out; L.crank = 170; L.sadMin = s.st + 75; L.sadMax = s.st + 340; L.sadH = Math.min(L.sadMax, Math.max(L.sadMin, sadH || s.sad)); L.sad = L.st.clone().multiplyScalar(L.sadH);
   return L;
 }
 
@@ -472,7 +480,7 @@ const PEDALS = {
   taco(P, e, s, pz) { const S = M.silver; for (const x of [-46, 46]) P.put(softBox(9, 15, 84, 8, 0), S, at(V(e.x + x, e.y, pz))); for (const z of [-40, 40]) P.put(softBox(98, 13, 9, 8, 0), S, at(V(e.x, e.y, pz + z))); for (const x of [-20, 20]) P.put(softBox(7, 12, 76, 8, 0), S, at(V(e.x + x, e.y, pz))); P.put(zrod(e.x, e.y, pz - 42, pz + 42, 9), S); for (const x of [-46, -16, 16, 46]) for (const z of [-40, 40]) for (const y of [-1, 1]) P.put(rod(V(e.x + x, e.y + y * 6, pz + z), V(e.x + x, e.y + y * 12, pz + z), 1.9, 1.5, 8), M.steel); },
   clipless(P, e, s, pz) { const z = pz - s * 14; P.put(softBox(64, 17, 34, 6, 0), M.dark, at(V(e.x, e.y, z))).put(zrod(e.x, e.y, z - 24, z + 24, 9), M.kit); for (const x of [-26, 26]) P.put(softBox(16, 24, 40, 6, 0), M.kit, at(V(e.x + x, e.y, z))); },
 };
-export function pedals(L, key, sides = [1, -1]) { const P = new Part(); for (const s of sides) { const e = V(s * 168, -s * 28), pz = s * 136; P.put(zrod(e.x, e.y, s * 80, s * (key === 'clipless' ? 140 : 180), 7.5), M.kit); PEDALS[key](P, e, s, pz); } return P.done(); }
+export function pedals(L, key, sides = [1, -1]) { const P = new Part(); for (const s of sides) { const e = V(s * L.crank, -s * 28), pz = s * 136; P.put(zrod(e.x, e.y, s * 80, s * (key === 'clipless' ? 140 : 180), 7.5), M.kit); PEDALS[key](P, e, s, pz); } return P.done(); }
 export const OWN = { apex: 42, axs: 40, eagle: 46, grx: 40, cues: 40 }; // cranks that come with their own ring; the rest are five-bolt, 110 mm
 export const teethOf = (kind, ring) => OWN[kind] || (ring === 'holes' ? 48 : 40);
 export function chainring(P, key, z, teeth = 40) { // 40 teeth, four ways to fill the middle
@@ -488,7 +496,7 @@ export function chainring(P, key, z, teeth = 40) { // 40 teeth, four ways to fil
   P.put(plate(s, 3, z, .3), M.ring);
 }
 export function drive(L, kind = 'modern', ring = 'classic') {
-  const P = new Part(), r = L.rear, z = 45, rx = r.x, ry = r.y, pr = 11 * 12.7 / 6.2832, axs = kind === 'axs', apex = kind === 'apex' || axs, eg = kind === 'eagle', sh = kind === 'grx' || kind === 'cues', TT = teethOf(kind, ring), AL = kind === 'apex' ? 165 : eg || axs || sh ? 170 : 168, arm = eg ? M.silver : OWN[kind] ? null : M.kit, body = eg || sh ? M.sat : apex ? M.olive : kind === 'modern' ? M.sat : M.silver, cr = t => t * 12.7 / 6.2832;
+  const P = new Part(), r = L.rear, z = 45, rx = r.x, ry = r.y, pr = 11 * 12.7 / 6.2832, axs = kind === 'axs', apex = kind === 'apex' || axs, eg = kind === 'eagle', sh = kind === 'grx' || kind === 'cues', TT = teethOf(kind, ring), AL = L.crank, arm = eg ? M.silver : OWN[kind] ? null : M.kit, body = eg || sh ? M.sat : apex ? M.olive : kind === 'modern' ? M.sat : M.silver, cr = t => t * 12.7 / 6.2832;
   chainring(P, ring, z, TT); P.put(zrod(0, 0, -46, 60, 12), M.dark);
   for (const s of [1, -1]) { const e = V(s * AL, -s * 28, s * 76), o = V(0, 0, s * 58); P.put(sweep([o, V(e.x * .5, e.y * .5, s * 67), e], t => lerp(15, 10.5, Math.min(1, t * 1.2)), 30, 18), arm || body).put(zrod(0, 0, s * 44, s * 72, 17), arm || body).put(zrod(0, 0, s * 71, s * 74, 10), M.dark).put(zrod(e.x, e.y, s * 64, s * 86, 13), arm || body); }
   let path;
