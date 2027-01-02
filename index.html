@@ -386,14 +386,14 @@ const projects=[
    {m:[I("mp-interface","The Mile Prints poster editor")],cap:["The editor: pick a route, a style and a layout."],link:["Try Mile Prints","https://mileprints.com"]},
    {m:[I("mp-ymittos","Lost on Ymittos poster"),I("mp-mediterranean","Mediterranean Dreams poster"),I("mp-exploring-nyc","Exploring NYC poster"),I("mp-best-of-2026","Best of 2026 poster")],k:"grid4",cap:["A few of the poster styles."]}
   ]},
- {id:"swap-meet",g:"maps",t:"Swap Meet",w:"Personal project · 2026",home:V("swap-film","auto"),hc:"My own touring bike, put together piece by piece in Swap Meet.",
-  sum:["A 3D gravel bike builder that runs in your browser. Pick a bike, choose a color, swap the parts and load it with bags."],
+ {id:"swap-meet",g:"maps",t:"Swap Meet: Bike Customizer",w:"Personal project · 2026",home:V("swap-film","auto"),hc:"A touring bike, put together piece by piece in Swap Meet.",
+  sum:["A 3D bike customizer for bike brands and bike shops. Customers choose a frame, find their size and set the bike up the way they like before they buy it."],
   c:[["Role","Design and code"],["Built with","Three.js"],["Try it","anuragpapolu.com/\u200bswap\u2011meet"]],
-  lede:["Swap Meet is an unofficial gravel bike builder. You pick one of six real frames, choose a color, swap the parts, then load it with bags for anything from a coffee ride to a long tour.","The frames are drawn from each maker's published geometry chart, in every size. The parts and bags are based on real ones, modeled by eye."],
+  lede:["The idea is for a bike brand or bike shop to let potential customers choose a frame and set it up the way they like before buying. They can pick the frame, size, wheelset, groupset, saddle, handlebars and more.","Because the sizes of most of the frames and parts are built in, customers can also use a 3D rider model to work out the right size for themselves, or have the tool recommend one.","Once they see a setup they like, they would hit add to cart, and the bike they configured would go straight into their cart."],
   blocks:[
-   {m:[V("swap-build","auto")],cap:["Building a bike, from paint to bags. It only shows parts that should fit the bike you picked, and keeps track of how much you can carry."],link:["Try Swap Meet","https://www.anuragpapolu.com/swap-meet/"]},
-   {m:[I("swap-apart","A touring bike taken apart and laid out on a blue tarp, with each part labeled by hand")],cap:["Take apart lays the whole bike out on a tarp and labels every part."]},
-   {m:[I("swap-lynskey","My Lynskey GR300 with blue tires"),I("swap-muddy","The same Lynskey covered in mud"),I("swap-tour","The Lynskey loaded with camo panniers and a front bag"),I("swap-stinner","My Stinner Carrizo with a front rack and frame bag")],k:"grid2",cap:["My actual bikes are in there too: the Lynskey clean, muddy and packed for a tour, and the Stinner."]}
+   {m:[V("swap-build","auto")],cap:["Setting up a bike, from paint to handlebars to bags. It only shows parts that should fit the frame you picked."],link:["Try Swap Meet","https://www.anuragpapolu.com/swap-meet/"]},
+   {m:[I("swap-frame-bombora","Crust Bombora in pastel violet"),I("swap-frame-stinner","Stinner Carrizo Select in desert tan"),I("swap-frame-lynskey","Lynskey GR300 in titanium"),I("swap-frame-surly","Surly Straggler in dark green"),I("swap-frame-neutrino","Velo Orange Neutrino mini velo in yellow"),I("swap-frame-appaloosa","Rivendell Appaloosa in lime olive")],k:"grid2",cap:["There are six different frames to choose from, each with its own sizes and colors."],list:[["Crust Bombora"],["Stinner Carrizo Select"],["Lynskey GR300"],["Surly Straggler"],["Velo Orange Neutrino"],["Rivendell Appaloosa"]]},
+   {m:[I("swap-apart","A touring bike taken apart and laid out on a blue tarp, with its parts labeled by hand")],cap:["Take apart lays the whole bike out on a tarp, so customers can see what's on it."]}
   ]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
