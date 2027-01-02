@@ -20,13 +20,13 @@
 <style>
 /* VOICE  personal portfolio for hiring managers: calm, quick to scan, with a few personal objects
    IDEA   a survey map: sage paper by day, the same map with the lights off by night
-   COLOUR day: water blue, contour brown, road red. night: the original purple, with pink, orange and periwinkle
+   COLOUR day: three colors only. dark red for titles, awards and section lines, dark blue for links, buttons and routes, yellow for highlights. reading text stays a neutral near-black. night: the original purple, with pink, orange and periwinkle
    TYPE   Source Sans light for reading, Geist Mono only for data (labels, clock) */
 @font-face{font-family:"Source Sans 3";src:url(vendor/fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(vendor/fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#cfd6cb;--ink:#17201b;--soft:#46534a;--rule:#a5b0a1;--route:#c2371f;--pin:#7d4418;--win:#9c2a15;--chip:#c0c9bc;--hot:#115a7d;--on:#fff;--title:#115a7d;--lab:#7d4418;--red:#c2371f;--blue:#115a7d;--blend:multiply;--sans:"Source Sans 3",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#cfd6cb;--ink:#17201b;--soft:#46534a;--rule:#a5b0a1;--route:#115a7d;--pin:#8a2311;--win:#8a2311;--chip:#c0c9bc;--hot:#115a7d;--on:#fff;--title:#8a2311;--hi:#f5b841;--hi2:#f5b841;--drop:#115a7d;--lab:#46534a;--red:#8a2311;--blue:#115a7d;--blend:multiply;--sans:"Source Sans 3",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
 h1,h2,.name{color:var(--title)}
-:root[data-night]{color-scheme:dark;--bg:#171327;--ink:#f3f0fa;--soft:#b5adcb;--rule:#3d365a;--route:#ff8a45;--pin:#ff5c9a;--win:#ff7aae;--chip:#251f3d;--hot:#918eff;--on:#120e22;--title:#f3f0fa;--lab:#b5adcb;--red:#ff5c9a;--blue:#7d7aff;--blend:screen}
+:root[data-night]{color-scheme:dark;--bg:#171327;--ink:#f3f0fa;--soft:#b5adcb;--rule:#3d365a;--route:#ff8a45;--pin:#ff5c9a;--win:#ff7aae;--chip:#251f3d;--hot:#918eff;--on:#120e22;--title:#f3f0fa;--hi:#ff5c9a;--hi2:#918eff;--drop:#ff8a45;--lab:#b5adcb;--red:#ff5c9a;--blue:#7d7aff;--blend:screen}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:0;border:1px solid var(--rule);color:var(--ink);background:transparent;font:400 16px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
 .pill:hover{border-color:var(--ink);box-shadow:-2px 0 0 var(--red),2px 0 0 var(--blue)}
 .pill.solid{background:var(--hot);border-color:var(--hot);color:var(--on)}
@@ -126,7 +126,7 @@ img,video{max-width:100%;display:block}
 .sec span:last-child{white-space:nowrap}
 .holo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
 .holo canvas:active{cursor:grabbing!important}
-.htag{position:absolute;left:0;top:0;pointer-events:none;font:450 11.5px/1 var(--mono);padding:5px 7px;background:var(--hot);color:var(--on);white-space:nowrap;opacity:0;transition:opacity .4s}
+.htag{position:absolute;left:0;top:0;pointer-events:none;font:450 11.5px/1 var(--mono);padding:5px 7px;background:var(--hi);color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .4s}
 :root[data-night] .htag{background:#2a2cee;color:#fff}
 .htag.on{opacity:1}
 .stop{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr) 168px;gap:26px;align-items:start}
@@ -145,6 +145,8 @@ h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underlin
 .cred dt:first-child{margin-top:0}
 .cred dd{margin:2px 0 0}
 .cred .win{color:var(--win);font-weight:400}
+/* awards get a yellow marker stroke by day */
+:root:not([data-night]) .cred .win span{text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:.42em;text-underline-offset:-.18em;text-decoration-skip-ink:none}
 .route{display:block;width:100%;height:70px;margin:26px 0;overflow:visible}
 .route path{fill:none;stroke:var(--route);stroke-width:1.4;stroke-linecap:butt}
 /* map line styles, one after another: trail, boundary, ferry, track */
@@ -592,7 +594,7 @@ const MAP={lines:[],ripples:[],yAt:null};
     v+=q.A*RAMP*Math.exp(-age*1.6)*Math.sin(front/RW*2.4)*Math.exp(-front*front/(2*RW*RW*3))}
    F[r*cols+c]=v}
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.setTransform(dpr,0,0,dpr,0,-off*dpr);
-  const col=night?'206,190,240':'125,68,24';let glow=1;for(const q of MAP.ripples)glow=Math.max(glow,1+.35*q.A*Math.exp(-(now-q.t0)/1000*1.8));
+  const col=night?'206,190,240':'23,32,27';let glow=1;for(const q of MAP.ripples)glow=Math.max(glow,1+.35*q.A*Math.exp(-(now-q.t0)/1000*1.8));
   for(const major of [0,1]){cx.beginPath();cx.lineWidth=major?1.2:.8;cx.strokeStyle=`rgba(${col},${(night?(major?.085:.045):(major?.06:.03))*glow})`;
    for(let r=0;r<rows-1;r++)for(let c=0;c<cols-1;c++){const a=F[r*cols+c],b=F[r*cols+c+1],d=F[(r+1)*cols+c],e=F[(r+1)*cols+c+1];
     const lo=Math.min(a,b,d,e),hi=Math.max(a,b,d,e);let k=Math.ceil(lo/LV);
@@ -607,11 +609,11 @@ const MAP={lines:[],ripples:[],yAt:null};
  if(rm.matches){draw()}else requestAnimationFrame(loop);
  setTimeout(()=>cv.classList.add('on'),2500);
 })();
-import('./vendor/holo.js?v=7').then(m=>m.default(document.querySelector('.holo canvas'),{projects,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,go:id=>{location.hash=id}})).catch(()=>{document.querySelector('.holo').classList.add('flat')});
+import('./vendor/holo.js?v=8').then(m=>m.default(document.querySelector('.holo canvas'),{projects,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,go:id=>{location.hash=id}})).catch(()=>{document.querySelector('.holo').classList.add('flat')});
 /* a tiny top-down pixel cyclist that cruises the routes, hops to the route you're reading, gets launched by plucks and says ding.
    It steers like a bike: it chases a point that moves along the route, with a limited turning rate, so every turn is a smooth arc. */
 (()=>{const el=document.getElementById('rider'),body=el.querySelector('.body'),cv=el.querySelector('.body canvas'),g=cv.getContext('2d'),dg=el.querySelector('.ding'),homeEl=document.getElementById('home');
- const PAL={k:'#17201b',p:'#c2371f',g:'#56546e',s:'#e3a77d',y:'#ffd23f',v:'#25233f',b:'#115a7d',c:'#2a7ba0',l:'#25233f',o:'#ff6b1f'};
+ const PAL={k:'#17201b',p:'#8a2311',g:'#46534a',s:'#115a7d',y:'#f5b841',v:'#17201b',b:'#115a7d',c:'#2a7ba0',l:'#17201b',o:'#f5b841'};
  /* drawn after a top-down road cyclist: long thin wheels, drop bars, arms reaching forward, helmet, wide back */
  const TOP=["......k......","......k......","......k......","......k......","......k......","......p......","...s..p..s...","...gggpggg...","...s..y..s...","...s.yyy.s...","..s.yvyvy.s..","..s.yvyvy.s..","..bbyyyyybb..",".bbbbyyybbbb.",".bbbbbbbbbbb.",".bbcbbbbbcbb.","..bbbbbbbbb..","..bbbbbbbbb..","...bbbbbbb..."];
  const BOT=[".....p.p.....",".....p.p.....","......k......","......k......","......k......","......k......","......k......"];
@@ -631,7 +633,7 @@ import('./vendor/holo.js?v=7').then(m=>m.default(document.querySelector('.holo c
  let hop=null,crouch=0,pitch=0;
  let R3=null,gl=false,crank=0,leanS=0,pedal=1,rideT=0,timing=false,timed=false;const glc=el.querySelector('canvas.gl'),rt=document.getElementById('rtime');
  const load3D=()=>{if(rm.matches||(navigator.connection&&navigator.connection.saveData))return;try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))return}catch(e){return}
-  import('./vendor/rider3d.js?v=atlas2').then(m=>{try{R3=m.makeRider(glc,Math.min(2,devicePixelRatio||1));glc.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;gl=false;el.classList.remove('gl')})}catch(e){R3=null}}).catch(()=>{})};
+  import('./vendor/rider3d.js?v=atlas4').then(m=>{try{R3=m.makeRider(glc,Math.min(2,devicePixelRatio||1));glc.addEventListener('webglcontextlost',e=>{e.preventDefault();R3=null;gl=false;el.classList.remove('gl')})}catch(e){R3=null}}).catch(()=>{})};
  setTimeout(()=>(window.requestIdleCallback||setTimeout)(load3D),4000);
  /* coming back to the homepage from a project: he sprints by once, if he hasn't ridden in the last 30 s */
  let sprintAt=0;window.__homeAgain=()=>{const n=performance.now();if(rm.matches)return;

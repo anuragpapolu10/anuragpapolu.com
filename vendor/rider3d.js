@@ -2,7 +2,7 @@
 import * as T from './three-lite.min.js';
 export const CFG={S:128,OY:24,TILT:35*Math.PI/180,K:1,JUMP:.6};
 const PALS={
- day:{body:'#1a78a6',helmet:'#e0442a',vent:'#c81f5e',frame:'#c2371f',tyre:'#25233f',spoke:'#8a88a8',metal:'#25233f',shoe:'#f6f4fb',shadow:'#14123c',shA:.34,sky:'#ffffff',gnd:'#6460c8',hemi:1.9,dir:2.0},
+ day:{body:'#1a78a6',helmet:'#f5b841',vent:'#8a2311',frame:'#8a2311',tyre:'#17201b',spoke:'#6b766e',metal:'#17201b',shoe:'#17201b',shadow:'#17201b',shA:.34,sky:'#ffffff',gnd:'#7d8a84',hemi:1.9,dir:2.0},
  night:{body:'#8d8bff',helmet:'#ff5c95',vent:'#d63a74',frame:'#ff5c95',tyre:'#77719f',spoke:'#544a74',metal:'#77719f',shoe:'#f3eff8',shadow:'#05030f',shA:.55,sky:'#ffffff',gnd:'#4a4296',hemi:1.9,dir:1.8}};
 export function makeRider(canvas,dpr){
  const {S,OY,TILT}=CFG,cT=Math.cos(TILT),sT=Math.sin(TILT);

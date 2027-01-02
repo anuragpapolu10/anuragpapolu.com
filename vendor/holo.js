@@ -21,7 +21,7 @@ export default function holo(cv,{projects,go,reduced}){
  /* how far a frame can rise and still leave room for its name */
  const up=i=>Math.max(h*.2,Math.min(h*.62,(C.P(i*gap,h,0)[1]-30)/C.k));
  let C=null;const css=v=>getComputedStyle(root).getPropertyValue(v).trim();
- const draw=()=>{if(!W)return;C=cam();const {P,c,s,q,k,e}=C,ink=css('--ink'),soft=css('--soft'),bg=css('--bg'),pin=css('--pin'),route=css('--route'),acc=css('--hot'),X=i=>i*gap*e;
+ const draw=()=>{if(!W)return;C=cam();const {P,c,s,q,k,e}=C,ink=css('--ink'),soft=css('--soft'),bg=css('--bg'),pin=css('--hi'),route=css('--drop'),acc=css('--hi2'),night=root.hasAttribute('data-night'),X=i=>i*gap*e;
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.lineJoin='round';cx.imageSmoothingQuality='high';
   const line=(a,b,col,lw,al=1,d=[])=>{cx.globalAlpha=al;cx.strokeStyle=col;cx.lineWidth=lw;cx.setLineDash(d);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();cx.setLineDash([]);cx.globalAlpha=1};
   /* the timeline: a graduated rail along the front of the frames */
@@ -35,10 +35,10 @@ export default function holo(cv,{projects,go,reduced}){
    if(on>.02){const f=[P(x,0,0),P(x,0,w),P(x,L,0),P(x,L,w)];line(f[0],f[1],route,1.2,on,[4,4]);line(f[0],f[2],route,1.2,on,[4,4]);line(f[1],f[3],route,1.2,on,[4,4])}
    cx.fillStyle=bg;path();cx.fill();
    if(pic[i]){cx.save();cx.transform(w*s/TW,w*c*q/TW,0,h*k/TH,a[0],a[1]);cx.globalAlpha=.62+.38*on;cx.drawImage(pic[i],0,0);cx.restore()}
-   if(on>.3){cx.globalAlpha=on*.9;cx.lineWidth=1.2;cx.strokeStyle=pin;path(-1.6);cx.stroke();cx.strokeStyle=acc;path(1.6);cx.stroke();cx.globalAlpha=1}
+   if(on>.3){cx.globalAlpha=on*.9;cx.lineWidth=night?1.2:3.2;cx.strokeStyle=pin;path(-1.6);cx.stroke();cx.strokeStyle=acc;path(1.6);cx.stroke();cx.globalAlpha=1}
    cx.strokeStyle=ink;cx.lineWidth=on>.5?1.2:.8;cx.globalAlpha=.45+.55*on;path();cx.stroke();cx.globalAlpha=1}
   /* playhead under the frame that is out */
-  {const x=play*gap*e,p=P(x,0,Z);line(p,P(x,0,Z-h*.1),pin,1.5);cx.fillStyle=pin;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]-5,p[1]+9);cx.lineTo(p[0]+5,p[1]+9);cx.closePath();cx.fill()}
+  {const x=play*gap*e,p=P(x,0,Z);line(p,P(x,0,Z-h*.1),night?pin:ink,1.5);cx.fillStyle=pin;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]-5,p[1]+9);cx.lineTo(p[0]+5,p[1]+9);cx.closePath();cx.fill();if(!night){cx.strokeStyle=ink;cx.lineWidth=1;cx.stroke()}}
   /* name of that frame */
   {const t=projects[sel].t;if(tag.textContent!==t)tag.textContent=t;const tw=tag.offsetWidth,L=lift[sel]*up(sel),l=P(X(sel),L+h,0),lx=Math.max(2,Math.min(W-tw-2,l[0])),ly=l[1]-27;tag.style.transform=`translate(${lx.toFixed(1)}px,${Math.max(0,ly).toFixed(1)}px)`;tag.classList.toggle('on',open>.85)}};
  const tick=ts=>{raf=0;const dt=Math.min(.05,last?(ts-last)/1000:.016);last=ts;let busy=false;const go1=(v,t,r)=>{const d=t-v;if(Math.abs(d)<.0015)return t;busy=true;return v+d*(1-Math.exp(-dt*r))};
